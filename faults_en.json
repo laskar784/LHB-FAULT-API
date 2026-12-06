@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "INFO-01",
+    "sheet": "2",
+    "fault": "wire number ferrule meaning group sheet GR PG",
+    "system": "Wire numbering (how to read ferrule numbers)",
+    "details": [
+      "First 2 digits of the ferrule = Group (GR), next 2 digits = page of that group (PG). Example: 330417 = GR33, PG04 (415V circuit, sheet 17).",
+      "GR12 = 750V high voltage (sheets 3-4)",
+      "GR21 = MMR / voltmeter (sheets 5-6)",
+      "GR23 = Anti-skid (sheet 7)",
+      "GR32 = Battery and 110V DC distribution (sheets 8-13)",
+      "GR33 = 415V AC circuits (sheets 14-21)",
+      "GR42 = Diagnosis / indication (sheets 22-24)",
+      "GR43 = Emergency brake (sheet 25)",
+      "GR45 = Loudspeaker / PA (sheets 26-28)",
+      "GR52 = Lighting (terminal sheet 43)",
+      "GR61 = AC control / RMPU (sheets 29-34)",
+      "GR72 = Sanitary / toilet (sheets 35-39)",
+      "GR93 = Insulation monitoring (sheet 40)",
+      "GR94 = Telephone (sheet 41)",
+      "The part after the decimal (.01, .02) = successive sections of the same wire (increases after each terminal)."
+    ],
+    "remedy": "From any wire number, the first 4 digits tell you which group and which sheet to look in.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "INFO-02",
+    "sheet": "1",
+    "fault": "SBC S1 switch board cabinet overview single line diagram system list",
+    "system": "General single line diagram (SBC S1, LHB AC EOG/HOG, SPEC184 Rev-01)",
+    "details": [
+      "Two 750V 3ph networks (A17X1/A18X1 and A16X1/A19X1 couplers) → S1A2 disconnecting & earthing device → 125A fuses → K01/K02 → 60kVA S7 underslung transformer → 415V 3ph.",
+      "Local mains supply A14X1 / A15X1 (415V) → K41 / K42.",
+      "415V loads: AC units U1, U2 (compressors, condenser fans, ventilation fans, heaters), exhaust fans, pantry, water pumps, laptop/mobile charging (3/5kVA 415/190V).",
+      "S1A3 RBC cum EBC → 110V DC → battery S3 → 110V DC loads: lights, anti-skid, diagnosis, AC control, pump control, sanitary, PA, AEL, telephone."
+    ],
+    "remedy": "First identify which sub-system has the problem, then open its specific entry.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "HV-01",
+    "sheet": "3",
+    "group": "GR12",
+    "supply": "750V AC 3ph",
+    "fault": "750V network-1 supply not coming K01 main contactor not closing",
+    "system": "750V Network-1 → Main contactor S1K01",
+    "path": [
+      "Network-1 input 120101.01 / 120104.01 / 120107.01 / 120110.01 → S1A2 (=12-A1) terminals 1/3/5/7",
+      "S1A2 output 2/4/6/8 → 120102.01 / 120105.01 / 120108.01 / 120111.01 (25mm² cable)",
+      "→ Main fuses S1F50 / S1F51 / S1F52 (=12-F1/F2/F3, 125A) → 120103.01 / 120106.01 / 120109.01",
+      "→ S1K01 (=32-K1) contacts 1-2, 3-4, 5-6, 7-8 → common bus 120112.01 / 120113.01 / 120114.01 / 120111.01 → 60kVA transformer (sheet 4)",
+      "K01 coil: 320602.01 → S1A2S3 (31-32) → 320610 → S1K02 NC (21-22, interlock) → 320601 → K01 A1; A2 → MMR NET-1 S1K03 (14-11) → 320410.01"
+    ],
+    "protection": [
+      "S1F50/F51/F52 125A HRC",
+      "MMR S1K03 (phase sequence / over-under voltage)"
+    ],
+    "possible_causes": [
+      "S1A2 in earthing position",
+      "125A fuse blown",
+      "K02 already ON",
+      "MMR K03 tripped (wrong phase sequence or voltage out of limits)",
+      "K01 coil faulty or coil circuit loose",
+      "S1S01 power supply switch / S1S02 changeover in wrong position"
+    ],
+    "checks": [
+      "Check S1A2 position",
+      "Check all three phases on voltmeter S1P2 (selector S1S13)",
+      "Check diagnosis lamps S1H11 (MMR1 OK) and S1H1 (Supply network-1)",
+      "Fuse continuity after isolation",
+      "Control voltage at K01 A1-A2"
+    ],
+    "remedy": "Replace fuse / reset MMR / repair coil or loose connection as per cause. On 750V, work only after isolation and earthing, by authorised staff.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "HV-02",
+    "sheet": "3",
+    "group": "GR12",
+    "supply": "750V AC 3ph",
+    "fault": "750V network-2 supply not coming K02 contactor not closing",
+    "system": "750V Network-2 → Main contactor S1K02",
+    "path": [
+      "Network-2 input 120115.01 / 120118.01 / 120121.01 / 120124.01 → S1A2 terminals 9/11/13/15",
+      "S1A2 output 10/12/14/16 → 120116.01 / 120119.01 / 120122.01 / 120125.01",
+      "→ S1F53 / S1F54 / S1F55 (=12-F4/F5/F6, 125A) → 120117.01 / 120120.01 / 120123.01",
+      "→ S1K02 (=32-K2) → common bus 120112.01 / 120113.01 / 120114.01 / 120111.01",
+      "K02 coil: S1A2S4 (41-42) → 320609 → S1K01 NC (21-22) → 320606 → K02 A1; A2 → MMR NET-2 S1K04",
+      "S1A2 earth contacts 11-12, 31-32 → 120920.01, 120921.01 → earth"
+    ],
+    "protection": [
+      "S1F53/F54/F55 125A",
+      "MMR S1K04"
+    ],
+    "possible_causes": [
+      "S1A2 in earthing position",
+      "125A fuse blown",
+      "Interlock because K01 is ON",
+      "MMR K04 tripped",
+      "K02 coil faulty"
+    ],
+    "checks": [
+      "Voltmeter S1P3 (selector S1S14)",
+      "Diagnosis S1H2 (Network-2) and S1H12 (MMR2 OK)",
+      "Fuse continuity (after isolation)"
+    ],
+    "remedy": "Same as HV-01, for the Network-2 parts.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "HV-03",
+    "sheet": "3",
+    "group": "GR12/32",
+    "fault": "control transformer S1T8 S1T9 100VA 750/415V power supply on off changeover",
+    "system": "100VA control transformers and power supply switch",
+    "path": [
+      "S1T8 (Net-1) primary 120108.02A / 120109.02A; secondary → S1F151 (2A) 120108.02B, S1F152 (2A) 120109.02B → 4A fuses (sheet 5)",
+      "S1T9 (Net-2) primary 120120.02A / 120123.02A; secondary → S1F153 (2A), S1F154 (2A) 120123.02B → sheet 6",
+      "Local supply LLS.01 → S1F155 (2A); LNET-1.02, LNET-2.01/2.02",
+      "S1S01 POWER SUPPLY ON/OFF (13-14, 21-22, 33-34); S1S02 NSW changeover (NET1 / MS / NET2)",
+      "S1K44 (=33-K1) coil circuit 320605.01 → 320607 → A1; A2 → S1F156 (2A) XLS"
+    ],
+    "protection": [
+      "S1F151-S1F156 2A"
+    ],
+    "possible_causes": [
+      "2A fuse blown",
+      "S1S01 OFF",
+      "S1S02 on wrong network"
+    ],
+    "checks": [
+      "Position of S1S01 and S1S02",
+      "2A fuse continuity",
+      "Transformer secondary voltage"
+    ],
+    "remedy": "Replace fuse, select correct network.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "HV-04",
+    "sheet": "4",
+    "group": "GR12",
+    "supply": "750V → 415V",
+    "fault": "60kVA transformer no 415V output 100A fuse S1F44 S1F45 S1F46 ammeter",
+    "system": "60kVA main transformer S7 (=12-T1)",
+    "path": [
+      "Input 120112.02 (U) / 120113.02 (V) / 120114.02 (W) / 120111.02 (MP)",
+      "CT: S1T2 (=12-T2) L1, S1T3 (=12-T3) L2, S1T4 (=12-T4) L3; neutral 120201.01",
+      "Output u 120206 / v 120207 / w 120208 / mp 120209.01",
+      "→ S1F44 / S1F45 / S1F46 (=12-F10/F11/F12, 100A) → 120210.01 (L1) / 120211.01 (L2) / 120212.01 (L3), N → sheet 15 (=33/02.1)",
+      "Earth 120213, 12026; RC filters S1RC1, S1RC2 (N, B, Y, R, E)",
+      "Ammeter S1P1 (=12-P1): CT wires 120202 / 120204 / 120205 → selector S1S12 (=12-S2) → 120201.05 / 120201.06 → ammeter → 120203; earth 120201.03 / X2 120201.04"
+    ],
+    "protection": [
+      "S1F44/F45/F46 100A HRC"
+    ],
+    "possible_causes": [
+      "100A fuse blown",
+      "Transformer winding fault",
+      "Output cable loose"
+    ],
+    "checks": [
+      "415V on all three phases",
+      "Fuse continuity",
+      "If ammeter not reading: CT wires, selector S1S12, ammeter itself"
+    ],
+    "remedy": "Find the cause (short circuit / overload) before replacing the fuse. Do transformer IR test.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "MMR-01",
+    "sheet": "5",
+    "group": "GR21",
+    "fault": "MMR 1 phase sequence over under voltage S1K03 voltmeter network-1 not reading",
+    "system": "Network-1 MMR (S1K03 / =21K1) and voltmeter",
+    "path": [
+      "120103.04 / 120106.04 / 120109.04 → S1K03 L1 / L2 / L3 (self powered)",
+      "Voltmeter fuses S1F90 / S1F91 / S1F93 (=21-F1/F2/F3, 4A) input 120103.02 / 120106.02 / 120109.02, output 120103.03 / 120106.03 / 120109.03",
+      "→ selector S1S13 (RSW-V1, 21S1) → voltmeter S1P2 (=21-P01); from 120109.03 to S1T8 (100VA)",
+      "Contact 11-14: 210101 / 320410.01 → K01 coil (=32/08.1); 420308.01 → diagnosis (=42/03.4)",
+      "Contact 21-24: 110V DC+ → diagnosis display"
+    ],
+    "protection": [
+      "S1F90/F91/F93 4A"
+    ],
+    "possible_causes": [
+      "Phase sequence reversed",
+      "One phase missing",
+      "Voltage out of limits",
+      "MMR faulty"
+    ],
+    "checks": [
+      "S1H11 (MMR1 OK) lamp",
+      "Three-phase voltage on S1P2",
+      "MMR LED"
+    ],
+    "remedy": "If supply problem, inform power car / loco side; if MMR faulty, replace. K01 will not close unless MMR is OK.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "MMR-02",
+    "sheet": "6",
+    "group": "GR21",
+    "fault": "MMR 2 phase sequence S1K04 voltmeter network-2",
+    "system": "Network-2 MMR (S1K04 / =21K2) and voltmeter",
+    "path": [
+      "120117.04 / 120120.04 / 120123.04 → S1K04 L1 / L2 / L3",
+      "Fuses S1F94 / S1F95 / S1F96 (=21-F4/F5/F6, 4A): 120117.02→.03, 120120.02→.03, 120123.02→.03",
+      "→ selector S1S14 (RSW-V2, 21S2) → voltmeter S1P3 (=21-P02); 120120.02 / 120123.02 to S1T9",
+      "Contact 11-14: 210201 / 320410.01, 320406.16; 420309.01 → =42/03.05"
+    ],
+    "protection": [
+      "S1F94/F95/F96 4A"
+    ],
+    "possible_causes": [
+      "Same as MMR-01"
+    ],
+    "checks": [
+      "S1H12 (MMR2 OK)",
+      "S1P3 reading"
+    ],
+    "remedy": "Same as MMR-01.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "ASK-01",
+    "sheet": "7, 10",
+    "group": "GR23",
+    "fault": "anti skid device defect WSP S1U1 red indication",
+    "system": "Anti-skid device S1U1 (=23-U1)",
+    "path": [
+      "+110V DC (=32/03.2) → S1F63 (=32-F3, 6A) → 230101.01 → X1-41 → 230101.02 → VK11-5",
+      "VK11-5 → 230101.04 → pressure switch =23-S1 (S6S1) 1-4 → 230103.03 → VK11-6 → 230103.01 → X1-42 → 230103.02 → S1K05 (=23-K1) A1",
+      "-110V → S1F65 (=32-F4, 6A) → 230102.01 → K05 A2 → 230102.03 → X1-43 → 230102.04/.05/.09 → X1-33 → 230102.07/.08/.06",
+      "S1U1 connectors CN2/CN3: 1D 230102.02, 2D 230102.04, 3D 230102.05, 3C/4C/5C 230104.01/.03/.05; earth 230105.01",
+      "K05 contact 15-16 → 230104.04 → X1-44 → 230104.02",
+      "SUN fault information (2B / 5K) → +23 / -23 → diagnosis (=42/02.7)",
+      "Vacuum toilet criteria V<30 km/h (1J / ZJ) → X1-210/211 → 720104.04 / 720105.04 → =72/01.5, 01.6"
+    ],
+    "protection": [
+      "S1F63 6A (+)",
+      "S1F65 6A (-)"
+    ],
+    "possible_causes": [
+      "S1F63/S1F65 tripped",
+      "Speed sensor / tachometer wire faulty",
+      "Dump valve wire loose",
+      "Pressure switch S6S1 faulty",
+      "S1U1 unit fault"
+    ],
+    "checks": [
+      "Diagnosis S1H7 (anti-skid defect, red)",
+      "MCB status",
+      "S1U1 fault code",
+      "CN2/CN3 connectors and wire continuity"
+    ],
+    "remedy": "Repair sensor/valve/wire as per fault code; reset MCB.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "BAT-01",
+    "sheet": "8, 48",
+    "group": "GR32",
+    "fault": "battery not charging RBC cum EBC S1A3 battery charger S1F160",
+    "system": "RBC cum EBC S1A3 (=32-A1), AC 240V / DC 110V",
+    "path": [
+      "From sheet 15 L1.1 / L2.1 / L3.1 → 330125.21 / 330126.22 / 330127.17 → S1F160 (25A MCB) → 330125.21A / 330126.22A / 330127.17A",
+      "→ X3-01 / 02 / 03 → 330125.22 / 330126.23 / 330127.18 → S1A3; PE 320113.01, earth 320114.01",
+      "Output: 320210.02 → 320210.01 (+UA); 320110.02 → X3-04 → 320110.01 (+UA); 320111.02 → X3-05 → 320111.01 (-UA) → sheet 9",
+      "Battery S3 (=32-A2): X3-09 320104.03 → 320104.02; X3-08 320105.03 → 320105.02; +UB 320108.01, -UB 320109.01; earth 320114",
+      "Signals: RBC OK → X3-17/16 → 320405.21 / 420204.03 → =42/02.2; Battery not healthy → X3-15/14 → 320405.22 / 420210.03 → =42/02.5",
+      "X3 terminals (sheet 48): 1 = 330125.22, 2 = 330126.23, 3 = 330127.18 (AC input); 4 = 320110.01 (+UA, DC+); 4A = 320210.01 (+UA, DC+); 5 = 320111.01 (-UA, DC-)"
+    ],
+    "protection": [
+      "S1F160 25A MCB"
+    ],
+    "possible_causes": [
+      "No 415V or K44 open",
+      "S1F160 tripped",
+      "Charger fault",
+      "Battery fuse (sheet 9) blown",
+      "X3 terminal loose"
+    ],
+    "checks": [
+      "S1H3 (RBC OK, green) and S1H6 (Battery not healthy, red)",
+      "Charger AC input (X3 1-2-3)",
+      "DC output X3-4 / 5",
+      "Charge-discharge ammeter S1P8"
+    ],
+    "remedy": "Drawing note (sheet 48): if the battery charger is removed, short X3 terminals 4 and 4A for battery supply to the coach.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "BAT-02",
+    "sheet": "9",
+    "group": "GR32",
+    "fault": "battery fuse box positive negative S4 S5 40A 63A 250mA fuse blown",
+    "system": "Battery fuse box +ve S4 (=32-A3) and -ve S5 (=32-A4)",
+    "path": [
+      "+ve box S4: DC+ (+UA) 320110.01 → +LOAD; +UB 320108.01 → F2 (40A); R1 shunt (S4X1-12)",
+      "S4: F4 (250mA) → X1-04 → 320203.01 → X1-205 → 320203.02 (4+) → =42/01.1; F5 (250mA) → X1-05 → 320201.01 → X1-203 → 320201.02 (3+) → =42/01.1",
+      "-ve box S5: battery -ve 320109.01 → X1-02 → F1 (40A); DC- (-VA) 320111.01 → X1-01 → F1 (63A) → -LOAD → S1F43 (25A)",
+      "S5: X1-04 → F4 (250mA) → 320204.01 → X1-206 → 320204.02 (4-); X1-05 → F1 (250mA) → 320202.01 → X1-204 → 320202.02 (3-); X1-06 → F1 (40A) → 320206.02 (5-) → =32/01.3",
+      "Earth 320207 (S4), 320208 (S5)"
+    ],
+    "protection": [
+      "F2 40A",
+      "F1 63A",
+      "F1 40A",
+      "F4/F5/F1 250mA (meter circuits)"
+    ],
+    "possible_causes": [
+      "40A/63A fuse blown → whole DC load off",
+      "250mA fuse blown → no ammeter/voltmeter reading"
+    ],
+    "checks": [
+      "Fuse continuity",
+      "Battery terminal voltage",
+      "Shunt R1 connection"
+    ],
+    "remedy": "Fit a fuse of the same rating; if it blows repeatedly, look for a short or earth fault.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "DC-01",
+    "sheet": "10",
+    "group": "GR32",
+    "supply": "110V DC",
+    "fault": "110V DC distribution S1F42 S1F43 25A main DC bus light control DC/DC converter",
+    "system": "110V DC main bus and first branches",
+    "path": [
+      "+ve: =32/02.8 → S1F42 (=32-F1, 25A, 6mm²) → 320301.01 → bus 320301.03 … 320301.08 (+120) → =32/04.1, 32/06.1",
+      "-ve: =32/02.8 → S1F43 (=32-F2, 25A) → 320302.01 → bus 320302.03 … 320302.08 (-120); earth 320315.01 / .02",
+      "Anti-skid: S1F63 (6A) → 230101.01 (+1); S1F65 (6A) → 230102.01 (-1) → =23/01.1",
+      "Light control: S1F24 (=32-F5, 2A) → 320303.01 → +2 (terminal 87) → =32/08.1; -2 (terminal 88) → 320304.01 → S1F24 (6A pole)",
+      "DC/DC converter: S1F29 (=32-F10, 6A) → 320313.01 (+7) → =32/05.1; -7 → 320314.01"
+    ],
+    "protection": [
+      "S1F42 25A",
+      "S1F43 25A",
+      "S1F63/S1F65 6A",
+      "S1F24",
+      "S1F29 6A"
+    ],
+    "possible_causes": [
+      "If S1F42/F43 blown, all DC loads off",
+      "Branch MCB tripped"
+    ],
+    "checks": [
+      "110V DC on the bus",
+      "MCB of each branch"
+    ],
+    "remedy": "Reset the branch MCB; if it trips repeatedly, look for a short/earth in that branch.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "DC-02",
+    "sheet": "11",
+    "group": "GR32",
+    "supply": "110V DC",
+    "fault": "110V DC branch telephone diagnosis power supply AC control pump control exhaust AEL accident emergency light",
+    "system": "110V DC branches (sheet 11)",
+    "path": [
+      "+120 bus 320301.09 … .17; -120 bus 320302.09 … .17",
+      "Telephone (first class): S1F31 (=32-F12, 6A) → 320403 → +9 (terminal 320); -9 (321) → 320404.01",
+      "Diagnosis: S1F32 (=32-F13, 6A) → 320405.01 → +10 → =42/01.4; -10 → 320406.01",
+      "Power supply: S1F33 (=32-F14, 10A) → 320407.01 → +11 (322); -11 (323) → 320408.01",
+      "Air condition unit: S1F35 (=32-F19, 6A) → +19 → =61/01.1; -19",
+      "Pump control: S1F36 (=32-F20, 6A) → 320505.01 → X1-23 → +16 → =33/08.1; -16 → X1-24 → 320506.01",
+      "S1F15 (6A) → 320301.01A → +15 → =61/01; -15 → 320302.01A (column heading in drawing: Exhaust fan)",
+      "AEL: S1F162 (6A) → push button S1S09 (AEL check) → 320411.01 → terminals 306/307 → Accident emergency light → 308/309 → 320412.01 → 6A MCB (marked S1F102 in drawing)"
+    ],
+    "protection": [
+      "S1F31 6A",
+      "S1F32 6A",
+      "S1F33 10A",
+      "S1F35 6A",
+      "S1F36 6A",
+      "S1F15 6A",
+      "S1F162 6A"
+    ],
+    "possible_causes": [
+      "Related MCB tripped",
+      "Short on load side"
+    ],
+    "checks": [
+      "MCB status and output voltage"
+    ],
+    "remedy": "Reset MCB; find and fix the cause.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "DC-03",
+    "sheet": "12",
+    "group": "GR32",
+    "supply": "110V → 24V DC",
+    "fault": "DC/DC converter 110V 24V S1U2.1 sanitary control loudspeaker supply S1F37 S1F38",
+    "system": "DC/DC converter S1U2.1 (=32-U1) and 24V branches",
+    "path": [
+      "Input +2 ← 320313.01; -3 ← 320314.01; PE 3205.02 → earth",
+      "Output +5 (+ve) → 320503.01; -4 (-ve) → 320504.02",
+      "Sanitary control: S1F37 (=32-F21, 10A) → 320507.01 → X1-25 → +24.1 → =72/01.3; -24.1 → X1-26 → 320508.01",
+      "Loudspeaker (PIS): S1F38 (=32-F22, 10A) → 320513.01 → X1-27 → +24.6 → =45/01.6 (and =21/01.5, =21/02.6); X1-28 → 320514.01",
+      "Bus 320511.01/.02 (+), 320512.01/.02 (-)"
+    ],
+    "protection": [
+      "S1F29 6A (input)",
+      "S1F37 10A",
+      "S1F38 10A"
+    ],
+    "possible_causes": [
+      "Converter faulty",
+      "S1F29 tripped",
+      "24V branch short"
+    ],
+    "checks": [
+      "Measure 110V input and 24V output"
+    ],
+    "remedy": "If no output, replace the converter.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "LT-01",
+    "sheet": "13, 2",
+    "group": "GR32/52",
+    "supply": "110V DC",
+    "fault": "coach lights not working main light reading light night light K49 light contactor",
+    "system": "Lighting control (S1K49) and light circuits",
+    "path": [
+      "K49 coil: +VE (F42) → 320301.03 → S1F24 (2A) → 320303.01 → STOP PB S10 (NC) → 320303.02 → ON PB S08 (NO) [in parallel K49 aux NO 320303.03] → 320303.04 → 320303.05 → S1K49 → 320304.01 → S1F24 → 320302.03 → -VE (F43)",
+      "Light MCBs (on +K49 / -K49 lines): 50% main lights passenger area – S1F39, S1F40 (10A); 50% reading lights – S1F27, S1F28 (6A); night light – S1F34 (6A); main lights entrance & sanitary – S1F25 (6A)",
+      "Others (as per sheets 1/2): S1F163 lighting circuit K-49; S1F164 CCTV; S1F165 / S1F166 auto sliding door 1/2 (10A); S1F167 infotainment (10A); S1F168 LED light of SBC; S1F169 spare",
+      "Output terminals X1-112 … 119, 121, 122, 103, 106, 108, 109, 70 … 81"
+    ],
+    "protection": [
+      "S1F24 2A (control)",
+      "Separate MCB for each light circuit"
+    ],
+    "possible_causes": [
+      "S1F24 tripped → K49 will not close",
+      "STOP PB S10 stuck / open",
+      "K49 coil faulty",
+      "MCB of a particular circuit tripped",
+      "Short in light fitting"
+    ],
+    "checks": [
+      "All lights off: S1F24, S10, S08, K49 coil",
+      "Half lights off: related 50% MCB",
+      "Voltage at terminal X1"
+    ],
+    "remedy": "If all lights are off check the control circuit; if one group is off check that MCB and wiring.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "LMS-01",
+    "sheet": "14",
+    "group": "GR33",
+    "supply": "415V AC",
+    "fault": "local main supply shore supply A14X1 A15X1 K41 K42 not closing",
+    "system": "Local mains supply 1 & 2 (K41 / K42), MMR S1K45",
+    "path": [
+      "A14X1 (=33-X1) supply-1: S1 330106.01, S2 330107.01, S3 330108.01, S7 330104.02, 02 330109.01 (earth)",
+      "K41 coil: 330106.02 → S1F67 (=33-F3, 2A) → 330114.01 → S1K42 NC (11-12) → 330116.01 → S1A2S2 (11-12) → 330121.01 → S1K41 (=33-K3) A1; A2 → 330104.05 → X1-229",
+      "A15X1 (=33-X2) supply-2: 330101.01, 330102.01, 330103.01, 330104.01, 330105.01 (earth)",
+      "K42 coil: 330101.02 → S1F68 (=33-F2, 2A) → 330113.01 → S1K41 NC (21-22) → 330115.01 → S1A2S1 (21-22) → 330117.01 → S1K42 (=33-K2) A1; A2 → 330104.04 → X1-230",
+      "Power: K41/K42 → 330110.02 / 330111.02 / 330112.02 → S1F47 / S1F48 / S1F49 (=33-F19/F20/F21, 80A) → 330118.01 / 330119.09 / 330120.01, N 330104.06 → S1K43 (=32-K8) 1-8 → 330125.01 / 330126.01 / 330127.01 / 330128.01 (L1.3, L2.3, L3.3, N3) → =33/02.1",
+      "LLS 330130.01 and N.LS 330131.01 → sheet 12/1 (S1F156 2A)",
+      "MMR S1K45 (=33-K6): 330125.02 / 330126.02 / 330127.02 → S1F69 / S1F70 / S1F71 (=33-F30/F31/F32, 2A) → 330122 / 330123 / 330124 → U / V / W; contacts → diagnosis S1H10, RMPU controller (610101.08, 610124.01)"
+    ],
+    "protection": [
+      "S1F67 2A",
+      "S1F68 2A",
+      "S1F47/F48/F49 80A",
+      "S1F69/F70/F71 2A"
+    ],
+    "possible_causes": [
+      "S1A2 not in local mains position",
+      "K41-K42 interlock",
+      "2A control fuse",
+      "Wrong phase sequence → K45",
+      "80A fuse"
+    ],
+    "checks": [
+      "S1H4 / S1H5 (Local main supply 1/2) lamps",
+      "S1H10 (415V OK)",
+      "Voltage and phase sequence at A14X1/A15X1 sockets"
+    ],
+    "remedy": "Correct switch position, fuses and phase sequence.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "415-01",
+    "sheet": "15",
+    "group": "GR33",
+    "supply": "415V AC",
+    "fault": "415V supply contactor K44 not closing 415V not available transformer supply",
+    "system": "Supply contactor S1K44 (=33-K1)",
+    "path": [
+      "Transformer output L1 120210.01, L2 120211.01, L3 120212.01, N 120209.09",
+      "K44 coil: L1 → 120210.03 → S1F72 (=33-F1, 2A) → 330201.01 → S1K43 NC (21-22) → 330202.01 → K44 A1; A2 → 120209.02 (N)",
+      "K44 contacts 1-8 → 330125.01 (L1.3) / 330126.01 (L2.3) / 330127.01 (L3.3) / 330128.01 (N3)",
+      "→ 330125.03 (L1.2) / 330126.02 (L2.2) / 330027.02 (L3.3) / 330128.03 (N.2) → =33/03.1 (AC loads)",
+      "RBC tap L1.1 / L2.1 / L3.1 → =32/01.1",
+      "Insulation control L1/L2 → =93/01.4"
+    ],
+    "protection": [
+      "S1F72 2A"
+    ],
+    "possible_causes": [
+      "No transformer output (HV-04)",
+      "S1F72 blown",
+      "Interlock because K43 is ON (local mains on)",
+      "K44 coil faulty"
+    ],
+    "checks": [
+      "S1H10 (415V OK)",
+      "Voltage at K44 A1-A2"
+    ],
+    "remedy": "Repair fuse/coil. K43 and K44 never close together.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "415-02",
+    "sheet": "15",
+    "group": "GR33",
+    "supply": "415V → 190V AC",
+    "fault": "laptop mobile charging socket not working 3/5 kVA transformer 190V S1F100 S1F102 S1F106 S1F107 electric socket S1F41",
+    "system": "Laptop/mobile charging (415/190V, 3/5kVA)",
+    "path": [
+      "Input L1/L2/L3 → 330125.30 / 330126.30 / 330127.30 → S1F106 → transformer (415V-R/Y/B terminals 328/329/330)",
+      "Output 190V-R/Y/B (325/326/327) → S1F107 → R / Y / B",
+      "Sockets: S1F100 (16A) → 330601.01 → 331; S1FA101 (16A) → 330602.01 → 332; S1F102 (16A) → 330603.01 → 333; N 330604.01 → 334",
+      "DP AC 6A S1F41 → 330606.01 / 330607.01 → X1-226 / 227 (electric socket); 330604.02 / 330601.02",
+      "Control insulation 330604.04 / 330601.04 → =93/1"
+    ],
+    "protection": [
+      "S1F106",
+      "S1F107",
+      "S1F100/S1FA101/S1F102 16A",
+      "S1F41 6A"
+    ],
+    "possible_causes": [
+      "MCB tripped",
+      "Transformer faulty",
+      "Socket or wire loose",
+      "Earth fault (insulation monitor)"
+    ],
+    "checks": [
+      "Transformer 415V input and 190V output",
+      "MCB of each phase"
+    ],
+    "remedy": "Repair MCB/socket of the affected phase.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "AC-VF",
+    "sheet": "16, 31",
+    "group": "GR33/61",
+    "supply": "415V AC",
+    "fault": "ventilation fan blower not working U1M4 U2M4 S1F01 S1F02 K26 K28",
+    "system": "Ventilation fan Unit-1 (U1M4, 0.8kW) and Unit-2 (U2M4)",
+    "path": [
+      "Unit-1: L1.2/L2.2/L3.2 330125.03 / 330126.02 / 330127.02 → MPCB S1F01 (33F05, 4A) → 330301 / 330303 / 330305 → S1K26 (=61-K3) 13-14 / 33-34 / 43-44 → 330302.01 / 330304.01 / 330306.01 → X1-231/232/233 → 330302.02 / 330304.02 / 330306.02 → U1-X1 1/2/3 (U/V/W); PE X1-234 330307.02",
+      "Capacitor: S1F120 (2.5A) 330302.03 / 330304.03 / 330306.03",
+      "Unit-2: 330125.05 / 330126.04 / 330127.04 → S1F02 (33F06, 4A) → 330308 / 330310 / 330312 → S1K28 (=61-K5) → 330309.01 / 330311.01 / 330313.01 → X1-235/236/237 → U2-X1 1/2/3; PE X1-238 3303.14.02; capacitor S1F121",
+      "K26 coil (sheet 31): X1-163 → TOP switch S10 (U1M4F1, U1-X3 15-16) → X1-164 → 610404.01/.02 → RSW1 S1S15 → 610404.03 → S1F131 (2/3A) → 610404.04 → K26",
+      "K28 coil: X1-166 → S11 (U2M4F1) → X1-167 → 610413.01/.02 → RSW2 → S1F133 (2/3A) → 610413.04 → K28",
+      "MPCB NO aux → RMPU controller"
+    ],
+    "protection": [
+      "S1F01/S1F02 MPCB 4A",
+      "Motor TOP (thermal overload protector)",
+      "S1F131/S1F133 control MCB"
+    ],
+    "possible_causes": [
+      "MPCB tripped (overload)",
+      "TOP open (motor hot)",
+      "K26/K28 coil or contact faulty",
+      "Control MCB tripped",
+      "Motor bearing jammed"
+    ],
+    "checks": [
+      "MPCB status",
+      "Motor current and winding resistance",
+      "TOP continuity (when cold)",
+      "K26/K28 coil voltage"
+    ],
+    "remedy": "If the blower does not run, the compressor will not run either (interlock). Fix the cause and reset the MPCB.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "AC-U1",
+    "sheet": "17, 33",
+    "group": "GR33/61",
+    "supply": "415V AC",
+    "fault": "RMPU unit 1 compressor 1.1 1.2 condenser fan 1.1 1.2 heater 1 not working tripping U1M1 U1M2 U1M3 U1M7",
+    "system": "RMPU Unit-1 power circuit",
+    "path": [
+      "Compressor 1.1 (U1M1 / =33-M3, 6.5kVA): MPCB S1F03 (=33-F7, 16A) → 330401 / 330403 / 330405 → S1K33 (=61-K14) → 330402.01 / 330404.01 / 330406.01 → X1-239/240/241 (PE 242, 330407.02) → U1-X2 14/3/16; capacitor S1F124 6A",
+      "Compressor 1.2 (U1M2 / =33-M4, 6.5kVA): S1F05 (=33-F9, 16A) → 330410 / 330412 / 330414 → S1K34 (=61-K15) → 330411.01 / 330413.01 / 330415.01 → X1-243/244/245 → U1-X2 5/18/7; capacitor S1F125 6A",
+      "Condenser fan 1.1 (U1M3 / =33-M5, 0.75kW): S1F06 (=33-F10, 4A) → 330417 / 330419 / 330421 → S1K31 (=61-K12) → 330418.01 / 330420.01 / 330422.01 → X1-253/254/255 → U1-X1 4/5/6; capacitor S1F122 2.5A",
+      "Condenser fan 1.2 (U1M7 / =33-M6, 0.75kW): S1F07 (=33-F11, 4A) → 330423 / 330425 / 330427 → S1K32 (=61-K13) → 330424.01 / 330426.01 / 330428.01 → X1-256/257/258 → U1-X1 7/8/9; capacitor S1F123 2.5A",
+      "Heater 1 (U1E3): MCB S1F08 (=33-F12, 16A) → 330430 / 330431 / 330433 → S1K35 (=61-K16) → 330429.01 / 330432.01 / 330434.01 → X1-247/248/249 → U1-X2 20/9/22; thermal switch U1F7",
+      "Control coils (sheet 33): K31 ← S1A1 X302-2 → 610601.01 → X1-176 → RSW1 → S1F135; K32 ← X302-3 → 610602.01 → X1-177 → S1F136",
+      "K33 ← X302-4 → 610605.01 → X1-180 → U1-X3-20 → HP/LP switch =61-S19 (U1F1) → U1-X3-18 → X1-181 → 610604.01/.02 → RSW1 → S1F137 → 610604.04 → K33",
+      "K34 ← X302-5 → 610608.01 → X1-183 → U1-X3-21 → =61-S20 (U1F4) → U1-X3-19 → X1-184 → RSW1 → S1F138 → 610607.04 → K34",
+      "K35 ← X302-8 → 610610.01 → X1-186 → aux contact of vent fan-1 MPCB (F01) → 610610.02 → S1F139 → 610610.03 → K35",
+      "Return (33) bus 610102.17 … 610102.23"
+    ],
+    "protection": [
+      "MPCB S1F03/S1F05 16A",
+      "MPCB S1F06/S1F07 4A",
+      "MCB S1F08 16A",
+      "HP/LP switches",
+      "Condenser fan TOP",
+      "Control MCB S1F135-S1F139"
+    ],
+    "possible_causes": [
+      "HP cut-out (dirty condenser / condenser fan off)",
+      "LP cut-out (low gas)",
+      "MPCB tripped (overload / phase loss)",
+      "Capacitor MCB tripped",
+      "Contactor coil/contact faulty",
+      "Blower not running (interlock)",
+      "No output from controller"
+    ],
+    "checks": [
+      "Fault on S1A1 display",
+      "MPCB status",
+      "HP/LP switch continuity (S3-S9 on sheet 31)",
+      "Motor current",
+      "Condenser coil clean or not"
+    ],
+    "remedy": "First find the cause (HP/LP/overload), then reset. Gas related issues go to the AC mechanical team.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "AC-U2",
+    "sheet": "18, 34",
+    "group": "GR33/61",
+    "supply": "415V AC",
+    "fault": "RMPU unit 2 compressor 2.1 2.2 condenser fan 2.1 2.2 heater 2 not working U2M1 U2M2 U2M3 U2M7",
+    "system": "RMPU Unit-2 power circuit",
+    "path": [
+      "Compressor 2.1 (U2M1 / =33-M7, 6.5kVA): MPCB S1F09 (=33-F13, 16A) → 330501 / 330503 / 330505 → S1K38 (=61-K19) → 330502.01 / 330504.01 / 330506.01 → X1-259/260/261 (PE 262) → U2-X2 14/3/16; capacitor MCB 6A",
+      "Compressor 2.2 (U2M2 / =33-M8, 6.5kVA): S1F11 (=33-F15, 16A) → 330510 / 330512 / 330514 → S1K39 (=61-K20) → 330511.01 / 330513.01 / 330515.01 → X1-263/264/265 → U2-X2 5/18/7; capacitor MCB 6A",
+      "Condenser fan 2.1 (U2M3 / =33-M9, 0.75kW): S1F12 (=33-F16, 4A) → 330516 / 330518 / 330520 → S1K36 (=61-K17) → 330517.01 / 330519.01 / 330521.01 → X1-273/274/275 → U2-X1 4/5/6",
+      "Condenser fan 2.2 (U2M7 / =33-M10, 0.75kW): S1F13 (=33-F17, 4A) → 330522 / 330524 / 330526 → S1K37 (=61-K18) → 330523.01 / 330525.01 / 330527.01 → X1-276/277/278 → U2-X1 7/8/9",
+      "Heater 2 (U2E3): S1F14 (=33-F18, 16A) → 330527 / 330530 / 330532 → S1K40 (=61-K21) → 330528.01 / 330531.01 / 330533.01 → X1-267/268/269 → U2-X2 20/9/22; thermal U2F7",
+      "Control (sheet 34): K36 ← S1A1 X502-5 → 610701.01 → X1-187 → RSW2 → S1F140; K37 ← X502-4 → 610702.01 → X1-188 → S1F141",
+      "K38 ← X502-3 → 610705.01 → X1-191 → U2-X3-20 → =61-S21 (U2F1) → U2-X3-18 → X1-192 → RSW2 → S1F142 → 610704.04",
+      "K39 ← X502-2 → 610708.01 → X1-194 → U2-X3-21 → =61-S22 (U2F4) → U2-X3-19 → X1-196 → S1F143 → 610707.04",
+      "K40 ← X502-1 → 610710.01 → X1-197 → vent fan-2 MPCB (F02) aux → S1F144 → 610710.03",
+      "Return bus 610102.24 … 610102.29"
+    ],
+    "protection": [
+      "S1F09/S1F11 16A",
+      "S1F12/S1F13 4A",
+      "S1F14 16A",
+      "S1F140-S1F144"
+    ],
+    "possible_causes": [
+      "Same as AC-U1 (Unit-2 parts)"
+    ],
+    "checks": [
+      "Same as AC-U1"
+    ],
+    "remedy": "Same as AC-U1.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "EXF-01",
+    "sheet": "19",
+    "group": "GR33",
+    "supply": "415V AC",
+    "fault": "exhaust fan not working S10M1 S15M1 S11M1 pantry exhaust S1F15 S1F85 S1F86 S1F87",
+    "system": "Exhaust fans",
+    "path": [
+      "MCB S1F15 (=33-F25, 16A) → 330613 / 330614 / 330615 → 330609.03 / 330610.03 / 330611.03 → X1-279/280/281 (282 earth)",
+      "Exhaust fan circuit (S10M1 / =33-M11): MPCB S1F85 (=33-Q3, 0.63A) → 330613.01 / 330614.01 / 330615.01 → X1-350/351/352 (353) → U4-X2 1/2/3/4; earth 330822",
+      "Exhaust fan car end-2 (S15M1 / =33-M12): S1F86 (=33-Q4, 0.63A) → 330616.01 / 330617.01 / 330618.01 → X1-354…357 → U5-X3; earth 330623",
+      "Exhaust fan pantry (S11M1 / =33-M13): S1F87 (=33-Q5, 0.63A) → 330619.01 / 330620.01 / 330621.01 → X1-358…361 → U3-X1; earth 330624",
+      "Distribution wires 330609.02/.04/.05, 330610.02/.04/.05, 330611.02/.04/.05, 330612.02/.03/.04"
+    ],
+    "protection": [
+      "S1F15 16A",
+      "S1F85/S1F86/S1F87 MPCB 0.63A"
+    ],
+    "possible_causes": [
+      "MPCB tripped",
+      "Motor jammed/burnt",
+      "Wire loose"
+    ],
+    "checks": [
+      "MPCB, motor winding, X1 terminal voltage"
+    ],
+    "remedy": "Fix the cause and reset the MPCB.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "PAN-01",
+    "sheet": "20",
+    "group": "GR33",
+    "supply": "415V / 230V AC",
+    "fault": "pantry water boiler soup boiler hot case bottle cooler refrigerator coffee maker mini printer not working",
+    "system": "Pantry equipment",
+    "path": [
+      "Water boiler A11: S1F16 (=33-F27, 16A) → 330701.01 / 330702.01 → X1-283/284/285 → 330701.02/.03, 330702.02/.03, 330703.02",
+      "Soup boiler A12: S1F17 (=33-F28, 10A) → 330704.01 / 330705.01 → X1-286/287/288",
+      "Hot case A10: S1F18 (=33-F26, 16A) → 330707.01 / 330708.01 → X1-289/290/291",
+      "Bottle cooler A13: S1F19 (=33-F29, 6A) → 330710.01 / 330711.01 → X1-292/293/294",
+      "Refrigerator A22: S1F20 (6A) → 330713.01 / 330714.01 → X1-295/296/297",
+      "Coffee maker A25: S1F150 (6A)",
+      "Mini printer A28: S1F161 (6A)",
+      "Earth 330715, 330717"
+    ],
+    "protection": [
+      "Separate MCB for each appliance"
+    ],
+    "possible_causes": [
+      "MCB tripped",
+      "Heater element faulty",
+      "Earth fault"
+    ],
+    "checks": [
+      "MCB, socket voltage, element resistance and IR"
+    ],
+    "remedy": "Fix the cause and reset the MCB.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "WP-01",
+    "sheet": "21",
+    "group": "GR33",
+    "supply": "415V AC + 110V DC control",
+    "fault": "water pump not working main water tank empty S23M1 S23M2 pump control unit S1A5 K24 K25",
+    "system": "Water pump 1 and 2 (274W, 0.54A)",
+    "path": [
+      "Pump-1 (S23M1 / =33-M13): L1.2/L2.2/L3.2 330125.20 / 330126.21 / 330127.16 → MPCB S1F21 (=33-Q1, 1-1.6A) → 330801 / 330803 / 330805 → S1K24 (=33-K6) → 330802.01 / 330804.01 / 330806.01 → X1-298/299/300 (PE 301) → VX8 X4 01/02/03",
+      "Pump-2 (S23M2 / =33-M14): 330125.30 / 330126.30 / 330127.30 → S1F22 (=33-Q2, 1-1.6A) → 330812 / 330814 / 330816 → S1K25 (=33-K7) → 330813.01 / 330815.01 / 330817.01 → X1-302/303/304 (305 PE) → VX9 X4 04/05/06",
+      "Motor TOP: S13S1 (=33-S1) 330810.02 / 330811.02 (X1-34/35); S13S2 (=33-S2) 330819.02 / 330820.02 (X1-29/30)",
+      "Pump control unit S1A5: +110V DC (=3204.7) → 330505.04 → A5-X1; TS1 ← 330810.01, TS2 ← 330819.01, TS1.1 ← 330811.03, TS2.2 ← 330820.03",
+      "Output P1.2 → 330824 → relay S1K124 (=32-K6); P2.2 → 330825 → S1K125 (=32-K7); -110V 330506.02 / 330506.03",
+      "MPCB aux 97-98: 330810.03 (Q1), 330819.03 (Q2); X1-99 330826"
+    ],
+    "protection": [
+      "S1F21/S1F22 MPCB 1-1.6A",
+      "Motor TOP",
+      "S1F36 6A (pump control DC)"
+    ],
+    "possible_causes": [
+      "Tank empty (dry run protection)",
+      "MPCB tripped",
+      "TOP open",
+      "S1F36 tripped → no 110V at control unit",
+      "K124/K125 relay faulty",
+      "Level sensor wire"
+    ],
+    "checks": [
+      "110V DC input at S1A5",
+      "MPCB status",
+      "TOP continuity",
+      "K24/K25 coil voltage"
+    ],
+    "remedy": "Repair as per cause; replace motor if jammed.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "DIA-01",
+    "sheet": "22",
+    "group": "GR42",
+    "supply": "110V DC",
+    "fault": "diagnosis ammeter voltmeter earth leakage DC network charge discharge consumer current S1P8 S1P9 S1P10 lamp test",
+    "system": "Diagnosis meters and earth leakage",
+    "path": [
+      "Charge-discharge ammeter S1P8 (=42-P1): +3 → 320201.02; +4 → 320203.02 (from shunt)",
+      "Consumer current ammeter S1P9 (=42-P2): -3 → 320202.02; -4 → 320204.02",
+      "DC network earth leakage: voltmeter S1P10 (=42-P3) + push buttons S1S3 (=42-S1) and S1S4 (=42-S2); wires 410101.01, 420102.01/.02, 420103.01/.02; X1-89 / 90 → earth (420101.02 / .03)",
+      "+10 (110VDC+) =32/04.3 → 320405.03 / .04 / .05 (+10.1 → =42/02.1)",
+      "Lamp test push button S1S5 (=42-S3) 13-14 → 420104.03 → +LT bus 420104.04",
+      "Supply network-1 lamp S1H1 (green): S1K01 43-44 → 420106 → H1",
+      "-10 → X1-100 → 320406.02 / .04 / .06; -13 → 320406.05 → =43/01.1"
+    ],
+    "protection": [
+      "S1F32 6A (diagnosis)"
+    ],
+    "possible_causes": [
+      "No meter reading → 250mA fuse (sheet 9)",
+      "High earth leakage reading → earth fault in DC circuit"
+    ],
+    "checks": [
+      "Pressing S1S3 shows +ve to earth, S1S4 shows -ve to earth voltage",
+      "All lamps glow on lamp test or not"
+    ],
+    "remedy": "If earth fault found, switch off MCBs one by one to locate the faulty circuit.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "DIA-02",
+    "sheet": "23, 24",
+    "group": "GR42",
+    "supply": "110V DC",
+    "fault": "indication lamp diagnosis panel S1H1 S1H2 S1H3 S1H4 S1H5 S1H6 S1H7 S1H8 S1H9 S1H10 S1H11 S1H12 green red meaning",
+    "system": "Diagnosis PCB S1A29 indication lamps",
+    "path": [
+      "S1H1 green – Supply network-1 (K01 43-44, 420106)",
+      "S1H2 green – Supply network-2 (K02 43-44 → 420202)",
+      "S1H3 green – RBC OK (X1-92 → 420204.01 / .02)",
+      "S1H4 green – Local main supply-1 (K42 43-44 → 420208)",
+      "S1H5 green – Local main supply-2 (K41 13-14 → 420209)",
+      "S1H6 red – Battery not healthy (X1-93 → 420210.01 / .02, 420213.01)",
+      "S1H7 red – Anti-skid device defect (X1-94 / 98 → 420212.01 / .02)",
+      "S1H8 red – Insulation control AC 110V (S1A6 11-14, =93/01.3)",
+      "S1H9 red – Insulation control AC 415V (S1A7 11-14)",
+      "S1H10 green – 415V OK (K45 43-44 → 420307)",
+      "S1H11 green – MMR 1 OK (S1K03 11-14 → 420308.01)",
+      "S1H12 green – MMR 2 OK (S1K04 11-14 → 420309.01)",
+      "S1H13 / S1H14 / S1H15 – spare",
+      "Bus: +10.1 320405.07 … .21; +LT 420104.05 … .12; -10 320408.07 … .12, 320406.13 … .19"
+    ],
+    "remedy": "If a red lamp glows see the related entry (Battery → BAT-01, Anti-skid → ASK-01, Insulation → INS-01). If a green lamp does not glow, that supply is absent.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "EB-01",
+    "sheet": "25",
+    "group": "GR43",
+    "supply": "110V DC",
+    "fault": "emergency brake alarm chain pulling handle indication lamp outdoor S1K18",
+    "system": "Emergency brake handles and outdoor indicators",
+    "path": [
+      "+43 (=42/03.7) → 320405.19 → S1K41 43-44 ∥ S1K42 43-44 → 430101.02 → 430101.01 → S1K18 (=43-K1) A1 (External power supply); A2 → -43",
+      "K18 contact 15-18 → 430102.01 → X1-99",
+      "Handles: 320425.20 → X1-95 → 320405.23 / .30 → S24S1 (=43-S1), S16S1 (=43-S3) [+S16 1.2 / 3.4]; 320405.29 / .25 / .26 → S25S1 (=43-S2), S17S1 (=43-S4) [+S17]; 320405.27 / .28 → S18S1 (=43-S5) [+S18]",
+      "Handle outputs 430102.04 / .05 / .06 / .08 / .09 / .02 / .10 / .11 → X1-99",
+      "Outdoor lamps S26H1 (=43-H1) and S27H1 (=43-H2) → 430102.07; earth 4301PE.01 … .05",
+      "-43 (=42/01.8) → 320406.15 → X1-101 → 320406.16 / .17"
+    ],
+    "possible_causes": [
+      "Handle not reset",
+      "Handle switch shorted",
+      "Lamp fused",
+      "Wire loose"
+    ],
+    "checks": [
+      "Which handle was pulled (which side outdoor lamp glows)",
+      "Handle switch 3-4 continuity"
+    ],
+    "remedy": "Reset the handle; replace switch/lamp.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "PA-01",
+    "sheet": "26, 27, 28",
+    "group": "GR45",
+    "supply": "24V DC",
+    "fault": "loudspeaker PA system not working LAR 78 amplifier speaker volume control UIC line",
+    "system": "Loudspeaker system (LAR 78 / S1U3)",
+    "path": [
+      "Power +24.6 → 320513.02; -24.6 → 320514.02 (from S1F38 10A)",
+      "UIC line (car end-1 L30X1 / L33X1 / L34X1, car end-2 L31X1 / L35X1 / L36X1, 22 pin) → 450101.01 … 450109.01 → X1-13, 08, 07 … 01 → LAR 78",
+      "Output: A → X1-36 → 450112.01; B → X1-37 → 450111.01; C → X1-38 → 450110.01 (=45/02.1)",
+      "Speakers (3W) + line transformers: B1/T1 (L40) 450203/450204; B2/T2 (L41) 4502.05/4502.06; B3/T3 (L42); B4/T4 (L43) 4502.09/450210; B5/T5 (L44) 450211/450212; B6/T6 (L45) 450213/450214; B7/T7 (L46) 450301/450302; B8/T8 (L47) 450303/450304; B9/T9 (L48) 450305/450306",
+      "A line 450102.04 / .05, 450112.03 … .18; U line 450202.04 … .17",
+      "Volume control S1R1 (=45-R1): X1-39 → 450202.01; B → 450111.02; C → 450110.02"
+    ],
+    "protection": [
+      "S1F38 10A"
+    ],
+    "possible_causes": [
+      "No 24V",
+      "Amplifier faulty",
+      "Volume control faulty",
+      "One speaker or transformer open",
+      "UIC coupler dirty"
+    ],
+    "checks": [
+      "24V at S1U3",
+      "A/U line continuity",
+      "If one speaker is silent, check its transformer and wire"
+    ],
+    "remedy": "Replace/repair the part concerned.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "ACC-01",
+    "sheet": "29, 30",
+    "group": "GR61",
+    "supply": "110V DC",
+    "fault": "AC controller faulty temperature sensor RMPU compact control unit S1A1 S1H15 bypass RSW S1F35",
+    "system": "AC control – S1A1 compact control unit and sensors",
+    "path": [
+      "+15 → S1F35 (=61-F1, 6A) → 610101.01A → RSW S1S16 (bypass, Unit-1/2) → 610101.01B → X1-124 / 125 → 610101.01 … .07 → S1A1 (X301, X104, X502, X302, X501)",
+      "-15 → S1F35 (3-4) → 610102.01 → RSW → 610102.01B → X1-126 / 127 → 610102.02 … .06",
+      "Passenger compartment sensors: S12B1 (=61-B1) → 610105.01 / 610106.01 → X1-128 / 129 → S1A1 X402; S13B1 (=61-B2) → 610108.01 / 610109.01 → X1-130 / 131",
+      "Outside air: U1B1 (=61-B3) → 610112.01 / 610113.01 → X1-132 / 133; U2B1 (=61-B5) → 610118.01 / 610119.01 → X1-136 / 137",
+      "Duct air: U1B2 (=61-B4) → 610114.01 / 610117.01 → X1-134 / 135; U2B2 (=61-B6) → 610121.01 / 610123.01 → X1-138 / 139",
+      "Resistors S1R2 (=61-R1, 10k) X1-314/315; S1R3 (=61-R2, 1k) X1-316/317; switch S12S1",
+      "MMR S1K45 contact → 610124.01 → X1-140 → S1A7 X707",
+      "Controller faulty lamp S1H15 (=61-H1): X501 → 610125.01 → X1-148 → 610125.02; 610102.10 → X1-149",
+      "DC/DC S1A8 (=61-U1, 110/24V) for pressure transducers/LCD: input 610101.09 / 610102.11 → 610204.01 → X1-152"
+    ],
+    "protection": [
+      "S1F35 6A",
+      "S1F134 (spare)"
+    ],
+    "possible_causes": [
+      "S1F35 tripped",
+      "Sensor open/short",
+      "Controller fault",
+      "MMR K45 not OK (415V problem)"
+    ],
+    "checks": [
+      "Sensor resistance (from X1 terminals)",
+      "S1H15 glowing or not",
+      "Controller display"
+    ],
+    "remedy": "Replace sensor; if controller fault, the unit can run in bypass/manual mode via RSW (as per rules).",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "ACC-02",
+    "sheet": "31, 32",
+    "group": "GR61",
+    "supply": "110V DC",
+    "fault": "HP LP cutout pressure switch TOP compressor tripping RMPU controller OK K27 AC on off S1S17 high pressure",
+    "system": "Temperature and pressure switches (Unit-1 / Unit-2), K27 controller OK",
+    "path": [
+      "AC ON/OFF S1S17 (21-22) and heater MCB NO contact → 610401.02 → X1-153 → 610401.03",
+      "Unit-1 switch supply: 610101.12 → X1-162 → U1-X3-5",
+      "=61-S3 (U1M3F1) → U1-X3-7 → 610407.01 → X1-156 → 610407.02 → S1A1 X701-2",
+      "=61-S4 (U1M7F1) → X3-8 → 610409.01 → X1-157",
+      "=61-S5 (U1F8) → X3-9 → 610410.01 → X1-158",
+      "=61-S6 (U1F2, pressure) → X3-10 → 610412.01 → X1-159",
+      "=61-S7 (U1F5, pressure) → X3-11 → 610414.01 → X1-160",
+      "=61-S8 (U1F3) / =61-S9 (U1F6) → X3-14 → 610415.01 → X1-161",
+      "Unit-2 (sheet 32): 610101.14 → X1-169 → U2-X3-5; =61-S12 (U2M3F1) → 610501 → X1-170; S13 (U2M7F1) → 610502 → X1-171; S14 (U2F8) → 610503 → X1-172; S15 (U2F2) → 610504 → X1-173; S16 (U2F5) → 610505 → X1-174; S17/S18 (U2F3/U2F6) → 610506 → X1-175 → S1A1 X702",
+      "K27 (=61-K4, controller OK) coil: S1A1 X301-2 → 610408.01 → X1-165 → 610408.02 → S1F132 (2/3A) → 610408.03 → K27"
+    ],
+    "possible_causes": [
+      "HP: dirty condenser, condenser fan off, excess gas",
+      "LP: low gas, leak, expansion valve, filter choked",
+      "TOP: motor hot / overload",
+      "Switch itself faulty or wire open"
+    ],
+    "checks": [
+      "Which input the controller shows as open",
+      "Switch continuity at X1 terminals",
+      "Gas pressure with gauge"
+    ],
+    "remedy": "Do not reset repeatedly without fixing the root cause.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "SAN-01",
+    "sheet": "35-39",
+    "group": "GR72",
+    "supply": "24V DC",
+    "fault": "toilet wash water rinsing tub solenoid valve time switch WC SEMCO controller vacuum toilet razor socket",
+    "system": "Sanitary system (WC Orient 1 / 2, WC Europ 2)",
+    "path": [
+      "24V supply: S1F37 → +24.8 / -24.8 bus (320507.xx / 320508.xx)",
+      "WC Orient 1 (S16): socket transformer =72-T1 (S16T1), shaver socket =72-A2 (S6A2), 330607.06 / 330608.04, 720203.01 / 720204.01 / 720205.01",
+      "Wash water: time switch =72-S2 (S16S2, 10s) → 720201.01 → X1-21 → 720201.02 → valve =72-Y1 (S16Y1); Rinsing tub: =72-S3 (S16S3) → 720202.01 → X1-22 → =72-Y2 (S16Y2)",
+      "WC Orient 2 (S17, sheet 37): T2 (S17T1), A4 (S17A2); =72-S5 → 720401.01 / .02 → Y3 (S17Y1); =72-S6 → 720402.01 / .02 → Y4 (S17Y2)",
+      "WC Europ 2 (S18, sheet 39): T3 (S18T1), A6 (S18A2); =72-S8 → 720601.x → Y5 (S18Y1); =72-S9 → 720602.01 / .02 → Y6 (S18Y2)",
+      "SEMCO controller =72-A3 (S17A1) sheet 36: door contact =72-S11 (S17S4), WC signal lamp S17H1 (=72-H2), push button S17S5 (=72-S4), speed criterion +25 / -25 → 720106.03 / 720107.03, 720104.02 / 720105.02",
+      "SEMCO controller =72-A5 (S10A1) sheet 38: S10S4 (=72-S12), S10H1 (=72-H3), S10S5 (=72-S7); 720501.01 / .02, 720502 / 720503",
+      "Speed signal (V<30 km/h) comes from anti-skid (ASK-01)"
+    ],
+    "protection": [
+      "S1F37 10A"
+    ],
+    "possible_causes": [
+      "No 24V",
+      "Time switch faulty",
+      "Solenoid valve coil open",
+      "Speed signal not coming",
+      "Controller fault"
+    ],
+    "checks": [
+      "24V at valve coil when button pressed (10 seconds)",
+      "Coil resistance"
+    ],
+    "remedy": "Replace the faulty part.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "INS-01",
+    "sheet": "40, 47",
+    "group": "GR93",
+    "fault": "insulation failure earth fault insulation monitor IR 140Y-4 IR 470LY-40 S1A6 S1A7 110V 415V",
+    "system": "Insulation monitor AC 110V (S1A6) and AC 415V (S1A7)",
+    "path": [
+      "AC 110V (=93-A1, S1A6, IR 140Y-4): L 330601.04 / N 330604.04 → S1F58 / S1F59 (=93F1 / F2, 2A) → 930102.01 / 930103.01 → X1-198 / 199 → L1 / L2 (930102.02, 930103.02, KA 930102.03)",
+      "S1A6 A1 / A2 ← 930104.01 / 930105.01; E / KE → 930101.01 / 930101.03 → X1-201; contacts 11 / 14 → =42/03.3 (S1H8)",
+      "AC 415V (=93-A2, S1A7, IR 470LY-40): L1 120210.04, N 120209.03 / 120209.04 → S1F60 / S1F61 / S1F62 (=93F3 / F4 / F5, 4A) → 930104.01 / 930105.01 / 930107.01 → X1-200 → L1 / L2",
+      "S1A7 E / KE → 930106.01 / 930106.02 → X1-202; contacts 11 / 14 → =42/03.3 (S1H9)",
+      "Sheet 47 MCB row: F58 (A6, 2A) 330601.04 → 930102.01; F59 (A6, 2A) 330604.04 → 930103.01; F60 / F61 / F62 (A7, 4A) 120210.04 / 120209.03 / 120209.04 → 930107.01"
+    ],
+    "protection": [
+      "S1F58/S1F59 2A",
+      "S1F60/S1F61/S1F62 4A"
+    ],
+    "possible_causes": [
+      "Low insulation in some load or cable (water ingress, chafed wire)",
+      "Monitor itself faulty",
+      "E/KE earth wire open"
+    ],
+    "checks": [
+      "S1H8 / S1H9 red or not",
+      "Switch off MCBs one by one and see which circuit makes the lamp go off",
+      "Megger test of that circuit (with electronics disconnected)"
+    ],
+    "remedy": "Locate the faulty circuit and repair the wire/equipment.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "TEL-01",
+    "sheet": "41",
+    "group": "GR94",
+    "fault": "telephone not working first class S19A1 S1F31",
+    "system": "Telephone (first class only)",
+    "path": [
+      "=33/07.8 → 330626.22 → MCB pole 3-4 → 940101 → terminal 2",
+      "=33/07.8 → 330628.11 → S1F31 (=94-F1, 6A) 1-2 → 940102 → terminal 1",
+      "PE: X1-202 → 940103 → +94 X1 PE",
+      "S19A1 (=94-A1) Power supply telephone + telephone → 940105 → antenna S20 (=94-A2)"
+    ],
+    "protection": [
+      "S1F31 6A"
+    ],
+    "possible_causes": [
+      "S1F31 tripped",
+      "Power supply unit faulty",
+      "Antenna wire"
+    ],
+    "checks": [
+      "Supply voltage at the unit"
+    ],
+    "remedy": "Repair the part concerned.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  },
+  {
+    "id": "TB-01",
+    "sheet": "42-48",
+    "fault": "terminal block X1 X3 connecting blocks left right terminal number wago",
+    "system": "Connecting blocks X1 (left and right) and X3",
+    "details": [
+      "X1 left part-1 (sheet 42): 1-8 PA system (450109.02 … 450102.02), 13 = 450101.01/.02, 41-44 anti-skid (230101.04, 230103.02, 230104.04), 36-37 PA (450111/450112), 33-34 water pump-2 (330810.03), 29-30 pump control (330819/330820), 23-28 pump control/sanitary (320505 … 320514)",
+      "X1 left part-2 (sheet 43): 64-131 – lighting (520xxx), emergency brake, battery not healthy, RBC OK (320405.03), earth leakage, light control, temperature sensors 124-131, CCTV, auto door, LED light, infotainment",
+      "X1 left part-3 (sheet 44): 132-185 AC control (610xxx: outside / duct temp, LP/HP, CD, CP output, vent motor), 350-361 exhaust fans",
+      "X1 right part-1 (sheet 45): 186-245 – CP/CD/HTR outputs (6107xx), insulation (930xxx), battery fuse box signals (320201 … 320204), sanitary (720xxx), vent motor 1/2 (3303xx), compressor (3304xx), electric socket (330607/330608)",
+      "X1 right part-2 (sheet 46): 246-302 – pantry (3307xx), RMPU power (3304xx/3305xx), exhaust (3306xx), printer, water pump 298-302",
+      "Sheet 47: 190V terminals 328-334, MCB row F58-F72, 303-309 water pump, diode terminals 310-319",
+      "X3 (sheet 48, battery charger): 1/2/3 = AC input 330125.22 / 330126.23 / 330127.18; 4 = +UA 320110.01; 4A = +UA 320210.01; 5 = -UA 320111.01; 6-19 = signals (RBC OK, battery not OK/boost, float)"
+    ],
+    "remedy": "If you know an X1 terminal number, search here or in the system entry; the table is dense, so verify each number on the original sheet.",
+    "verify": "Verify against the original drawing (RDSO/PE/SK/AC/0206-2019)"
+  }
+]
