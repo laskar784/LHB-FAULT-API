@@ -13,12 +13,18 @@ for lang in LANGS:
 
 ids = list(data["en"].keys())
 
+
+def entry(lang, i):
+    # অনুবাদ না থাকলে ইংরেজি এন্ট্রি দেখানো হবে (আগে en ফাইলে যোগ হয়, পরে bn/hi)
+    return data[lang].get(i, data["en"][i])
+
+
 # খোঁজার জন্য: প্রতিটা এন্ট্রির তিন ভাষার লেখা একসাথে, যাতে যে ভাষাতেই লিখুক মিলে যায়
 search_text = {}
 title_text = {}
 for i in ids:
-    search_text[i] = " ".join(json.dumps(data[l][i], ensure_ascii=False) for l in LANGS).lower()
-    title_text[i] = " ".join(data[l][i]["fault"] for l in LANGS).lower()
+    search_text[i] = " ".join(json.dumps(entry(l, i), ensure_ascii=False) for l in LANGS).lower()
+    title_text[i] = " ".join(entry(l, i)["fault"] for l in LANGS).lower()
 
 WARNING = {
     "bn": "অফিসিয়াল ড্রয়িং, ম্যানুয়াল ও সেফটি নিয়ম অবশ্যই অনুসরণ করুন। 750V/415V এ কাজের আগে আইসোলেশন ও আর্থিং বাধ্যতামূলক।",
@@ -40,7 +46,7 @@ def ask(q: str, lang: str = "bn"):
         score = sum(3 if w in title_text[i] else 1 for w in words if w in search_text[i])
         results.append((score, i))
     results.sort(key=lambda r: r[0], reverse=True)
-    top = [data[lang][i] for _, i in results[:5]]
+    top = [entry(lang, i) for _, i in results[:5]]
     if top:
         return {"found": True, "count": len(results), "answers": top, "warning": WARNING[lang]}
     return {"found": False, "message": NOT_FOUND[lang], "warning": WARNING[lang]}
@@ -50,7 +56,7 @@ def ask(q: str, lang: str = "bn"):
 def list_all(lang: str = "bn"):
     if lang not in LANGS:
         lang = "bn"
-    return [{"id": x["id"], "sheet": x.get("sheet"), "system": x["system"]} for x in data[lang].values()]
+    return [{"id": i, "sheet": entry(lang, i).get("sheet"), "system": entry(lang, i)["system"]} for i in ids]
 
 
 # ---------- ব্রাউজারে খোঁজার পাতা (ভাষা বেছে নেওয়ার ড্রপডাউন সহ) ----------
@@ -98,7 +104,7 @@ async function go(){
  let h="<p class='warn'>⚠️ "+esc(d.warning)+"</p>";
  if(!d.found){h+="<p>"+esc(d.message)+"</p>"}
  else for(const a of d.answers){
-  h+="<div class='card'><h2>"+esc(a.system)+"</h2><div class='meta'>"+t.sheet+" "+esc(a.sheet||"")+" · "+esc(a.id)+(a.supply?" · "+esc(a.supply):"")+"</div>"
+  h+="<div class='card'><h2>"+esc(a.system)+"</h2><div class='meta'>"+(a.sheet?t.sheet+" "+esc(a.sheet)+" · ":"")+esc(a.id)+(a.supply?" · "+esc(a.supply):"")+"</div>"
    +list(t.details,a.details)+list(t.path,a.path)+list(t.prot,a.protection)+list(t.causes,a.possible_causes)+list(t.checks,a.checks)
    +(a.remedy?"<h3>"+t.remedy+"</h3><p>"+esc(a.remedy)+"</p>":"")+"<p class='verify'>"+esc(a.verify||"")+"</p></div>";
  }
