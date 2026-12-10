@@ -1809,5 +1809,526 @@
       "Main fuses: replace if blown/missing (D1+); proper rating (D2+); replace old +ve/-ve fuse box at under frame (POH)."
     ],
     "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 15 §15.1.4-15.1.11 (PDF pages 197-200). Cross-check with the SBC make/specification and drawing of the actual coach."
+  },
+  {
+    "id": "MAN-PC-01",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V AC 3ph 50Hz (DA set) / 24V DC control",
+    "fault": "power car generator car EOG DA set DG set diesel alternator overview 750V 500 kVA engine Cummins Greaves Kirloskar BHEL",
+    "system": "LHB Power Car (EOG) – overview, DA sets and main equipment",
+    "details": [
+      "Each power car has 2 DA (diesel-alternator) sets feeding two feeders to the rake through ZS couplers; the couplers also carry earth and 2 control wires.",
+      "Other equipment in power car: RMPU 1 x 7 ton, 3 x 60 kVA Y-Y transformers, pump set & controller, 685 L water tank, anti-skid, REBC, 70 Ah battery for power-panel DC control, disconnecting & earthing device, insulation monitoring, self-diagnostic system, flap motor, NTC sensors, compressor suction/discharge pressure on panel.",
+      "Engine: 490 BHP at 60°C, 1500 rpm, turbocharged, water cooled, CPCB compliant (Cummins KTA19G5I).",
+      "DA set makes: BHEL-EML (ex KEL) – Cummins KTA19G5I + BHEL ARES 3560 L7 SP; Kirloskar (KEC) – Cummins KTA19G5I + KEC 4AB355/7; Crompton Greaves – Greaves Cotton TBD41V12P + CG 355 MA; Deev Gensets also listed.",
+      "Output: 500 kVA at NTP, 750V 3-phase, 50 Hz ±3%, pf 0.8 (RCF spec EDTS 350 rev.0-2011).",
+      "Alternator: brushless, self-ventilated; dual (electric + electronic) regulation about 2.5%; standby mode keeps regulation within 5% if AVR fails; OVR/UVR with 2 LEDs; H class stator/rotor, F class exciter; handles 30% unbalance; THD < 5%; neutral reactor 125V 50A 150Hz.",
+      "Radiator fan: 40 HP 415V motor, about 18 m³/s at 60 mm WG.",
+      "Engine room ventilation: 2 centrifugal blowers per DG set, 25000 CMH at 30 mm WG, 5 kW 415V motors; filters up to 20 micron, 9 panels per module.",
+      "Fuel: 2 underslung tanks of 1540 L each with equalising pipe and cut-off valve. Layout drawing LP90100.",
+      "Starting battery: 290 Ah 24V lead-acid, with changeover switch between the two DG sets.",
+      "Uprated vs conventional power car: KTA19-G5I 490 BHP vs KTA-1150 450 BHP; radiator motor 40 HP vs 20 HP."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.13 LHB Power Car, Introduction & §13.11 (PDF pages 120-122, 132-133). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PC-02",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control / 750V AC",
+    "fault": "power car protection engine alternator feeder HWT high water temperature overspeed OSR LLOP lube oil pressure LWL low water level UVR ELR earth leakage ACB overload relay setting",
+    "system": "Power Car – engine, alternator and feeder protections with relay settings",
+    "details": [
+      "Engine protections: high water temperature switch (ICHT, Cummins set 97°C) → CFR; overspeed ICOS → OSR, set 1800 rpm ±4.5%; lube oil pressure ICLOP → LOP relay (Cummins range 3.16-6.33 kg/cm²; start push button NC interlock; FSRD delay); low water level switch on radiator.",
+      "Alternator protections: ACB solid-state overload release covers short circuit, IDMT overload and earth fault (ACB L&T CNCS800 or GE S800, RMS-9D); under-voltage relay set 687V (380V on 415V side) → timer → AFR → ACB 24V DC aux relay trips ACB (Novago UVR, aux 440V AC, contacts 2A at 24V DC, 2NO+2NC); earth leakage via core balance transformer → ELR.",
+      "Feeder protections: Bender residual-current earth-leakage relay; overload by MICOM programmable relay (earlier ZAHRA).",
+      "Safety system items (§13.17.12): AEL, FEL, FOL, OVR, UVR, HWT, LLOP, OSR, LWL – circuit check at D1/D2/D3/SS1, calibrate or replace at SS2."
+    ],
+    "path": [],
+    "protection": [
+      "Alternator ELR: setting 2.5A, range 1-4A, time 0.5 s",
+      "Feeder ELR: setting 3A, range 2-8A, time 0.5 s",
+      "UVR: setting 375V, range 375-415V, time 8 s",
+      "Feeder overload: setting 300A, range 80-300A, time 30 s",
+      "ACB: setting 360A, rating 800A, time 0.5 s",
+      "Overspeed: 1800 rpm, range 0-2500, time < 1 s",
+      "HWT: INTAC 107°C; Cummins 97°C (range 40-105°C)",
+      "LLOP: 1.8 kg/cm² (Greaves; others as per OEM)",
+      "Power-car AC plant: compressor OL 10A (8.9-13.5A, 40 s); condenser OL 2.4A (2.4-3.8A, 34 s); blower OL 1.5A (1.58-2.5A, 24 s); LP cut-out 10 PSI (7-85); HP cut-out 225 PSI (85-425)"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.2 Protections (PDF 123-125) and §13.10 Relay settings (PDF 131-132). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PC-03",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control / 750V AC",
+    "fault": "power car operation plant selector switch engine start procedure feeder ON bus coupler safety loop dummy receptacle push buttons",
+    "system": "Power Car – plant selector, push buttons, start and feeder operation",
+    "details": [
+      "Plant selector switch: position I (12 o'clock) OFF; II (3 o'clock) Plant A only; III (6 o'clock) Plant A & B; IV (9 o'clock) Plant B only. Alternators can never be paralleled; bus coupler K2 is interlocked through ACB NC contacts.",
+      "Push buttons on panel: Engine ON, Rise, Lower, TS-1 (engine fault indication test), TS-2 (alternator fault test), test lamp (feeder), alarm isolation, Feeder ON/OFF, Engine STOP/RESET, Reset A/B, Bus coupler ON. A DC control isolation switch is provided.",
+      "Safety loop: limit switch on each receptacle; a dummy receptacle closes the loop on the last coach.",
+      "Rear-1 / Rear-2 interlock configurations a, b, c are given in §13.6."
+    ],
+    "path": [
+      "Cummins start: DC control switch ON → starter isolation switch → test buttons 1-3 → Start (LOP bypass, other-engine interlock, BIC cut) → FSRD / FSS / SC → set 50 Hz with Rise / Lower (throttle motor).",
+      "Greaves start: DC ON → wait for 'ready' on EMS → fuel transfer pump → Start → check frequency & voltage → radiator motor after ACB ON.",
+      "Feeder selection: S2K9 / S2K11 → ACB ON → safety loop → Feeder B ON (S2K13, S2K3) → bus coupler (S2K11, S2K2)."
+    ],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.3-13.6 Operation (PDF 125-129). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PC-04",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V / 415V AC (IT net) / 110V DC",
+    "fault": "power car 60 kVA transformer radiator motor star delta MPCB earthing TN IT net neutral reactor PEN smoke detector fire alarm",
+    "system": "Power Car – 60 kVA transformers, radiator motor, earthing and smoke detection",
+    "details": [
+      "2 x 60 kVA transformers feed radiator and ventilator motors; HRC fuses 63A 1000V on input and 100A 660V on output; radiator motor 40 HP through star-delta starter with MPCB 63A 660V.",
+      "Earthing: generator side is TN net through neutral reactor and PEN bar in S2 panel; 60 kVA transformer secondary is unearthed (IT net) – a second fault is cleared before contact voltage reaches 50V; 110V DC is unearthed double-pole.",
+      "Earthing points: battery box, battery fuse boxes, transformer container, fresh water tank, brake PCB, diesel tank.",
+      "Smoke detector: 2-channel unit, 2 detectors (panel area and engine room), 2 hooters, 110V DC.",
+      "Neutral reactor is provided for 3rd harmonic (BHEL/KEL and Kirloskar). Insulation monitoring device is fitted.",
+      "External local supply 415V through 5-pole 125A plug with pilot contact.",
+      "Note: Ch.11 lists S1F79-S1F84 as 80A (radiator / roof extractor, power car) while the SBC list in §13.15 gives transformer secondary LV fuses as 500V/100A – check the fitted rating."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.7-13.9, §13.12 (PDF 130-134); Ch.11 fuse list. Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PC-05",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V AC / 440V AC control / 24V DC",
+    "fault": "power car switch board cabinet S2 panel ACB CNCS800 feeder contactor LC1-F630 bus coupler RCM470LY over current relay HOG interlocking panel UIC coupler control transformer",
+    "system": "Power Car – S2 switch board cabinet and HOG modification parts",
+    "details": [
+      "Main panel: ACBs, OC relay, ELR, vacuum contactors, meters, switches. Panel-I: CBT, UVR, VT, 750/24V 200VA transformer, fuses F1-F4, F18-F20. Panel-II: FSRD, LOP, CFR, AFR, OSR, ELR, AR, DCIS, indication lamps, fuses F8-F13.",
+      "S2A3 / S2A6: ACB CNCS800C, 3 x 750V, 800A.",
+      "S2A4 / S2A9: over-current relay for feeder (RITX STR 515). S2A5 / S2A10: earth leakage relay RCM470LY.",
+      "S2K01 / S2K03: feeder contactors; S2K02: bus coupler – LC1-F630, 1 kV, 630A, control 440V AC. S2K04-S2K07: supply contactors EK110.",
+      "CTs 400/5A. Transformer primary HV fuses 1000V/80A gB; secondary LV fuses 500V/100A. Neutral contactors FNCA / BCNA / BCNB / FNB 40A, 440V coil. Fuses S2F08-S2F22 (T6.3A / T2A, 440V). Indication lamps S2H10-S2H18.",
+      "HOG modification: IV couplers at non-vestibule end, 2 UIC couplers, HOG interlocking panel; eight 100VA 750/415V control transformers (fuses 1A 1.2 kV primary, 1A 500V secondary); RC filters; 24-core 1.5 mm² UIC cable (13 cores used); CT rotary switches; HOG-A / HOG-B 750V contactors interlocked with ACB."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.15 SBC and §13.16 HOG modification (PDF 137-151); Annexure HOG power car SBC schematic RDSO SKETCH LHRM-7-0-010 (PDF 172). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PC-06",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V AC (HOG from loco)",
+    "fault": "HOG supply not available 750V converter tripping H7 H1 H2 H3 H4 H5 H6 waiting for command UIC coupler SW1 SW2 selector HOG trouble power car",
+    "system": "Power Car – HOG supply not available / converter tripping",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "750V supply not available, H7 lamp on HOG panel not glowing: input supply to converter not available in loco, or UIC coupler not connected properly.",
+      "H1/H2 'converter A/B ON command' and H5/H6 'output available' lamps not glowing: SW1 & SW2 selector switches on HOG control panel not selected for HOG; ACB not released.",
+      "Converter output tripping, 'faulty converter' LED H3/H4 glowing: fault in converter.",
+      "Loco pilot reports 'Waiting for command' on converter: UIC coupler not properly connected."
+    ],
+    "checks": [
+      "Ensure proper connection of UIC coupler contacts.",
+      "Select HOG supply through SW1 & SW2 selector switches; ensure ACB is released.",
+      "Converter restarts automatically within 25 s (after 3 consecutive trips it locks). If it does not start after reset, press reset switch for a long time and wait three minutes for the 'output available' lamp.",
+      "For 'Waiting for command': at the next halt, after the pantograph is lowered, check the UIC coupler."
+    ],
+    "remedy": "If the converter still does not come ON, run the EOG DA set (converter failure).",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 – HOG troubleshooting in power car, S.N. 1-2 (PDF 242). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PC-07",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control",
+    "fault": "power car engine not starting DG set not cranking self starter magnetic switch solenoid FSS shut down valve emergency stop F9 F11 alternator leakage relay",
+    "system": "Power Car – engine (DG set) not starting",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "DC control supply not available (electrical supply switch on main panel OFF).",
+      "SW1 & SW2 selector on HOG control panel not selected for DG set operation.",
+      "DC control supply fuse F9 / F11 blown.",
+      "Alternator leakage relay tripped.",
+      "Emergency stop switch (engine panel or near engine-room door) stuck in pressed condition.",
+      "Magnetic switch not operating / self starter not working (solenoid coil) / no supply at FSS or shut-down valve."
+    ],
+    "checks": [
+      "Ensure 24V DC supply; switch ON electrical supply switch on main panel.",
+      "Select DG set operation on SW1 & SW2.",
+      "Check and replace fuse F9 / F11.",
+      "Reset the alternator leakage relay; if faulty, change it.",
+      "Check magnetic switch, self starter solenoid coil, supply at FSS / shut-down valve.",
+      "Release / reset both emergency OFF switches."
+    ],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 S.N. 4 and 'Troubleshooting of LHB EOG/HOG power car – Engine not starting' (PDF 243-244). Cross-check with the make/specification and drawing of the actual power car / pantry car. Fuse / relay numbers below are as written in the manual's troubleshooting list; numbering differs between makes of power car SBC (EOG / HOG, LHB-design and RCF-built). Confirm on the panel's own drawing."
+  },
+  {
+    "id": "MAN-PC-08",
+    "sheet": "",
+    "group": "-",
+    "supply": "415V AC (VT) / 24V DC",
+    "fault": "power car ACB not getting ON ACB not closing UVR indication K-20 relay fuse 18 19 20 S2K8 S2K9 21K5 21K6 plant selector",
+    "system": "Power Car – ACB not getting ON",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "Plant selector switch / HOG panel selector not in proper position.",
+      "Power supply switch on main (S2) panel OFF.",
+      "Primary fuses 18, 19, 20 or secondary fuses 1, 2, 3 of instrument transformer for UVR blown.",
+      "Control relay S2K8-21K5 (A set) / S2K9-21K6 (B set) faulty.",
+      "Earth-leakage or under-voltage relay of ACB tripped.",
+      "K-20 relay not ON."
+    ],
+    "checks": [
+      "Set plant selector switch correctly; switch ON S2 panel.",
+      "Check K-20 relay is ON.",
+      "Check indication at UVR. Check 6A fuses 1, 2, 3 (Set-A) and 12, 13, 14 (Set-B); ensure 415V AC at these fuses.",
+      "Reset relays; check and replace faulty control relays."
+    ],
+    "remedy": "If fuses are OK, 415V is present and UVR indication still comes, the manual says disconnect cable no. 1 AFR from the NC point of UVR (temporary measure – record it and restore after repair).",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 S.N. 5 and 'ACB not getting ON' (PDF 243-245). Cross-check with the make/specification and drawing of the actual power car / pantry car. Fuse / relay numbers below are as written in the manual's troubleshooting list; numbering differs between makes of power car SBC (EOG / HOG, LHB-design and RCF-built). Confirm on the panel's own drawing."
+  },
+  {
+    "id": "MAN-PC-09",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC / 440V AC control",
+    "fault": "power car feeder not starting feeder contactor not getting ON bus coupler not getting ON K-12 K-13 K-10 K-11 fuse 8 9 17 18 K2-A K2-B S2K10 S2K11",
+    "system": "Power Car – feeder contactor / bus coupler not getting ON",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "Feeder: safety loop open; fuse (K1/K2) of 100/200VA transformer of feeder contactor blown; feeder earth-leakage / overload relay tripped; fuse 9 (Set-A) / 18 (Set-B) blown; relay K-12 (Set-A) / K-13 (Set-B) not ON; feeder contactor coil defective.",
+      "Bus coupler: selector switch on main power panel or HOG control panel not set for A→B / B→A; fuse K2-B (A→B) / K2-A (B→A) of bus coupler transformer blown; tripping control relay S2K11-21K8 (A→B) / S2K10-21K7 (B→A); fuse 8 (Set-A) / 17 (Set-B) blown; relay K-11 (Set-A) / K-10 (Set-B) not ON; bus coupler contactor coil defective."
+    ],
+    "checks": [
+      "Check continuity of safety loop.",
+      "Check primary & secondary fuses of the contactor transformer; for bus coupler fuses, check for earth fault & short circuit before replacing.",
+      "Reset feeder earth-leakage / overload relay.",
+      "Check relays K-10/K-11/K-12/K-13 are ON and check relay contacts.",
+      "Check contactor coil."
+    ],
+    "remedy": "If the feeder still cannot be started on HOG due to converter failure, run the EOG DG set.",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 S.N. 3 & 6, 'Feeder contactor not getting ON', 'Bus coupler not getting ON' (PDF 243-245). Cross-check with the make/specification and drawing of the actual power car / pantry car. Fuse / relay numbers below are as written in the manual's troubleshooting list; numbering differs between makes of power car SBC (EOG / HOG, LHB-design and RCF-built). Confirm on the panel's own drawing."
+  },
+  {
+    "id": "MAN-PC-10",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control",
+    "fault": "power car safety loop not getting ON fuse 19 20 K-15 K-18 IV coupler safety switch FEL FOL1 earth leakage rake",
+    "system": "Power Car – safety loop not getting ON",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "Fuse 19 (Set-A) / 20 (Set-B) blown.",
+      "Relay K-15 / K-18 not ON.",
+      "Safety (limit) switch on an IV coupler not working, or dummy receptacle missing on last coach.",
+      "FEL / FOL1 tripped (feeder earth leakage / feeder overload)."
+    ],
+    "checks": [
+      "Check and replace fuse 19 / 20.",
+      "Check relays K-15 & K-18 are ON.",
+      "Check safety switches on IV couplers; ensure proper working.",
+      "Reset FEL & FOL1 if indication is coming. If FEL comes frequently, check the rake for earth leakage."
+    ],
+    "remedy": "The manual allows bypassing a defective IV-coupler safety switch; do it only as per local instructions and record it.",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 'Safety loop not getting ON' (PDF 245). Cross-check with the make/specification and drawing of the actual power car / pantry car. Fuse / relay numbers below are as written in the manual's troubleshooting list; numbering differs between makes of power car SBC (EOG / HOG, LHB-design and RCF-built). Confirm on the panel's own drawing."
+  },
+  {
+    "id": "MAN-PC-11",
+    "sheet": "",
+    "group": "-",
+    "supply": "415V AC / 110V DC / 24V DC",
+    "fault": "power car battery charger not ON battery not charging emergency battery charger F-44 F-45 F-46 100A fuse 63A fuse cell coupling",
+    "system": "Power Car – main / emergency battery charger problems",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "Main charger not ON: 100A fuses F-44, F-45, F-46 blown / no supply; loose male sockets of charger; charger incoming fuse blown.",
+      "Charger ON but battery not charging: fuse no. 1 (63A) in +ve / -ve box in underframe; loose cell couplings; defective cells.",
+      "Emergency charger not switching ON when main charger is defective: 24V DC relay inside charger not ON."
+    ],
+    "checks": [
+      "Check 100A fuses F-44/45/46 and supply at them; tighten charger sockets; check charger incoming fuse.",
+      "Check 63A fuse no. 1 in underframe +ve/-ve box; tighten cell couplings; check all cells.",
+      "Check 24V DC relay inside emergency charger."
+    ],
+    "remedy": "Replace defective battery set. Starting-battery circuit: 2 x 24V 290 Ah batteries, each with its own 24V charger (from S1F10 / S1F10a 230V AC, 100A fuses S40F3 / S40F4).",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 'Main battery charger…' (PDF 245); Annexure 24V battery charger circuit (PDF 175). Cross-check with the make/specification and drawing of the actual power car / pantry car. Fuse / relay numbers below are as written in the manual's troubleshooting list; numbering differs between makes of power car SBC (EOG / HOG, LHB-design and RCF-built). Confirm on the panel's own drawing."
+  },
+  {
+    "id": "MAN-PC-12",
+    "sheet": "",
+    "group": "-",
+    "supply": "230/110V AC lighting transformer / 110V DC",
+    "fault": "power car 110V AC lights not ON emergency light not ON fuse 74 75 K-48 K-11 K-14 K-08 MVR K-16 transformer contactor not ON S1K-44 PMR fuse 90 91 92 94 95 96",
+    "system": "Power Car – lights, emergency lights, transformer contactor and S1K-44 not ON",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "110V AC lights: 16A fuses 74 & 75 (incoming of 230/110V lighting transformer); K-48 interlock relay, K-11 & K-14 relays not ON.",
+      "Emergency lights: 110V DC not available; K-08 (controlled by MVR) or K-16 (emergency light) relay not ON.",
+      "Transformer contactor (LHB generator car): no 110V DC at S1 voltmeter; power supply MCB OFF; DC/DC converter on contactor defective; 1A PMR fuses 90/91/92 (Set-A) or 94/95/96 (Set-B); isolator earthing device OFF; PA system MCB OFF.",
+      "Transformer contactor (RCF-built generator car): DC/DC converter on contactor; push button defective; no 110V DC; power supply MCB OFF.",
+      "415V main contactor S1K-44: 2A fuse no. 72; AC/DC converter; neutral missing at AC/DC converter."
+    ],
+    "checks": [
+      "Measure input and output of lighting transformer (230/110V).",
+      "Check that the named relays are ON.",
+      "Check DC/DC converter on contactor and replace if defective; check PMR fuses; switch ON isolator earthing device and PA MCB.",
+      "For S1K-44: check fuse 72, AC/DC converter and its neutral."
+    ],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 (PDF 245-246). Cross-check with the make/specification and drawing of the actual power car / pantry car. Fuse / relay numbers below are as written in the manual's troubleshooting list; numbering differs between makes of power car SBC (EOG / HOG, LHB-design and RCF-built). Confirm on the panel's own drawing."
+  },
+  {
+    "id": "MAN-PC-13",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car maintenance schedule D1 D2 D3 IOH POH alternator radiator battery charger power panel fuel tank side body filter self starter thermal imaging POH work",
+    "system": "Power Car – electrical maintenance schedule (D1 / D2 / D3 / IOH / POH)",
+    "details": [
+      "Periodicity: D1 every trip, D2 3 months, D3 6 months.",
+      "Alternator: mounting bolts, coupling, unusual sound, 750V 50Hz – all schedules; connections & earthing – D2 onward; excitation cleaning with thermal imager – D2, IOH, POH. POH: bearing greasing as per OEM, full overhaul with anti-track varnish, replace coupling rubber bushes, alignment with dial gauge.",
+      "Side body filter: mounting – all; dry-air clean at 1.75 kg/cm² (25 psi) – D2/D3; engine-room walls – D2 to POH; replace filters – IOH/POH.",
+      "Starting battery: D1-IOH mounting, cables (petroleum jelly), vents, SPG & electrolyte level, voltage; replace at POH.",
+      "Battery charger: all checks every schedule; POH overhaul, replace voltmeter/ammeter with calibrated ones.",
+      "Self starter: D3 onward clean and check carbon brush; POH overhaul and replace carbon brushes.",
+      "Power panel: ACB closing check D3+; instruments D1 & POH; DC control D2 & POH; meters, contactors C1-C4, feeder & bus coupler contactors every schedule; thermal imaging & bus bars D2+. POH: strip contactors, bus bars, MCBs, ACBs, rotary switches; thermal imaging after overhaul.",
+      "Radiator: water jet 4.9-5.6 kg/cm² (70-80 psi) with OGR / ID-27 (D2-IOH); water level D1-IOH. POH: strip, clean, descale, replace O-rings, fill distilled water, coolant and descaler.",
+      "Radiator motor & starter: thermal imaging and IR D2+; POH greasing and strip overhaul of motor and starter.",
+      "Roof exhaust: POH – IR of vent motors, overhaul, bearings.",
+      "Fuel tank: POH – drain & clean, replace wheel valves, service gauges; replace gauges on alternate POH.",
+      "Safety system (AEL, FEL, FOL, OVR, UVR, HWT, LLOP, OSR, LWL): circuit check D1/D2/D3/SS1; calibration or replacement at SS2."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "IR (Table 15.1, RDSO/PE/O/0008-2005 Rev.0): 750V circuit – 1000V megger, min 5 MΩ; 415V – 1000V, 3 MΩ; 230V/190V/110V – 500V, 2 MΩ; 24V – 100V, 1 MΩ."
+    ],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.17 Maintenance of power car (PDF 151-158); Table 15.1 (PDF 214). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PC-14",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car diesel engine schedule A check B check C check D check E check Cummins Greaves KOEL M1 M2 M3 M4 M5 HOG hours running hours",
+    "system": "Power Car – diesel engine check periodicity (Cummins / Greaves / KOEL, EOG & HOG)",
+    "details": [
+      "Cummins (Railway Board letter 97/Elect(G)/114/1 Pt. dt 14.01.2021): A check – EOG every trip (D1), HOG weekly / 12 hrs; B check – 3 months / 300 hrs (D2), HOG 12 months & 500 hrs; C check – annual / 1500 hrs (alternate D3), HOG 36 months & 1500 hrs; D check – POH / 36 months (OEM 6000 hrs / 2 years), SS-2, HOG 72 months & 6000 hrs; E check – on condition. Running hours / months / weeks, whichever is earlier.",
+      "Greaves TBD41V12: A daily (HOG weekly / 12 h); M1 500 h / 6 months (HOG 12 months & 500 h); M2 1500 h / 1 year; M3 4500 h / 18 months (HOG 36 months & 1500 h for M2/M3); M4 6000 h / 2 years (HOG 72 months & 6000 h); M5 12000 h (on condition).",
+      "Greaves electrical items: battery condition (A); SPG and battery cable leads (M1); panel wiring and EPS / alarms (M2); magnetic pick-up (M3); sensors and safety switches (M4); self starter overhaul (M5).",
+      "KOEL (HOG): A weekly / 12 h; B 12 months / 600 h; C 24 months / 1200 h; D 72 months / 3600 h; E on condition.",
+      "Cummins A check: safeties, coupling bolts, vacuum indicator and air cleaner (clean at 4.22 kg/cm² / 60 psi; restriction ≤ 635 mm (25\") water), lube oil, governor oil, leaks, fuel-tank safety bolts, water separator drain, AVM, engine-room cleaning.",
+      "Cummins B check: air system, fuel filter, lube oil & filters & bypass filters, LOP/LOT gauges, governor oil, coolant pH & concentration, radiator inlet/outlet ΔT (clean with OGR & ID-27 if low).",
+      "Cummins C check: air filters, tappet gasket & setting, alternator terminal, trench, turbo & crank end play, alternator greasing, blow-by, injector setting, turbo wheel cleaning, borescope.",
+      "Cummins D check: fuel pump, turbo, injector, water pump service; vacuum indicator; all filters and hoses; replace HWT, LLOP, LWL switches; exhaust insulation; torque.",
+      "Cummins E check: cylinder head, governor, con-rod, silencer, exhaust flex pipe, DG AVM pads."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.18-13.20 Diesel engine schedules (PDF 158-170). Cross-check with the engine OEM manual and latest Railway Board / RDSO instructions."
+  },
+  {
+    "id": "MAN-PC-15",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car HOG engine check sheet replace air cleaner element fuel filter FM 100 lube oil filter V-belt coolant change hoses turbocharger ECD card governor remote monitoring D check replacement",
+    "system": "Power Car – HOG engine A/B/C/D check sheet: items to REPLACE (R)",
+    "details": [
+      "Air cleaner outer element (primary): R at B, C, D. Air cleaner inner element (safety): R at C, D. Check vacuum indicator every check – if red, replace outer element.",
+      "Fuel pre-filter cartridge (water separator): R at B, C, D. Filter cartridges FM 100 on feed pump: R at B, C, D. Centrifugal filter service: B, C, D.",
+      "D check service & calibration: fuel pump, injector assembly, feed pump, turbocharger, ECD card & governor inspection, remote monitoring unit.",
+      "Lube oil: R at B, C, D. Lube oil filter cartridges (up & down): R at B, C, D. Lube oil level check at A (top up at low mark).",
+      "Cooling: V-belts R at C, D; coolant change and radiator cleaning on location at D; coolant level/concentration A-C, pH B-C; radiator core earthing, residual voltage of coolant, water-pump weep hole, radiator pressure cap: B, C, D.",
+      "Electrical (B, C, D): battery SPG & electrolyte level, terminals & vent plugs, earthing & negative isolation, earthing connections, tighten all electrical connections. Starter servicing & repair at D.",
+      "Valve clearance: B (first 600 hours initial check), C, D. Injector check at D. Genset safety system: B, C, D.",
+      "All hoses & their clamps / clips: R at D."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.20 HOG engine check sheet (PDF 167-170). Cross-check with the engine OEM manual."
+  },
+  {
+    "id": "MAN-PC-16",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car POH must change items list first POH second POH filters hoses gaskets AVM pads alternator bearings RE radiator motor bearings terminal plates fuel wheel valves gauges",
+    "system": "Power Car – list of must-change items at POH",
+    "details": [
+      "Diesel engine (1st & 2nd POH): all types of filters; all hoses (oil, pressure, water); corrosion inhibitor; all rubber items; all gauges; all gaskets; all connectors; all clamps; all side body filters. AVM pads – 2nd POH only.",
+      "Alternators (1st & 2nd POH): all ball bearings; all rubber items (capsules).",
+      "RE (roof extractor) & radiator motors (1st & 2nd POH): all ball bearings; all terminal plates.",
+      "Fuel pipe line (1st & 2nd POH): all wheel valves; gaskets; fuel gauges."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.21 List of must change items for power cars (PDF 171). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PNT-01",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC ±10%, 50 Hz ±3%",
+    "fault": "pantry car mini pantry hot buffet equipment list specification EDTS-118 EDTS-130 EDTS-139 hot case refrigerating unit water boiler soup warmer hot plate chimney",
+    "system": "Pantry Car & Mini Pantry – equipment list and specifications",
+    "details": [
+      "EOG coaches governed by RDSO ELPS/Spec/EOG/01 (Mar 1994) and ELPS/Spec/EOG/02 (Nov 1994); pantry car equipment by RCF spec EDTS-118E or latest.",
+      "Chair car mini pantry (RCF EDTS-130 Rev-b Corr-6): hot case, refrigerating unit, water boiler unit, soup warmer, storage compartment with sink, cupboard, accessories.",
+      "Composite pantry, LHB & Garib Rath EOG (RCF EDTS-139 Rev-E Corr-5): bottle cooler cum deep freezer, hot case.",
+      "Modular integrated pantry for LHB hot buffet EOG (RCF EDTS-118 Rev-e AM-2 Corr-3): hot case, bottle cooler, deep freezer, fridge 300 L, 3 horizontal water boilers, water purifier, hot plates 4 x 2000W and 1 x 5300W, electric chimney, oven toaster griller, insect killer.",
+      "Hot case (mini pantry): 910x1092x640 mm, 230V, heating 3 x 500W, hot-air blower 240V, operating 110°C, thermostat 30-110°C, 21 trays. Composite pantry hot case: 2 x 500W, 18 trays. Buffet hot case: 3 x 500W, 21 trays (280x495).",
+      "Refrigerating unit (mini/composite): max 800W (2 x 400W), 230V; thermostat deep freezer -18 to -25°C, bottle cooler 0 to +10°C, cooling compartment 0 to +10°C (cartons/bottles kept at 3-5°C).",
+      "Buffet: deep freezer max 500W (910x600x1725 mm); bottle cooler 90 L, max 400W, 3-5°C.",
+      "Water boiler: 15 L capacity, 230V, 2 x 1500W tube-type immersion heaters, thermostat 40-110°C (text also mentions 30 L to IS:3412; 3 boilers on side wall – one with water filter for tea/coffee, two from overhead tank for cleaning).",
+      "Soup warmer: food insert 10-11 L, max 500W, thermostat 60-90°C; water is the heating medium – never run kettle dry, switch OFF when not in use.",
+      "Buffet cooking tables: hot plates 2.0 kW (4 nos.) and 5 kW (1 no.); each table has control box with rotary switch (Siemens/Salzer), green indicator, ELCB (Siemens/MDS/L&T); chimneys in re-circulation mode with active carbon filters; 2 industrial insect killers."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.14 Pantry car and mini pantry equipment (PDF 180-188). Cross-check with the RCF specification and pantry layout of the actual coach."
+  },
+  {
+    "id": "MAN-PNT-02",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry car JPO joint procedure order electrical staff responsibility pantry staff hot plate lock MCB chimney filter fire safety pantry",
+    "system": "Pantry Car – Joint Procedure Order (JPO): electrical & pantry staff duties",
+    "details": [
+      "Electrical staff: lock panels after pantry service; ensure correct rating of MCBs, overload relays and contactors and do not allow their isolation; clean chimney filters after every trip; check wiring, fittings, fuses/MCBs regularly; lock hot-plate switch and MCB at notified night/morning time and open with register entry signed by electrical staff and pantry manager.",
+      "Pantry staff: clean equipment; keep panel area clean and equipment uncrowded; no overloading of fridge/deep freezer/bottle cooler/hot case; no paper trays or polythene in hot case (fire); do not tamper safety devices (thermostats, pressure switches, fuses, MCBs); no appliances without plugs; switch OFF after work; clean insect-catcher trays; run water boilers only with water; use flat-bottom utensils larger than hot plate; keep oil away from hot plate and off the floor.",
+      "Common: no smoking, no inflammable items, panel doors properly closed, no extra equipment or temporary wiring; joint handing/taking over sheet by pantry manager and electrical supervisor."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §14.4 Joint Procedure Order for upkeep of pantry cars and mini pantries (PDF 189-190). Cross-check with the local JPO of your zonal railway."
+  },
+  {
+    "id": "MAN-PNT-03",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry maintenance schedule D1 D2 D3 IOH POH main pantry mini pantry boiler descaling chimney filter compressor current starting capacitor LCR thermostat earthing IR",
+    "system": "Pantry Car & Mini Pantry – maintenance schedule (TI / M / HY / IOH / POH)",
+    "details": [
+      "Main pantry – every schedule (D1 to POH): damages & deficiencies; geyser, soup boiler, hot case & freezer; water supply; working of all equipment; electric chimney; boilers; deep freezer, bottle cooler, hot case; refrigerator cooling and compressor current.",
+      "Main pantry – locks & covers: D2 onward. Boiler descaling: D2, IOH, POH. Chimney filter replace: D3, IOH, POH.",
+      "Main pantry – IOH & POH only: thorough cleaning; earthing of each equipment; thermostats (replace if defective); boiler heating elements; indication lamps; leakage; starting capacitor with LCR meter (replace if low); compressor starting relay; clean condenser of refrigerator & deep freezer; IR of live terminals to body (Table 15.1); exhaust fans.",
+      "Main pantry – POH only: replace 3-pin sockets with 2-pole MCBs of proper rating; replace dented/pitted doors of deep freezer and hot cases; replace old hot water boilers/geysers (codal life / on condition); replace complete heater assembly.",
+      "Mini pantry – every schedule: all mini pantry equipment, boilers, hot case and its thermostat. D2 onward: boiler thermostats and heating elements. IOH & POH: thorough cleaning; record compressor current of bottle cooler & deep freezer."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "IR for 230V circuit: 500V megger, minimum 2 MΩ (Table 15.1, RDSO/PE/O/0008-2005 Rev.0)."
+    ],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §15.4 Main pantry items and §15.5 Mini pantry items (PDF 212-213); Table 15.1 (PDF 214). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PNT-04",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry must change items POH 3 pin socket MCB hot water boiler geyser heating element blower hot case chimney filter pantry exhaust fan MCB F-16 F-18 F-19 F-20",
+    "system": "Pantry – must-change items at POH (Annexure 15.6)",
+    "details": [
+      "1st POH: 3-pin sockets / MCBs for operation of equipment; hot water boiler / geyser; hot case heating element assembly complete with blower unit, rotary switch, thermostat & indicator; electric chimney filter.",
+      "2nd POH: pantry exhaust fan.",
+      "SBC (1st POH): MCBs for pantry equipment F-16, F-18, F-19, F-20."
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Annexure 15.6 List of must change items for LHB AC coaches (PDF 232). Cross-check with the make/specification and drawing of the actual power car / pantry car."
+  },
+  {
+    "id": "MAN-PNT-05",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry hot case not heating water boiler not heating deep freezer not cooling bottle cooler not cooling refrigerator compressor not starting soup warmer pantry equipment not working MCB trip",
+    "system": "Pantry – equipment not heating / not cooling: check points from manual",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "MCB / ELCB tripped or isolated (manual forbids isolating them).",
+      "Thermostat defective (hot case 30-110°C, boiler 40-110°C, soup warmer 60-90°C, deep freezer -18 to -25°C, coolers 0 to +10°C).",
+      "Heating element / heater assembly defective (boiler 2 x 1500W, hot case 3 x 500W or 2 x 500W).",
+      "Compressor: weak starting capacitor or defective starting relay; dirty condenser; overloading of cabinet.",
+      "Water boiler run without water; soup warmer kettle run dry.",
+      "Hot case blower (240V) not working.",
+      "Earth fault / low IR of live terminals to body."
+    ],
+    "checks": [
+      "Check supply 230V ±10% at equipment and MCB / ELCB condition.",
+      "Check thermostat working; replace if defective.",
+      "Check heating element; replace if required.",
+      "Measure compressor current; check starting capacitor with LCR meter and starting relay; clean condenser.",
+      "Check earthing of each equipment and IR (230V circuit: 500V megger, min 2 MΩ).",
+      "Check indication lamps and leakage."
+    ],
+    "remedy": "Electrical staff only; pantry staff must not tamper with thermostats, pressure switches, fuses or MCBs (JPO).",
+    "verify": "Source: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §14.1-14.4 and §15.4-15.5 (PDF 181-190, 212-214). Cross-check with the make/specification and drawing of the actual power car / pantry car. The manual has no separate pantry troubleshooting table; these check points are taken from its maintenance schedule and equipment data."
   }
 ]
