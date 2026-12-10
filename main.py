@@ -118,3 +118,9 @@ document.getElementById("lang").addEventListener("change",()=>{if(document.getEl
 @app.get("/", response_class=HTMLResponse)
 def home():
     return PAGE
+
+
+# `python main.py` চালালে সার্ভার চালু হবে (http://127.0.0.1:8000)
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

@@ -1058,5 +1058,1410 @@
     ],
     "remedy": "কোনো X1 টার্মিনাল নম্বর জানলে এখানে বা সংশ্লিষ্ট সিস্টেম এন্ট্রিতে খুঁজুন; ঘন টেবিল, তাই প্রতিটা নম্বর আসল শিটে মিলিয়ে নিন।",
     "verify": "আসল ড্রয়িং (RDSO/PE/SK/AC/0206-2019) এর সাথে মিলিয়ে নিন"
+  },
+  {
+    "id": "MAN-INFO-01",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V AC 3ph feeder → 415V / 240V / 110V AC, 110V / 24V DC",
+    "fault": "LHB AC coach electrical system overview EOG HOG power supply voltage system feeder 750V 415V 110V 24V বৈদ্যুতিক সিস্টেম পরিচিতি সাপ্লাই ভোল্টেজ",
+    "system": "LHB AC কোচ – বৈদ্যুতিক সিস্টেমের পরিচিতি (EOG / HOG)",
+    "details": [
+      "LHB AC কোচের বৈদ্যুতিক সিস্টেমের ৪টি অংশ: পাওয়ার সাপ্লাই, এয়ার-কন্ডিশনিং, ট্রেন লাইটিং, জল সরবরাহ ব্যবস্থা।",
+      "EOG (End On Generation): রেকের সামনে ও পিছনের পাওয়ার কার থেকে 750V, 3-ফেজ, 4-তার, 50Hz সাপ্লাই রেকের দুই পাশ দিয়ে যাওয়া দুটি ফিডারের মাধ্যমে আসে। প্রতিটি পাওয়ার কারে দুটি DG সেট, একটি স্ট্যান্ডবাই।",
+      "HOG (Head On Generation): লোকোর ট্র্যাকশন ট্রান্সফর্মারের হোটেল-লোড ওয়াইন্ডিং 2 x 622.5 kVA, 960V সিঙ্গল ফেজ → হোটেল লোড কনভার্টার (2 x 500 kVA) → 750V 3-ফেজ 50Hz, IV কাপলারের মাধ্যমে দুটি ফিডারে যায়।",
+      "কোচে, সুইচ বোর্ড ক্যাবিনেট (SBC)-এর Disconnecting & Earthing device দিয়ে দুটি ফিডারের যেকোনো একটি থেকে 750V নেওয়া হয়, তারপর একটি আন্ডারস্লাং 60 kVA ট্রান্সফর্মার দিয়ে 415V 3-ফেজে নামানো হয়। বাইরের সাপ্লাই (Local Main Supply) থেকেও 415V দেওয়া যায়।",
+      "SBC-তে ভোল্টেজ সিস্টেম: 415V 3-ফেজ AC, 240V AC সিঙ্গল ফেজ, 110V AC সিঙ্গল ফেজ, 110V DC, 24V DC।",
+      "415V AC: RMPU (ছাদে লাগানো AC প্যাকেজ ইউনিট), এক্সহস্ট ফ্যান, ওয়াটার পাম্প। মিনি-প্যান্ট্রির জিনিস (হট কেস, বোতল কুলার, রেফ্রিজারেটর) 240V সিঙ্গল ফেজে (এক ফেজ + নিউট্রাল) চলে।",
+      "110V DC (REBC থেকে): RMPU কন্ট্রোল, অ্যান্টি-স্কিড ডিভাইস, লাইট কন্ট্রোল, ইমার্জেন্সি লাইট, টেলিফোন (শুধু ফার্স্ট ক্লাস), নাইট/বার্থ রিডিং লাইট, ডায়াগনসিস ডিসপ্লে PCB, ইমার্জেন্সি ব্রেক সিস্টেম।",
+      "24V DC (110V DC থেকে DC/DC কনভার্টার): স্যানিটারি কন্ট্রোল, পাবলিক অ্যাড্রেস সিস্টেম, পাম্প কন্ট্রোল, রিটার্ন এয়ার ফ্ল্যাপ সার্ভো মোটর।",
+      "415/240V AC নেটওয়ার্ক একটি আন-আর্থড IT 4-কন্ডাক্টর সিস্টেম।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "এটি পরিচিতির জন্য; প্রতিটি ফল্টের জন্য নির্দিষ্ট এন্ট্রি দেখুন (সাপ্লাই, REBC, RMPU, লাইটিং, জল)।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11, sections 11.1, 11.3, 11.8 and 11.8.6 (PDF pages 6-9, 45-46, 55)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-INFO-02",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "LHB coach code type LWFAC LWACCW LWACCN LWSCZAC LWFCZAC LWCBAC LWLRRM LSLRD LWCZDAC coach codes classification কোচ কোড",
+    "system": "ভারতীয় রেলের LHB কোচের কোড",
+    "details": [
+      "LWFAC = ফার্স্ট AC EOG LHB",
+      "LWGACCW = AC 2 টিয়ার SG LHB",
+      "LWACCW = AC 2 টিয়ার EOG LHB",
+      "LWGACCN = AC 3 টিয়ার SG LHB",
+      "LWACCN = AC 3 টিয়ার EOG LHB",
+      "LWFCZAC = এক্সিকিউটিভ AC চেয়ার কার EOG LHB",
+      "LWSCZAC = AC চেয়ার কার EOG LHB",
+      "LWCBAC = AC প্যান্ট্রি কার LHB",
+      "LWLRRM = জেনারেটর কার LHB",
+      "LWCZDAC = AC ডাবল ডেকার চেয়ার কার EOG LHB",
+      "LS = সেকেন্ড ক্লাস; LSCN = সেকেন্ড ক্লাস 3-টিয়ার স্লিপার; LWSCZ = নন-AC চেয়ার কার",
+      "LWFACCW = EOG AC ফার্স্ট ক্লাস কাম AC টু টিয়ার LHB কোচ",
+      "LSLRD = সেকেন্ড ক্লাস লাগেজ, গার্ড ও দিব্যাঙ্গ কম্পার্টমেন্ট (রেলওয়ে বোর্ড চিঠি 98/Elect(G)/114/3 তারিখ 27.12.2021: একটি পাওয়ার কারের জায়গায় HOG-উপযোগী LSLRD দেওয়া যেতে পারে)",
+      "EOG কোচের ধরন: চেয়ার কার (সেকেন্ড AC চেয়ার কার, এক্সিকিউটিভ AC চেয়ার কার), স্লিপার (I AC, II AC, III AC, বুফে কোচ), পাওয়ার কার।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11, section 11.2.2 and 11.10 (PDF pages 8-9, 84)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-INFO-03",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "maintenance schedule periodicity D1 D2 D3 SS-1 SS-2 SS-3 IOH POH trip weekly monthly half yearly insulation resistance IR megger value table রক্ষণাবেক্ষণ সময়সূচি ইনসুলেশন রেজিস্ট্যান্স মেগার",
+    "system": "রক্ষণাবেক্ষণের সময়সূচি ও ন্যূনতম ইনসুলেশন রেজিস্ট্যান্স (IR)",
+    "details": [
+      "D1 = প্রতি ট্রিপ / সাপ্তাহিক",
+      "D2 = মাসিক ± 3 দিন",
+      "D3 = অর্ধবার্ষিক ± 15 দিন",
+      "SS-1 (IOH) = 18 মাস + 30 দিন / 6 লক্ষ কিমি, যেটা আগে হয়",
+      "SS-2 (POH) = 36 মাস / 12 লক্ষ কিমি, যেটা আগে হয়",
+      "SS-3 (POH) = 72 মাস / 24 লক্ষ কিমি, যেটা আগে হয় (SS-2-এর সব কাজ + must-change জিনিস)",
+      "ন্যূনতম IR (Table 15.1, ref RDSO/PE/O/0008-2005 Rev.0): 750V সার্কিট – 1000V মেগার – 5 MΩ",
+      "415V সার্কিট – 1000V মেগার – 3 MΩ",
+      "230V সার্কিট – 500V মেগার – 2 MΩ",
+      "190V সার্কিট – 500V মেগার – 2 MΩ",
+      "110V সার্কিট – 500V মেগার – 2 MΩ",
+      "24V সার্কিট – 100V মেগার – 1 MΩ"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 15, introduction and Table 15.1 (PDF pages 194, 214)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-TRF-01",
+    "sheet": "",
+    "group": "GR12",
+    "supply": "750V → 415V AC",
+    "fault": "60 kVA transformer output voltage not available step down transformer 750/415V specification ট্রান্সফর্মার আউটপুট নেই ফিউজ কাটা",
+    "system": "60 kVA স্টেপ-ডাউন ট্রান্সফর্মার (750V/415V, আন্ডারস্লাং)",
+    "details": [
+      "স্পেসিফিকেশন: RDSO/PE/SPEC/AC-0080-2007 (Rev.2)। ড্রাই টাইপ, এয়ার কুলড, আন্ডারস্লাং।",
+      "ইনপুট: 3-ফেজ 4-তার 750V ±5% (লাইন টু লাইন), 50Hz ±3%, THD <10%; 750V-এ নমিনাল ইনপুট কারেন্ট 46.2A।",
+      "আউটপুট: 3-ফেজ 4-তার 415V ±5% (লাইন টু লাইন), 50Hz ±3%; 415V-এ নমিনাল আউটপুট কারেন্ট 83.5A।",
+      "ইনসুলেশন ক্লাস H; শব্দ 1.0m দূরে <60dB; ইম্পিড্যান্স 4% (সর্বোচ্চ); হাউজিং ও টার্মিনাল বক্স IP-67 স্টেইনলেস স্টিল; ভেক্টর গ্রুপ স্টার-স্টার (Y-Y); ওজন 450 kg (সর্বোচ্চ)।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F44 / S1F45 / S1F46 – 60 kVA ট্রান্সফর্মার আউটপুটের (415V) R / Y / B ফেজে 100A HRC ফিউজ",
+      "S1K44 – 60 kVA ট্রান্সফর্মার আউটপুটের কন্টাক্টর (100A ফিউজের পরে), কন্ট্রোল MCB S1F72 1A"
+    ],
+    "possible_causes": [
+      "ইনপুট সাপ্লাই নেই",
+      "প্যানেলের আউটপুট/ইনপুট ফিউজ কেটে গেছে",
+      "ট্রান্সফর্মার টার্মিনাল ও প্যানেলের মধ্যে লুজ কানেকশন"
+    ],
+    "checks": [
+      "ইনপুট সাপ্লাই আছে কিনা দেখুন",
+      "প্যানেলের আউটপুট/ইনপুট ফিউজ দেখুন",
+      "ট্রান্সফর্মার টার্মিনাল/প্যানেলে কোনো লুজ কানেকশন আছে কিনা দেখুন",
+      "রক্ষণাবেক্ষণ: সাসপেনশন চোখে দেখা (D1 থেকে); লুজ কানেকশন/অতিরিক্ত গরম (D2 থেকে); লাইভ টার্মিনাল থেকে বডির IR (IOH/POH); সিলিং গ্যাসকেট, গ্রোমেট, মাউন্টিং বোল্ট গ্রেড 10.9, AVM (POH)"
+    ],
+    "remedy": "ইনপুট সাপ্লাই ফিরিয়ে আনুন, কারণ খুঁজে বের করে কাটা ফিউজ বদলান, লুজ কানেকশন টাইট করুন।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 Table 2 (PDF page 10); Chapter 16 'Transformer trouble shooting' (PDF page 247); Chapter 15 §15.1.4 (PDF page 197)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-SBC-01",
+    "sheet": "",
+    "group": "GR12/32",
+    "supply": "750V AC / 415V AC / 110V DC",
+    "fault": "coach supply not getting ON coach not ON battery voltage 96V Net-1 Net-2 voltmeter 750V S1F50 S1F55 S1F33 rotary switch K-1 K-2 phase monitoring relay S1K44 S1F72 কোচে সাপ্লাই আসছে না কোচ চালু হচ্ছে না",
+    "system": "কোচে সাপ্লাই চালু হচ্ছে না (সুইচ বোর্ড ক্যাবিনেট)",
+    "details": [
+      "সতর্কতা: পাওয়ার প্যানেলের লাইনে কোনো কাজ করার আগে Isolator Earthing Equipment (O) OFF অবস্থানে রাখুন।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F50/S1F51/S1F52 – HRC ফিউজ HT 125A R/Y/B, Network-1 (Feeder-1), 750V",
+      "S1F53/S1F54/S1F55 – HRC ফিউজ HT 125A R/Y/B, Network-2 (Feeder-2), 750V",
+      "S1F44/S1F45/S1F46 – HRC ফিউজ 100A, 60 kVA ট্রান্সফর্মার আউটপুট, 415V",
+      "S1F72 – MCB 1A, K-44-এর কন্ট্রোল সাপ্লাই",
+      "S1F33 – MCB 10A, পাওয়ার সাপ্লাই 110V DC"
+    ],
+    "possible_causes": [],
+    "checks": [
+      "1. ভোল্টমিটারে ব্যাটারি ভোল্টেজ – কমপক্ষে 96V হওয়া উচিত।",
+      "2. Net-1 ও Net-2-এর ভোল্টমিটার – প্রতিটি নেটের তিনটি (L1, L2, L3) 750V দেখাবে।",
+      "3. ব্যাটারি নেট 0V দেখালে – DC মেইন ফিউজ (25A) F1 ও F2 দেখুন; খারাপ হলে বদলান।",
+      "4. ব্যাটারি নেট 96V বা কম দেখালে এবং কোচ চালু না হলে – জরুরি অবস্থায় পাশের কোচ থেকে DC দিন (+ve ও -ve খেয়াল রাখুন)। MAN-EXT-01 দেখুন।",
+      "5. MCB S1F33 দেখুন এবং তার আউটপুটে 110V DC নিশ্চিত করুন; খারাপ হলে বদলান।",
+      "সঠিক DC থাকা সত্ত্বেও চালু না হলে: Net-1 – ফিউজ S1F50, S1F51, S1F52 (125A HT) দেখুন; Net-2 – S1F53, S1F54, S1F55 (125A HT) দেখুন। পাওয়ার প্যানেলের সব MCB ON আছে নিশ্চিত করুন।",
+      "6. পাওয়ার ON/OFF রোটারি সুইচ দেখুন; খারাপ হলে বদলান।",
+      "7. Net-1 ও Net-2-এর জন্য রোটারি সুইচের 'NO' কন্টাক্ট ঠিকমতো কাজ করছে নিশ্চিত করুন।",
+      "8. Net-1 চালু না হলে – K-2-এর অক্সিলিয়ারি 'NC' কন্টাক্ট দেখুন।",
+      "9. Phase Measuring & Monitoring relay ON আছে নিশ্চিত করুন; ON না হলে কন্টাক্ট 12 ও 13 বাইপাস করুন।",
+      "10. Net-2 চালু না হলে – K-1-এর অক্সিলিয়ারি 'NC' কন্টাক্ট দেখুন।",
+      "11. Net-1/Net-2 কন্টাক্টর ON কিন্তু কোচে 415V AC নেই: (a) ফিউজ S1F44, S1F45, S1F46 (100A) দেখুন, খারাপ হলে বদলান; (b) 415V কন্টাক্টর S1K-44 ON না হলে – ফিউজ S1F72 (1A) দেখুন, খারাপ হলে বদলান, এবং K-43-এর 'NC' কন্টাক্ট 21 ও 22 দেখুন, খারাপ হলে বাইপাস করুন।"
+    ],
+    "remedy": "উপরের ক্রমে যে জিনিসটি খারাপ পাওয়া যাবে সেটি ঠিক করুন। যেকোনো বাইপাস শুধু জরুরি ব্যবস্থা – কোচ নজরে রাখুন এবং যত তাড়াতাড়ি সম্ভব মেরামত করুন।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 §16.2.1.2.1 (PDF page 255); fuse ratings from Chapter 11 §11.8.2.1, §11.8.3.1 (PDF pages 47-48)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-SBC-02",
+    "sheet": "",
+    "group": "GR21",
+    "supply": "415V AC / 110V DC",
+    "fault": "frequent tripping of supply in coach phase monitoring relay trip red LED emergency light not working MCB 24 25 26 K-12 বারবার সাপ্লাই ট্রিপ",
+    "system": "কোচে বারবার সাপ্লাই ট্রিপ করছে",
+    "details": [
+      "নোট: এখানে উল্লিখিত কিছু জিনিস (যেমন K-11, K-14, K-15, K-16, K-17, K-23, ফিউজ S1F73/S1F74/S1F75) পুরোনো SBC-তে (RCF EDTS073 Rev-D) আছে; RDSO/PE/SPEC/AC/0184-2015 (Rev.1) SBC-তে ম্যানুয়াল এগুলোকে 'Deleted' দেখিয়েছে। কোচে কোন SBC লাগানো আছে দেখে নিন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "Phase Monitoring Relay ঠিকমতো কাজ করছে না"
+    ],
+    "checks": [
+      "Phase Monitoring Relay-তে লাল LED 'Trip' জ্বললে কন্টাক্ট 12 ও 13 বাইপাস করুন।",
+      "কোচের সাপ্লাই ট্রিপ করলে ইমার্জেন্সি লাইট নিজে থেকে জ্বলা উচিত। না জ্বললে Light ON সুইচ টিপুন; তাতেও না জ্বললে MCB নং 24, 25 ও 26 দেখে ON করুন।",
+      "তাতেও লাইট না জ্বললে কন্টাক্টর K-12 ওয়েজ করুন।"
+    ],
+    "remedy": "Phase Monitoring Relay বদলান/মেরামত করুন; বাইপাস/ওয়েজিং শুধু জরুরি অবস্থার জন্য, যত তাড়াতাড়ি সম্ভব স্বাভাবিক করুন।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 §16.2.1.2.2 (PDF page 255)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-HOG-01",
+    "sheet": "",
+    "group": "GR12",
+    "supply": "750V AC (HOG) / 110V DC",
+    "fault": "HOG net contactors not getting ON power selector switch 750V not available disconnecting earthing device 100VA transformer fuse lights trip neutral section battery voltage low K15 K16 K17 HOG সাপ্লাই নেই নিউট্রাল সেকশনে লাইট ট্রিপ",
+    "system": "AC কোচে HOG সাপ্লাইয়ের ট্রাবলশুটিং",
+    "details": [
+      "1. Net কন্টাক্টর 'ON' হচ্ছে না:",
+      "(a) পাওয়ার সিলেক্টর সুইচ OFF → সঠিক নেটের জন্য Net সিলেক্টর সুইচ সিলেক্ট করুন।",
+      "(b) 750V সাপ্লাই নেই → 750V সাপ্লাই আছে কিনা দেখুন।",
+      "(c) Disconnecting & Earthing device ON করা হয়নি → Disconnecting & Earthing device ON করুন।",
+      "(d) 100VA ট্রান্সফর্মারের ফিউজ কাটা → আর্থ ফল্ট ও শর্ট সার্কিট দেখুন; ঠিক করার পর কাটা ফিউজ বদলান।",
+      "(e) 100VA ট্রান্সফর্মার খারাপ/ক্ষতিগ্রস্ত → দেখে ট্রান্সফর্মার বদলান।",
+      "2. ট্রেন নিউট্রাল সেকশন পার হওয়ার সময় লাইট ট্রিপ করে:",
+      "(a) 110V DC সাপ্লাই নেই → 110V DC MCB ট্রিপ করেছে কিনা দেখুন; ভালো করে পরীক্ষার পর রিসেট করুন।",
+      "(b) ব্যাটারি ভোল্টেজ কম – K15, K16 ও K17 রিলে OFF → EBC / RBC ঠিকমতো কাজ করছে কিনা দেখুন।",
+      "RDSO 750/415V HOG কন্ট্রোল ট্রান্সফর্মার 100VA থেকে 200VA করেছে (RDSO চিঠি EL/7.1.108/SBC/Main File তারিখ 16.04.2021)।",
+      "নোট: এখানে উল্লিখিত কিছু জিনিস (যেমন K-11, K-14, K-15, K-16, K-17, K-23, ফিউজ S1F73/S1F74/S1F75) পুরোনো SBC-তে (RCF EDTS073 Rev-D) আছে; RDSO/PE/SPEC/AC/0184-2015 (Rev.1) SBC-তে ম্যানুয়াল এগুলোকে 'Deleted' দেখিয়েছে। কোচে কোন SBC লাগানো আছে দেখে নিন।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F151/S1F152 – HRC ফিউজ 2A, 100VA 750/415V ট্রান্সফর্মারের সেকেন্ডারি, Y/B ফেজ, NET-1",
+      "S1F153/S1F154 – HRC ফিউজ 2A, 100VA 750/415V ট্রান্সফর্মারের সেকেন্ডারি, Y/B ফেজ, NET-2"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 2 (PDF pages 246-247); Chapter 11 §11.8.3 (PDF pages 47-48)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-SBC-03",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V / 415V / 110V DC",
+    "fault": "switch board cabinet SBC S1 components disconnecting earthing device measuring monitoring relay MMR indication lamps H1 H15 meters switches সুইচ বোর্ড ক্যাবিনেট ইন্ডিকেশন মিটার সুইচ",
+    "system": "সুইচ বোর্ড ক্যাবিনেট S1 – প্রধান যন্ত্রাংশ, ইন্ডিকেশন, মিটার, সুইচ",
+    "details": [
+      "SBC যেগুলো নিয়ন্ত্রণ ও সুরক্ষা করে: মাইক্রোপ্রসেসর HVAC, লাইটিং, প্যান্ট্রি, অ্যান্টি-স্কিড, PA সিস্টেম, স্যানিটারি (WC কন্ট্রোল ছাড়া), IGBT ব্যাটারি চার্জার, Disconnecting & Earthing device, অন-লাইন ইনসুলেশন মনিটরিং রিলে।",
+      "Disconnecting & Earthing device (S1A2): অফ-লোড ডিভাইস, 750V-এ 125A, জেনারেটর কার থেকে ZS কাপলিং দিয়ে সাপ্লাই। দুটি অবস্থান – ON ও EARTH। জরুরি অবস্থায় (যেমন কন্টাক্টর আটকে যাওয়া) বা রক্ষণাবেক্ষণের সময় 750V বিচ্ছিন্ন করে কোচ আর্থ করে।",
+      "Measuring & Monitoring Relay (MMR) নজর রাখে: ফেজ সিকোয়েন্স, ফেজ ফেলিওর, ফেজ আনব্যালান্স, ওভার ভোল্টেজ, আন্ডার ভোল্টেজ; সুরক্ষা ON/OFF।",
+      "মডিউল (RDSO/PE/SPEC/AC/0184-2015 Rev.1): S1A1 AC কমপ্যাক্ট কন্ট্রোলার (110V DC); S1A2 Disconnecting & Earthing device; S1A3 RBC (415V AC/110V DC); S1A5 পাম্প কন্ট্রোলার; S1A6 ইনসুলেশন কন্ট্রোল রিলে AC 110V; S1A7 ইনসুলেশন কন্ট্রোল রিলে AC 240V/415V; S1A8 DC/DC কনভার্টার 110/24V (এয়ার ফ্ল্যাপ সার্ভো মোটর, বার গেজ ও ট্রান্সডিউসারের জন্য); A26 মাস্টার কন্ট্রোলার (স্মার্ট কোচ MS SBC); A27 LCD ডিসপ্লে; A28 মিনি প্রিন্টার; S1RC1/S1RC2 RC ফিল্টার 415V NET-1/NET-2।",
+      "ইন্ডিকেশন: S1H1 Net-1 সাপ্লাই (সবুজ); S1H2 Net-2 সাপ্লাই (সবুজ); S1H3 ব্যাটারি চার্জার ফ্লোট (সবুজ); S1H4/S1H5 Local Main Supply 1/2 (সবুজ); S1H6 ব্যাটারি ভালো নেই (লাল); S1H7 অ্যান্টি-স্কিড ডিভাইস (লাল); S1H8 ইনসুলেশন ফেলিওর 110V AC (লাল); S1H9 ইনসুলেশন ফেলিওর 415V AC (লাল); S1H10 415V AC ঠিক আছে (সবুজ); S1H11/S1H12 MMR-1/MMR-2 ঠিক আছে (সবুজ); S1H13-H15 স্পেয়ার।",
+      "মিটার: S1P1 অ্যামিটার AC 0-200A প্যানেল লোড; S1P2/S1P3 ভোল্টমিটার AC 0-800V Network-1/Network-2 (RY-YB-BR); S1P8 অ্যামিটার DC +50-0-50 ব্যাটারি চার্জ/ডিসচার্জ; S1P9 অ্যামিটার DC 0-40A কনজিউমার কারেন্ট; S1P10 ভোল্টমিটার DC 0-150V ব্যাটারি নেট।",
+      "সুইচ: S1S01 পাওয়ার সাপ্লাই ON/OFF সিলেক্টর; S1S02 সিলেক্টর Net-1/Net-2/LMS; S1S03/S1S04 পুশ বাটন ইনসুলেশন টেস্ট ব্যাটারি নেট +VE (লাল) / -VE (নীল); S1S05 ইন্ডিকেশন ল্যাম্প টেস্ট (সাদা); S1S08 লাইট ON (সবুজ); S1S10 লাইট OFF (লাল); S1S11 WC খালি (সাদা); S1S12 অ্যামিটার সিলেক্টর; S1S13/S1S14 ভোল্টমিটার সিলেক্টর Net-1/Net-2; S1S15/S1S16 Auto/Manual 'BYPASS' RMPU-1/RMPU-2; S1S17 AC কন্ট্রোলার ON/OFF।",
+      "কনভার্টার: S1U1 অ্যান্টি-স্কিড ডিভাইস (110V DC); S1U2.1 DC-DC কনভার্টার 110/24V; S1U3 অ্যামপ্লিফায়ার লাউডস্পিকার সিস্টেম (24V DC)।",
+      "পরের কোচে: ফিডার কন্টাক্টর 110V DC কন্ট্রোল থেকে 415V AC কন্ট্রোলে বদলানো হয়েছে; পুশ টাইপ লকসহ আলাদা পাল্লার দরজা; স্টেইনলেস স্টিলের নিচের প্যানেল দরজা।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "D1: ক্যাবিনেটের দরজা বন্ধ/লক হওয়া, লক ও কবজা",
+      "D2: ব্লোয়ার/কম্প্রেসড এয়ার দিয়ে প্যানেল পরিষ্কার, লুজ কানেকশন দেখা",
+      "IOH/POH: গ্রোমেট, পাওয়ার কন্টাক্টরের কন্টাক্ট, টার্মিনাল ব্লক অতিরিক্ত গরম/টাইটনেস, মাইক্রোকন্ট্রোলার আটকানো, রোটারি সুইচ, আর্থিং শান্ট, গেজ/ভোল্টমিটার/অ্যামিটার, লাইভ টার্মিনাল থেকে বডির IR (Table 15.1)",
+      "POH: ব্লোয়ার, কন্ডেন্সার, কম্প্রেসর, হিটার, এক্সহস্ট, প্যান্ট্রি ও পাম্পের MPCB/MCB বদলান; কন্টাক্ট mV-ড্রপ টেস্ট; D&E ডিভাইসের রোটারি সুইচ দেখুন; MMR (750V ও 415V) দেখুন/বদলান; K01, K02, K44 ও কম্প্রেসর কন্টাক্টর বদলান; বাইপাস করা ইলেকট্রনিক মডিউল ও মাইক্রোপ্রসেসর বদলান"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.4.5, §11.8.7 (PDF pages 22-24, 60-83); Chapter 15 §15.2.1 (PDF pages 200-201)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PROT-01",
+    "sheet": "",
+    "group": "GR12/33",
+    "supply": "750V AC / 415V AC",
+    "fault": "750V feeder fuse S1F50 S1F51 S1F52 S1F53 S1F54 S1F55 voltmeter fuse S1F90 S1F96 S1F44 S1F45 S1F46 S1F151 S1F155 K01 K02 K03 K04 K43 K44 local main supply S1F47 S1F48 S1F49 K41 K42 K45 সুরক্ষা ফিউজ কন্টাক্টর তালিকা",
+    "system": "সুরক্ষা যন্ত্র – 750V ফিডার, 60 kVA ট্রান্সফর্মার ও Local Main Supply",
+    "details": [
+      "S1K01 / S1K02 – মেইন ফিডার কন্টাক্টর Network-1 / Network-2 (সাপ্লাই ভোল্টেজ 415V AC, 750V AC)",
+      "S1K03 / S1K04 – Network-1 / Network-2-এর Measuring & Monitoring Relay (24V DC, 110V DC, 750V AC)",
+      "S1K43 – Local Main Supply-এর মেইন কন্টাক্টর (110V DC, 220V AC, 415V AC)",
+      "S1K44 – 60 kVA ট্রান্সফর্মার আউটপুটের কন্টাক্টর (100A ফিউজের পরে)",
+      "S1K41 / S1K42 – Local Main Supply-1 / LMS-2-এর কন্টাক্টর",
+      "S1K45 – Local Main Supply-এর Measuring & Monitoring Relay",
+      "পুরোনো SBC-তে (EDTS073 Rev-D) S1F50-S1F55 ছিল 63A HT ফিউজ আর S1F90-S1F96 ছিল 1A; উপরে RDSO 0184 Rev.1-এর মান দেওয়া হয়েছে।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F50/51/52 – HRC ফিউজ HT 125A, R/Y/B, Network-1 (Feeder-1), 750V AC",
+      "S1F53/54/55 – HRC ফিউজ HT 125A, R/Y/B, Network-2 (Feeder-2), 750V AC",
+      "S1F90/91/93 – 750V ভোল্টমিটার Network-1-এর R/Y/B-তে HRC ফিউজ 4A",
+      "S1F94/95/96 – 750V ভোল্টমিটার Network-2-এর R/Y/B-তে HRC ফিউজ 4A",
+      "S1F44/45/46 – HRC ফিউজ 100A, R/Y/B, 60 kVA ট্রান্সফর্মারের আউটপুট, 415V AC",
+      "S1F151/152 – HRC ফিউজ 2A, 100VA 750/415V ট্রান্সফর্মারের সেকেন্ডারি, Y/B, NET-1",
+      "S1F153/154 – HRC ফিউজ 2A, 100VA 750/415V ট্রান্সফর্মারের সেকেন্ডারি, Y/B, NET-2",
+      "S1F155 – K43 লোকাল মেইন সাপ্লাই 415V ট্রান্সফর্মারে HRC ফিউজ 2A",
+      "S1F72 – MCB 1A, K-44-এর কন্ট্রোল সাপ্লাই (220V AC)",
+      "S1F47/48/49 – HRC ফিউজ 80A, Local Main Supply R/Y/B, 415V AC",
+      "S1F67 / S1F68 – MCB 1A, K-41 / K-42-এর কন্ট্রোল সাপ্লাই (220V AC)",
+      "S1F69/70/71 – K-45 (LMS-এর MMR)-এর ফেজে MCB 1A, 415V AC"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.8.2.1, §11.8.3.1-2, §11.8.4.1-2 and comparison §11.8.7.2 (PDF pages 47-49, 65-70)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-BAT-01",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "110V DC",
+    "fault": "battery 12V 70Ah VRLA module battery box battery fuse box capacity test battery maintenance 9 modules ব্যাটারি ফিউজ বক্স ক্যাপাসিটি টেস্ট",
+    "system": "ব্যাটারি (9 x 12V 70Ah VRLA) ও ব্যাটারি ফিউজ বক্স",
+    "details": [
+      "একটি ব্যাটারি বক্সে সিরিজে 9টি 12V 70Ah VRLA ব্যাটারি মডিউল (স্পেসিফিকেশন RDSO/PE/SPEC/AC/0009-2014 Rev.2)।",
+      "চার্জিং কারেন্টের সীমা 20A; অন-বোর্ড চার্জিং কনস্ট্যান্ট ভোল্টেজে, 122.0 ± 1.0V-এ সেট।",
+      "মডিউল: 27°C-এ 12V 70Ah; কন্টেনার PP-CP V2 গ্রেড / ABS FR V2 গ্রেড; 10 ঘণ্টা ডিসচার্জ রেট; দৈর্ঘ্য 352mm, উচ্চতা 178mm, প্রস্থ 170mm; সর্বোচ্চ ওজন 26.5 kg।",
+      "ব্যাটারি ফিউজ বক্স (+ve ও -ve) আন্ডার ফ্রেমে ব্র্যাকেটে লাগানো, আর্থ কেবল দিয়ে আর্থ করা, ঢাকা দেওয়া ও কবজা বোল্ট দিয়ে লক করা।",
+      "হল এফেক্ট ট্রান্সডিউসার বাদ দিয়ে রেগুলেটেড ব্যাটারি চার্জারের মধ্যেই যুক্ত করা হয়েছে।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "D1: ব্যাটারি বক্স ও সাসপেনশন চোখে দেখা",
+      "D2: কন্টেনার ও ইন্টার-সেল কানেকশন, দরকার হলে পরিষ্কার",
+      "D3: কানেকশনের টাইটনেস; পরিষ্কার করে পেট্রোলিয়াম জেলি/ভ্যাসলিন লাগানো",
+      "IOH/POH: ব্যাটারি খুলে বক্স পরিষ্কার/মেরামত/অ্যান্টি-করোসিভ ইপক্সি রং; ক্ষয়/সালফেশন পরিষ্কার; লাগ তারিখ লেখা; পরপর 3টি ঘণ্টাভিত্তিক ভোল্টেজ রিডিং একই না হওয়া পর্যন্ত পুরো চার্জ; ভেন্ট প্লাগ টাইট",
+      "POH: ক্যাপাসিটি টেস্ট – পুরো চার্জ করে 10 ঘণ্টা রেটে ডিসচার্জ করুন ও ভোল্টেজ লিখুন; ক্যাপাসিটি রেটেডের 80%-এর কম হওয়া চলবে না। 8 ঘণ্টার মধ্যে কোনো সেল সীমার নিচে নামলে 1-2 বার ধীরে চার্জ-ডিসচার্জ করুন (RDSO/PE/SMI/TL/0024-2012 Rev.2), তারপর আবার পুরো চার্জ করুন।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.4.3-11.4.4 (PDF pages 20-22); Chapter 15 §15.1.2 (PDF pages 195-196)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-REBC-01",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "415V AC 3ph in → 110V DC out",
+    "fault": "REBC RBC EBC regulated cum emergency battery charger 4.5 kW specification output voltage 122V indication LED S1F160 battery charger ব্যাটারি চার্জার স্পেসিফিকেশন ইন্ডিকেশন",
+    "system": "রেগুলেটেড কাম ইমার্জেন্সি ব্যাটারি চার্জার (REBC) – স্পেসিফিকেশন ও ইন্ডিকেশন",
+    "details": [
+      "স্পেসিফিকেশন RDSO/PE/SPEC/AC/0183 (Rev.1)-2018: AC ও নন-AC LHB EOG/HOG দুই ধরনের কোচের জন্য RBC + EBC সহ একটি IGBT-ভিত্তিক ইউনিট, ন্যাচারাল কুলড, অন-বোর্ড ডিসপ্লে ছাড়া।",
+      "RBC: কারেন্ট লিমিটিংসহ কনস্ট্যান্ট ভোল্টেজ। ইনপুট 415V AC 3-ফেজ 4-তার (ন্যূনতম 350V, সর্বোচ্চ 480V), 50Hz ±3%, THD সর্বোচ্চ 10%।",
+      "RBC আউটপুট: দুই দিকেই বডি থেকে সম্পূর্ণ ইনসুলেটেড; কীপ্যাড দিয়ে 110-135V সেট করা যায়, সাধারণ ব্যাটারি চার্জিংয়ে 122V ±2%; আউটপুট কারেন্ট 35A (ব্যাটারি চার্জিং 10-15A সেটযোগ্য, অন্য লোড 20A); সর্বোচ্চ 4.5 kW; ব্যাটারি 70/120 Ah লেড অ্যাসিড (ফ্লাডেড ও VRLA)।",
+      "RBC দক্ষতা পূর্ণ লোডে ≥92%, অর্ধ লোডে ≥85%; ভোল্টেজ রিপল ≤2%, কারেন্ট রিপল ≤3%; সর্বোচ্চ মাপ 900 x 440 x 650 mm; ওজন <120 kg।",
+      "EBC: ইনপুট 240V ±15% AC সিঙ্গল ফেজ, 50Hz ±3%; আউটপুট 110V ±5% DC, 22A, সর্বোচ্চ 2.5 kW; পূর্ণ লোডে দক্ষতা ≥90%; রিপল ≤2%।",
+      "টার্মিনাল: RBC ইনপুট R, Y, B; আউটপুট DC+, DC+(WSD), DC-, BC+। EBC ইনপুট AC ও নিউট্রাল। RBC-র জন্য 3-পোল ইনপুট MCB, EBC-র জন্য সিঙ্গল-পোল MCB, আউটপুট ফিউজ।",
+      "সামনের LED ইন্ডিকেশন: Input AC ON (R), (Y), (B); Battery charging ON; Single phasing; পজিটিভ আর্থ লিকেজ (>30mA); নেগেটিভ আর্থ লিকেজ (>30mA); Battery not healthy; Emergency mode ON।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F160 – ব্যাটারি চার্জারের জন্য MCB (ট্রিপল পোল) 25A, 415V AC",
+      "S1F42 / S1F43 – প্যানেলে 110V +VE / -VE DC সাপ্লাইয়ের HRC ফিউজ 25A"
+    ],
+    "possible_causes": [],
+    "checks": [
+      "D1-D3: সাসপেনশন চোখে দেখা; ঠিকমতো কাজ করছে নিশ্চিত করা",
+      "IOH/POH: মাল্টিমিটার ও ক্ল্যাম্প মিটার দিয়ে ইনপুট ভোল্টেজ/কারেন্ট, DC লিঙ্ক ভোল্টেজ, আউটপুট ভোল্টেজ/কারেন্ট দেখুন; নরম ব্রাশ ও ভ্যাকুয়াম দিয়ে ভেতর পরিষ্কার; ইন্টারফেস কানেকশন অতিরিক্ত গরম কিনা; লাইভ টার্মিনাল থেকে বডির IR; DC লিঙ্ক ক্যাপাসিটরের মান নির্দিষ্ট মানের ±10%-এর নিচে হলে বদলান; হিট সিঙ্ক পরিষ্কার",
+      "POH: সিলিং গ্যাসকেট বদলান"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.4.2 Tables 3-4 (PDF pages 10-18, 55); Chapter 15 §15.1.3 (PDF page 196)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-REBC-02",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "415V AC → 110V DC",
+    "fault": "Signotron REBC LED indication LCD display message I/P UV fault I/P OV fault REV BAT single Ph O/P OC Temp HI O/POV +EARTHL -EARTHL earth leakage load fuse failure সিগনোট্রন চার্জার LED LCD মেসেজ ফল্ট",
+    "system": "Signotron মেকের REBC – LED / LCD মেসেজ দেখে ফল্ট নির্ণয়",
+    "details": [
+      "AC ইনপুট আন্ডার ভোল্টেজ → LCD 'I/P UV Fault'; System ON LED OFF, R/Y/B ফেজ LED ON, বাকি OFF।",
+      "AC ইনপুট ওভার ভোল্টেজ → LCD 'I/P OV Fault'; System ON OFF, R/Y/B ON।",
+      "ব্যাটারি উল্টো পোলারিটি → LCD 'REV BAT'; System ON OFF, R/Y/B ON।",
+      "ইনপুট সিঙ্গল ফেজিং → LCD 'Single Ph'; System ON ON, ফেজ LED OFF/ON, BAT CHR ON, Single Phase LED ON।",
+      "আউটপুট শর্ট সার্কিট → LCD 'O/P OC'; System ON OFF, R/Y/B ON।",
+      "অতিরিক্ত তাপমাত্রা → LCD 'Temp HI'; System ON OFF, R/Y/B ON।",
+      "DC আউটপুট ওভার ভোল্টেজ → LCD 'O/POV'; System ON OFF, R/Y/B ON।",
+      "লোড ফিউজ ফেলিওর → LCD 'NA'; System ON, R/Y/B ON, BAT CHR ON।",
+      "আউটপুট +VE আর্থ লিকেজ কারেন্ট >30mA → LCD '+EARTHL'; +VE Earth Leak LED ON।",
+      "আউটপুট -VE আর্থ লিকেজ কারেন্ট >30mA → LCD '-EARTHL'; -VE Earth Leak LED ON।",
+      "+VE ও -VE দুটোতেই আর্থ লিকেজ >30mA → LCD '-EARTHL & +EARTHL'; দুটো আর্থ লিক LED জ্বলে-নেভে।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "LED/LCD প্যাটার্ন দেখে ফল্ট চিনুন, তারপর প্রতিকারের জন্য MAN-REBC-03 দেখুন।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 3 (PDF pages 247-248)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-REBC-03",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "415V AC → 110V DC",
+    "fault": "Signotron REBC trouble shooting battery not charging load not working RBC off EBC off load fuse F1 R phase neutral battery voltage above 110V no LED indication output current restricted 35% 13 Amp সিগনোট্রন চার্জার ব্যাটারি চার্জ হচ্ছে না লোড চলছে না",
+    "system": "Signotron মেকের REBC – ট্রাবলশুটিং",
+    "details": [
+      "1. সব কানেকশন ঠিক, RBC চলছে, ব্যাটারি চার্জ হচ্ছে, কিন্তু লোড চলছে না → লোডে ভোল্টেজ যাচ্ছে না → লোড ফিউজ F1 দেখুন, কাটা হলে বদলান।",
+      "2. লোড চলছে কিন্তু ব্যাটারি চার্জ হচ্ছে না → RBC বন্ধ → RBC-র ইনপুট ভোল্টেজ ঠিক আছে ও MCB ON আছে দেখুন; যে সমস্যা পাওয়া যায় ঠিক করুন।",
+      "3. তিন-ফেজ ইনপুট OFF, অথচ লোড ON ও ব্যাটারি চার্জিং ইন্ডিকেশন ON → ব্যাটারি ও লোডের কানেকশন উল্টো লাগানো → লোড ও ব্যাটারির কানেকশন অদলবদল করুন।",
+      "4. RBC বন্ধ/খারাপ এবং EBC-ও বন্ধ → R-ফেজ খারাপ (R-ফেজ LED OFF) বা নিউট্রাল ঠিকমতো লাগানো নেই → R ফেজ ঠিক করুন; নিউট্রাল ঠিকমতো লাগান।",
+      "5. RBC বন্ধ/খারাপ, EBC ON কিন্তু লোড বা ব্যাটারিতে পাওয়ার দিচ্ছে না, লোড ব্যাটারি থেকে চলছে → ব্যাটারি ভোল্টেজ 110V-এর বেশি। EBC আউটপুট 110V, তাই ব্যাটারি ভোল্টেজ EBC আউটপুটের নিচে না নামা পর্যন্ত লোড ব্যাটারি থেকে চলবে; তারপর EBC ফ্লোট মোডে ব্যাটারি চার্জ করবে ও লোড চালাবে (এটা স্বাভাবিক)।",
+      "6. ইনপুট লাগানো কিন্তু RBC চলছে না, কোনো LED জ্বলছে না → RBC-তে 415V ইনপুট আসছে না → MCB-র দুই দিকের কানেকশন দেখুন (RBC-র জন্য 3-পোল MCB, EBC-র জন্য 1-পোল MCB); MCB ট্রিপ বা খারাপ হলে ঠিক করুন।",
+      "7. আউটপুট কারেন্ট ক্ষমতার 35%-এ (প্রায় 13A) সীমিত → ইনপুটের একটি ফেজ OFF (সেই ফেজের LED OFF) → সেই ফেজ ঠিক করুন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 4 (PDF pages 248-249)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-REBC-04",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "415V AC → 110V DC",
+    "fault": "AAL Autometers REBC fault code INV_OV_FT INV_LV_FT S Phase FT GDUF_FT gate driver fuse fault input MCB tripping BATV_RV_FT BCH OTH BACK_FT UPPER_FT OUTV_LV_FT LOAD_OC_FT N_ELD_FT P_ELD_FT P_N_ELD_FT MCU card IGBT AAL চার্জার ফল্ট কোড",
+    "system": "AAL (M/s Autometers Alliance Ltd) মেকের REBC – ফল্ট কোড",
+    "details": [
+      "INV_OV_FT – ইনপুট ওভার ভোল্টেজ: ইনপুট >480V, PS কার্ডের ইনপুট সেন্সিং সার্কিটে ত্রুটি, ইনপুট ভোল্টেজ সেন্সর TR2/TR3/TR4 খারাপ, অথবা রেলের ফিডার ট্রান্সফর্মার (750/415V) খারাপ → ইনপুট সেন্সিং সার্কিট, MCU কার্ড ও ইনপুট ভোল্টেজ ট্রান্সফর্মারের মধ্যের কেবল, MCU কার্ড, ফিডার ট্রান্সফর্মারের আউটপুট দেখুন।",
+      "INV_LV_FT – ইনপুট আন্ডার ভোল্টেজ: ইনপুট <300V; কারণ ও পরীক্ষা INV_OV_FT-এর মতোই।",
+      "S Phase FT – ইনপুট সিঙ্গল ফেজ ফল্ট: এক বা একাধিক ইনপুট ফেজ নেই/খারাপ, MCU কার্ডের সেন্সিং চ্যানেল খারাপ, বা ফিডার ট্রান্সফর্মার খারাপ → প্রতিটি ফেজের ভোল্টেজ দেখুন; ফেজগুলো আলাদা হলে কোন দিকে সমস্যা বুঝতে চার্জার ইনপুট ফিডার ট্রান্সফর্মার থেকে আলাদা করুন; সেই ফেজে লুজ কানেকশন দেখুন; সব ইনপুট ভোল্টেজ ট্রান্সফর্মারের বার্ডেন রেজিস্ট্যান্স দেখুন।",
+      "GDUF_FT – গেট ড্রাইভার ফল্ট: GDU কার্ড খারাপ, লুজ কানেকশন (GDU বা MCU দিকে), বা IGBT খারাপ → IGBT–GDU কানেকশন দেখুন; সিমুলেশন মোডে GDU পালস +16±1.6V ও -11±1.1V হওয়া উচিত (CRO); পালস ঠিক থাকলেও ফল্ট থাকলে IGBT দেখুন; শেষে GDU কার্ড, তারপর MCU কার্ড বদলান।",
+      "Fuse fault – আউটপুট ফিউজ, ফিউজের মাইক্রো সুইচ, MCU কার্ড (4.5 kW RBC) → ফিউজের মাইক্রো সুইচ কানেকশন ও ফিউজ ভালো আছে কিনা দেখুন; সব ঠিক থাকলে MCU কার্ড বদলান।",
+      "ইনপুট MCB ট্রিপ – MCB খারাপ, শর্ট সার্কিট, লুজ কানেকশন → মাল্টিমিটারে কন্টিনিউটি মোডে 5-6 বার ON/OFF করে প্রতিটি পোল দেখুন; লুজ কানেকশন দেখুন; ওয়্যারিং বা পাওয়ার ডিভাইসে (ইনপুট ডায়োড/থাইরিস্টর মডিউল) শর্ট সার্কিট দেখুন।",
+      "BATV_RV_FT – ব্যাটারি চার্জারে উল্টো পোলারিটি: ব্যাটারি ভুল লাগানো বা MCU কার্ড খারাপ → চার্জার আউটপুটে ব্যাটারি কানেকশন দেখুন।",
+      "BCH OTH BACK_FT / BCH OTH UPPER_FT – হিট সিঙ্কে অতিরিক্ত তাপ: থার্মোস্ট্যাট খারাপ বা MCU কার্ড ফল্ট → থার্মোস্ট্যাট OT1 ও OT2 দেখুন (শর্ট হতে পারে); ঠিক থাকলে MCU কার্ড বদলান।",
+      "OUTV_LV_FT – আউটপুট আন্ডার/ওভার ভোল্টেজ: ব্যাটারি, MCU কার্ড, আউটপুট ডায়োড মডিউল বা আউটপুট ক্যাপাসিটর খারাপ → ব্যাটারি ভোল্টেজ, MCU কার্ড, ডায়োড মডিউল, আউটপুট ক্যাপাসিটর দেখুন।",
+      "LOAD_OC_FT – আউটপুট ওভার কারেন্ট: আউটপুট শর্ট সার্কিট, MCU কার্ড, বা কোনো খারাপ লোড → ব্যাটারি, MCU কার্ড, আউটপুট ক্যাপাসিটর দেখুন (ঠিক না থাকলে বদলান)।",
+      "N_ELD_FT / P_ELD_FT / P_N_ELD_FT – নেগেটিভ / পজিটিভ / দুই লাইনেই আর্থ লিকেজ: ELD সেন্সিং কার্ড খারাপ, MCU কার্ড খারাপ, বা DC লাইন আর্থ হয়ে গেছে → আর্থ হওয়া লাইন ঠিক করুন; তারপরও ফল্ট থাকলে ELD সেন্সিং কার্ড, তারপর MCU কার্ড বদলান।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 5 (PDF pages 249-252)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-REBC-05",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "415V AC → 110V DC",
+    "fault": "PI P I Engineering REBC single phasing Input UV Input OV reverse polarity O/P short circuit earth fault HV bus low no output voltage battery health check mode date time PI চার্জার ট্রাবলশুটিং",
+    "system": "PI (M/s P I Engineering Works) মেকের REBC – ট্রাবলশুটিং",
+    "details": [
+      "1. সিঙ্গল ফেজিং – 3টি ইনপুট LED (1,2,3)-এর একটি জ্বলছে না, সিঙ্গল ফেজিং LED জ্বলছে → চার্জারে 3-ফেজ ইনপুট সাপ্লাই দেখুন; ইনপুট 3-ফেজ MCB দেখুন (একটি টার্মিনাল খারাপ হতে পারে); কিউবিকলের ভেতরে 3-ফেজ MCB থেকে মেইন কন্টাক্টর পর্যন্ত তার দেখুন।",
+      "2. LCD 'Input UV' → ইনপুট <300V AC; ইনপুট ফেজ টু ফেজ 300-400V AC হওয়া উচিত; 3-ফেজ MCB দেখুন।",
+      "LCD 'Input OV' → ইনপুট ফেজ টু ফেজ 300-400V AC-এর মধ্যে হওয়া উচিত।",
+      "LCD 'Reverse polarity' → ব্যাটারি কানেকশন উল্টো; টার্মিনাল বক্সে ব্যাটারি কানেকশন দেখুন।",
+      "LCD 'O/P short circuit' → ব্যাটারি পজিটিভ ও নেগেটিভের মধ্যে, এবং লোড টার্মিনালের মধ্যে শর্ট দেখুন।",
+      "3. আর্থ ফল্ট – পজিটিভ আর্থ লিকেজ LED: ব্যাটারি/লোড পজিটিভ ও আর্থের মধ্যে শর্ট/আর্থিং দেখুন; নেগেটিভ LED: ব্যাটারি/লোড নেগেটিভ থেকে আর্থ; দুটোই জ্বলে-নেভে: পজিটিভ ও নেগেটিভ দুটোই আর্থে।",
+      "4. HV বাস লো (LCD 'HV BUS LOW') → মেইন কন্টাক্টর থেকে ইনপুট 3-ফেজ ব্রিজের তার, ব্রিজ, ব্রিজ থেকে DC বাস ক্যাপাসিটরের কানেকশন, এবং IGBT দেখুন।",
+      "5. আউটপুট ভোল্টেজ নেই – চার্জার OFF ও 'battery healthy check' দেখাচ্ছে, বা মেইন কার্ডে ডিসপ্লে নেই → LCD ব্যাটারি হেলথ চেক মোড দেখাচ্ছে কিনা দেখুন (মধ্যরাত ছাড়া দিন/রাত); তারিখ ও সময় দেখে ঠিক করে রিস্টার্ট করুন; মেইন কার্ডে LCD ডিসপ্লে না থাকলে পাওয়ার সাপ্লাই দেখে বদলান।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 6 (PDF pages 252-253)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-REBC-06",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "415V AC → 110V DC",
+    "fault": "IC Electricals REBC single phasing indication positive earth leakage negative earth leakage both lines emergency mode ON URBC EBC mode IC চার্জার ফল্ট LED",
+    "system": "IC (M/s IC Electricals Co. Pvt. Ltd.) মেকের REBC – ফল্ট LED",
+    "details": [
+      "1. সিঙ্গল ফেজিং ইন্ডিকেশন ON → একটি ইনপুট ফেজ নেই → ইনপুট সাপ্লাই টার্মিনালে তিনটি ফেজ, ইনপুট MCB ও সংশ্লিষ্ট টার্মিনাল দেখুন।",
+      "2. পজিটিভ আর্থ লিকেজ (>30mA) ON → আউটপুট পজিটিভ লাইন ও আর্থের মধ্যে কম ইম্পিড্যান্স → BC+ থেকে আর্থ ও DC+ থেকে আর্থ আলাদাভাবে কম ইম্পিড্যান্স পথ দেখুন।",
+      "3. নেগেটিভ আর্থ লিকেজ (>30mA) → আউটপুট নেগেটিভ লাইন ও আর্থের মধ্যে কম ইম্পিড্যান্স → DC- থেকে আর্থ পথ দেখুন।",
+      "4. দুই লাইনেই আর্থ লিকেজ (দুটো LED জ্বলে-নেভে) → BC+ থেকে আর্থ, DC+ থেকে আর্থ ও DC- থেকে আর্থ আলাদাভাবে দেখুন।",
+      "5. Emergency mode ON → URBC কাজ করছে না, EBC মোড ON → URBC-র ইনপুট সাপ্লাই ও MCB-র অবস্থা দেখুন; URBC সার্কিটে কোনো ফল্ট বা লুজ কন্টাক্ট আছে কিনা দেখুন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 7 (PDF pages 253-254)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-REBC-07",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "415V AC → 110V DC",
+    "fault": "Sydler REBC RYB LEDs not glowing control card system trips after 3 cycles restart output voltage reduced CC mode fuse blown no load current single phasing battery not healthy system trip সিডলার চার্জার লক্ষণ",
+    "system": "Sydler Electronics Pvt. Ltd. মেকের REBC – লক্ষণ",
+    "details": [
+      "RYB LED জ্বলছে না → পাওয়ার নেই, MCB OFF।",
+      "কন্ট্রোল কার্ডের লাল LED জ্বলছে না → ইনপুট পাওয়ার নেই, কন্ট্রোল কার্ডের P/S।",
+      "3 বার রিস্টার্টের পর সিস্টেম ট্রিপ করে → ইনপুট সীমার মধ্যে নেই / কন্ট্রোল কার্ড ফল্ট ধরেছে।",
+      "সিস্টেম আউটপুট ভোল্টেজ কমে গেছে → CC মোডে চলছে, লোড কমানো (reduced load)।",
+      "System ON LED জ্বলছে, ডিসপ্লেতে আউটপুট ভোল্টেজ আছে কিন্তু লোড কারেন্ট নেই → ফিউজ কাটা, ফিউজ বদলান।",
+      "+ve ও -ve LED জ্বলে-নেভে (>30mA) → আউটপুট দিকে আর্থ লিকেজ দেখুন।",
+      "সিঙ্গল ফেজিং LED ON → ইনপুটের একটি ফেজ নেই।",
+      "Battery not healthy LED ON → ব্যাটারি বিচ্ছিন্ন অথবা RBC ON করুন।",
+      "সিস্টেম ট্রিপ → ফল্টের কারণ দেখুন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 8 (PDF page 254)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-EXT-01",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "110V DC",
+    "fault": "extend 110V DC from adjoining coach parallel lead S1F-33 battery low coach not getting ON emergency DC feed পাশের কোচ থেকে DC দেওয়া প্যারালেল লিড",
+    "system": "পদ্ধতি: পাশের কোচ থেকে 110V DC দেওয়া",
+    "details": [
+      "শুধু জরুরি অবস্থায়, যখন কোচের ব্যাটারি নেট কম এবং কোচ চালু করা যাচ্ছে না।",
+      "1. প্যারালেলিং লিডে +ve ও -ve স্পষ্ট চিহ্ন থাকতে হবে; ক্রস সেকশন 6 mm²-এর কম নয়, ইনসুলেশন ঠিক থাকতে হবে; ক্ষতিগ্রস্ত/জোড়া দেওয়া কেবল ব্যবহার করবেন না।",
+      "2. প্রথমে খারাপ কোচে MCB S1F-33-এর INPUT দিকে কেবল লাগান – +ve ও -ve খেয়াল রাখুন।",
+      "3. অন্য প্রান্ত ভালো কোচে MCB S1F-33-এর OUTPUT দিকে লাগান – +ve ও -ve খেয়াল রাখুন।",
+      "4. খারাপ কোচে DC আসবে এবং কোচ চালু করা যাবে।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Annexure (PDF page 261)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-EXT-02",
+    "sheet": "",
+    "group": "GR33",
+    "supply": "415V AC 3ph",
+    "fault": "extend 415V 3 phase supply from adjoining coach paralleling lead K-44 isolator earthing device rotation of motors পাশের কোচ থেকে 415V দেওয়া",
+    "system": "পদ্ধতি: পাশের কোচ থেকে 3-ফেজ 415V AC দেওয়া",
+    "details": [
+      "1. খারাপ কোচের Isolator Earthing Device OFF করুন ('O'-তে রাখুন)।",
+      "2. 3½ কোর প্যারালেলিং লিডের এক প্রান্ত খারাপ কোচের কন্টাক্টর K-44-এর আউটপুট টার্মিনালে সাবধানে লাগান – R, Y, B ও নিউট্রাল।",
+      "3. ভালো কোচের Isolator Earthing Device OFF করুন ('O'-তে রাখুন)।",
+      "4. অন্য প্রান্ত ভালো কোচের কন্টাক্টর K-44-এর আউটপুট টার্মিনালে লাগান – R, Y, B ও নিউট্রাল।",
+      "5. ভালো কোচের Isolator Earthing Device ON করুন। খারাপ কোচের Isolator Earthing Device ON করবেন না।",
+      "6. ON করার পর খারাপ কোচে মোটরের ঘোরার দিক দেখুন; ঠিক না হলে ফেজ বদলান।",
+      "খারাপ কোচ নজরে রাখুন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Annexure (PDF page 261)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-AC-01",
+    "sheet": "",
+    "group": "GR61",
+    "supply": "415V AC 3ph; control 110V DC",
+    "fault": "RMPU roof mounted package unit technical data 7 TR cooling capacity heater 6 kW compressor scroll R407C blower condenser fan temperature setting rotary switch 7 positions normal current এসি RMPU কারেন্ট সেট পয়েন্ট টেকনিক্যাল ডেটা",
+    "system": "RMPU (ছাদে লাগানো AC প্যাকেজ ইউনিট) – টেকনিক্যাল ডেটা ও স্বাভাবিক মান",
+    "details": [
+      "ছাদের দুই প্রান্তে দুটি মাইক্রোপ্রসেসর-নিয়ন্ত্রিত RMPU; দুটিই SBC-র একটি কন্ট্রোলার দিয়ে চলে, ব্যাটারি নেট থেকে সাপ্লাই। সম্পূর্ণ স্বয়ংক্রিয় মোড: হিটিং, ভেন্টিলেটিং, কুলিং, ডিহিউমিডিফায়িং।",
+      "প্রতি ইউনিট: কুলিং 7.0 TR; হিটিং 6.0 kW; 3.5 TR-এর 2টি স্ক্রল কম্প্রেসর; সর্বোচ্চ পাওয়ার 16.5 kVA; সাপ্লাই 415V 3ph 50Hz; কন্ট্রোল ভোল্টেজ 110V ±30% DC।",
+      "কন্ডেন্সার ফ্যান (অ্যাক্সিয়াল) 0.75 kW, 415V, 1400 rpm (2টি); সাপ্লাই এয়ার ব্লোয়ার 1.1 kW, 415V, 1400 rpm (1টি); ফ্রেশ এয়ার 820 m³/h; সাপ্লাই এয়ার 4000 m³/h ±10%; রেফ্রিজারেন্ট R407C; ওজন ~630 kg; 2220 x 2200 x 500 mm; স্টেইনলেস স্টিল এনক্লোজার।",
+      "প্রতিটি RMPU: 2টি কম্প্রেসর, 2টি অ্যাক্সিয়াল ফ্যানসহ 2টি কন্ডেন্সার, 2টি ইভাপোরেটর, একটি ব্লোয়ার মোটরে চলা 2টি টুইন-সাকিং রেডিয়াল ফ্যান, একটি 6 kW 3-ফেজ হিটার। একটি কন্ডেন্সারে ক্ষমতা = 75%।",
+      "সুরক্ষা: LP ও HP কাট-আউট; হিটার ওভারহিট প্রোটেক্টর (বাইমেটালিক থার্মাল সুইচ, OHP সেটিং 65°C); হিটার চূড়ান্তভাবে বিচ্ছিন্ন করতে ESTI কার্ট্রিজ 130°C; প্রতিটি যন্ত্রে MCB/MPCB; মোটরে ওয়াইন্ডিং ওভারহিট সুরক্ষা (TOP), মাইক্রোপ্রসেসরের সাথে ইন্টারলক।",
+      "আর্দ্রতা: রিটার্ন এয়ার ডাক্টে হাইগ্রোস্ট্যাট (30-100% RH) RH সর্বোচ্চ 60%-এ সীমিত রাখে।",
+      "NTC সেন্সর: প্রতি RMPU-তে 3টি (রিটার্ন এয়ার, সাপ্লাই এয়ার, এয়ার ডাক্ট) – প্রতি কোচে 6টি।",
+      "রোটারি সুইচ সেট পয়েন্ট (কুলিং / হিটিং): 1 = 20.0 / 17.0°C; 2 = 20.5 / 17.5; 3 = 21.2 / 18.2; 4 = 21.9 / 18.9; 5 = 22.6 / 19.6; 6 = 24.3 / 20.3; 7 = 25.0 / 21.0°C।",
+      "স্বাভাবিক কারেন্ট (30 মিনিট চালানোর পর ক্ল্যাম্প মিটারে): প্যাকেজ ইউনিট কুলিং 20-23A; কম্প্রেসর 7.5-9.5A; কন্ডেন্সার ফ্যান মোটর 1.5-2.1A; ব্লোয়ার মোটর 1.5-2.5A; প্যাকেজ ইউনিট হিটিং 7-11A। কারেন্ট বাইরের তাপমাত্রার উপরেও নির্ভর করে।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.5.1 Table 5 (PDF pages 24-30); Chapter 15 §15.2.2.1 (PDF pages 202-204)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-AC-02",
+    "sheet": "",
+    "group": "GR61",
+    "supply": "110V DC",
+    "fault": "microprocessor controller LED lamp meaning K-118 K-119 controller healthy fault AC system ventilation compressor heater LP OK HP cut out control pressure switch winding temperature এসি কন্ট্রোলার LED মানে",
+    "system": "RMPU মাইক্রোপ্রসেসর কন্ট্রোলার – LED ল্যাম্পের অর্থ (SID/Liebherr K-নং / LHB-LEEL নং)",
+    "details": [
+      "K-118 / 01: কন্ট্রোলার ঠিক আছে। K-119 / 011: AC সিস্টেমে ফল্ট।",
+      "K-116 / 02: এয়ার ফ্ল্যাপ রিসার্কুলেটিং এয়ারে। K-117 / 012: এয়ার ফ্ল্যাপ ফ্রেশ এয়ারে।",
+      "K-113 / 03: Ventilation-I ON। K-114 / 013 ও K-115 / 014: Ventilation-II ON। K-21 / 04: AC সিস্টেমের জন্য নয়।",
+      "K-107 / 05 ও K-108 / 015: বাইপাস কুলিং Unit-I / Unit-II।",
+      "K-109 / 06, K-110 / 07 (Unit-I) ও K-111 / 016, K-112 / 017 (Unit-II): CD 1.1 / 1.2 / 2.1 / 2.2 চালু হলে প্রেশার সুইচ কার্যকর।",
+      "K-101 / 08, K-102 / 09: Comp 1.1, 1.2 ON। K-103 / 018, K-104 / 019: Comp 2.1, 2.2 ON।",
+      "K-105 / 010: Heater-I ON। K-106 / 020: Heater-II ON।",
+      "K-15 / I1: সুইচ S1U4S1 দিয়ে AC সিস্টেম ON। K-16 / I11: 415V ঠিক আছে।",
+      "K-1 / I2, K-2 / I3, K-3 / I12, K-4 / I13: CD 1.1 / 1.2 / 2.1 / 2.2 মোটরের ওয়াইন্ডিং তাপমাত্রা সীমার মধ্যে; সীমা ছাড়ালে নিভে যায় এবং মোটর বন্ধ হয়।",
+      "K-13 / I4, K-14 / I14: Ventilation-I / II-এর ওয়াইন্ডিং তাপমাত্রা সীমার মধ্যে থাকলে নেভানো থাকে; সীমা ছাড়ালে জ্বলে এবং সেই AC ইউনিট বন্ধ হয়ে যায়।",
+      "K-17 / I5, K-18 / I15: Heater-I / II-এর তাপমাত্রা সীমার মধ্যে; সীমা ছাড়ালে নিভে যায় এবং হিটার বন্ধ হয়।",
+      "K-6 / I6, K-8 / I7, K-10 / I16, K-12 / I17: সার্কিট 1.1 / 1.2 / 2.1 / 2.2-এর LP ঠিক আছে; প্রেশার 30 সেকেন্ডের বেশি কম থাকলে নিভে যায় এবং সেই সার্কিট বন্ধ করে।",
+      "K-19 / I8, K-20 / I18: কন্ট্রোল প্রেশার সুইচ 1 / 2 ON (HP 25 bar-এর বেশি) – দ্বিতীয় কন্ডেন্সার মোটর নিজে থেকে চালু হয়।",
+      "K-5 / I9, K-7 / I10, K-9 / I19, K-11 / I20: 1.1 / 1.2 / 2.1 / 2.2-এর HP কাট-আউট সেটিং ছাড়ালে জ্বলে – সেই কম্প্রেসর বন্ধ হয়।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.5.2.1 (PDF pages 33-35)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-AC-03",
+    "sheet": "",
+    "group": "GR61",
+    "supply": "415V AC / 110V DC",
+    "fault": "RMPU trouble shooting compact control MCB S1F-35 no indication no output only blowers working blower trips condenser motor not working compressor not working heater not working DC supply tripping K23 K27 S1K-27 glass fuse এসি চলছে না ঠান্ডা হচ্ছে না কম্প্রেসর চলছে না হিটার চলছে না ব্লোয়ার ট্রিপ",
+    "system": "RMPU ট্রাবলশুটিং (Table 9)",
+    "details": [
+      "1. MCB S1F-35 ON কিন্তু মাইক্রোপ্রসেসরে কোনো ইন্ডিকেশন নেই → 110V DC নেই / মাইক্রোকন্ট্রোলারের গ্লাস ফিউজ কাটা / মাইক্রোকন্ট্রোলার খারাপ → 110V DC নিশ্চিত করুন; গ্লাস ফিউজ বদলান; মাইক্রোকন্ট্রোলার বদলান।",
+      "2. S1F35 ON, AIR-CON সুইচ ON, কিন্তু মাইক্রোকন্ট্রোলারের আউটপুট নেই → 415V AC নেই / K23-এর NO কন্টাক্ট / K27-এর NC কন্টাক্ট কাজ করছে না / ব্লোয়ার মোটরের TOP ট্রিপ → 415V AC নিশ্চিত করুন; খারাপ হলে গ্লাস ফিউজ F73 বা K23 বদলান; K27-এর স্পেয়ার কন্টাক্ট ব্যবহার করুন; মোটর অতিরিক্ত গরম কিনা দেখুন।",
+      "3. শুধু ব্লোয়ার চলছে → Controller OK ইন্ডিকেশন জ্বলছে না / S1K-27 কাজ করছে না → মাইক্রোকন্ট্রোলার বদলান; S1K-27-এ DC সাপ্লাই দেখুন, থাকলে NC কন্টাক্ট দেখুন।",
+      "4. ব্লোয়ার মোটর চালু হয়ে ট্রিপ করে (Vent 1 ও 2 ইন্ডিকেশন একটানা জ্বলছে) → ব্লোয়ার কন্টাক্টর S1K-26, S1K-28-এর NC কন্টাক্ট দেখুন; ঠিক থাকলে ফেজ অতিরিক্ত গরম হয়ে মোটর ট্রিপ করেছে।",
+      "5. কন্ডেন্সার মোটর 1.1 ও 2.1 চলছে না (temperature OK ইন্ডিকেশন জ্বলছে না) → কন্ডেন্সার মোটরের TOP ট্রিপ করেছে – দেখে ঠিক করুন।",
+      "6. HP ইন্ডিকেশন জ্বললেও কন্ডেন্সার মোটর 1.2 / 2.2 চলছে না → কন্ট্রোল প্রেশার ইন্ডিকেশন জ্বলছে না: কন্ট্রোল প্রেশার সুইচ খারাপ – বদলান; temperature condenser motor জ্বলছে না: মোটর TOP-এ ট্রিপ – অতিরিক্ত গরম দেখুন।",
+      "7. কম্প্রেসর চলছে না → তাপমাত্রা সিলেক্টর বেশিতে রাখা: কমান; LP ইন্ডিকেশন জ্বলছে না: সাকশন প্রেশার ও কম্প্রেসর কারেন্ট দেখুন, দরকার হলে গ্যাস ভরুন, LP আউটপুট ঠিক থাকলে LP সুইচ বদলান; HP ইন্ডিকেশন জ্বলছে: দ্বিতীয় কন্ডেন্সার মোটর দেখুন, না চললে বদলান, ময়লা কন্ডেন্সার পরিষ্কার করুন; ইন্টারনাল ওভারলোডে ট্রিপ: বাইরের তাপমাত্রা বেশি বা সোলেনয়েড ভালভ কাজ করছে না – সার্কিট দেখুন।",
+      "8. হিটার চলছে না → তাপমাত্রা সিলেক্টর কমে রাখা: বেশিতে দিন; heater ON ইন্ডিকেশন জ্বলছে না: OHP ট্রিপ বা সার্কিট দেখুন; ESTI কেটে গেছে: ESTI বদলান।",
+      "9. মাইক্রোকন্ট্রোলারের আউটপুট সিগন্যাল ON হলে DC সাপ্লাই ট্রিপ করে → কন্ডেন্সার বা কম্প্রেসর কন্টাক্টরের কয়েল বা ডায়োড সাপ্রেসর শর্ট → মাইক্রোকন্ট্রোলার থেকে দুটো প্ল্যান্ট আউটপুট কানেক্টর খুলুন, একে একে লাগিয়ে খারাপ কন্টাক্টর খুঁজে বদলান।",
+      "নোট: এখানে উল্লিখিত কিছু জিনিস (যেমন K-11, K-14, K-15, K-16, K-17, K-23, ফিউজ S1F73/S1F74/S1F75) পুরোনো SBC-তে (RCF EDTS073 Rev-D) আছে; RDSO/PE/SPEC/AC/0184-2015 (Rev.1) SBC-তে ম্যানুয়াল এগুলোকে 'Deleted' দেখিয়েছে। কোচে কোন SBC লাগানো আছে দেখে নিন।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F35 – AC কমপ্যাক্ট কন্ট্রোলারের MCB 6A (ডাবল পোল), 110V DC"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 Table 9 (PDF pages 257-258)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-AC-04",
+    "sheet": "",
+    "group": "GR33/61",
+    "supply": "415V AC 3ph",
+    "fault": "air conditioning unit not working ventilation fan condenser motor compressor heater MCB MPCB contactor terminal number S1K-26 S1K-28 S1K-31 S1K-40 heater not working EHTI loose duct air sensor 400V OK এসি ইউনিট চলছে না সাপ্লাই চেক টার্মিনাল",
+    "system": "এয়ার কন্ডিশনিং ইউনিট চলছে না – সাপ্লাই চেক টেবিল ও S1F35 ON করার পর পরীক্ষা",
+    "details": [
+      "যে যন্ত্রটি চলছে না তার কন্টাক্টর, MCB ও টার্মিনালে 415V AC 3-ফেজ দেখুন:",
+      "ভেন্টিলেশন ফ্যান-1: MCB/MPCB 1, কন্টাক্টর S1K-26, টার্মিনাল 231, 232, 233",
+      "ভেন্টিলেশন ফ্যান-2: MCB/MPCB 2, কন্টাক্টর S1K-28, টার্মিনাল 235, 236, 237",
+      "কন্ডেন্সার মোটর CD-1.1: 6, S1K-31, 253, 254, 255",
+      "কন্ডেন্সার মোটর CD-1.2: 7, S1K-32, 256, 257, 258",
+      "কম্প্রেসর 1.1: 3, S1K-33, 239, 240, 241",
+      "কম্প্রেসর 1.2: 5, S1K-34, 243, 244, 245",
+      "হিটার (HTR)-1: 8, S1K-35, 247, 248, 249",
+      "কন্ডেন্সার মোটর CD-2.1: 12, S1K-36, 273, 274, 275",
+      "কন্ডেন্সার মোটর CD-2.2: 13, S1K-37, 276, 277, 278",
+      "কম্প্রেসর 2.1: 9, S1K-38, 259, 260, 261",
+      "কম্প্রেসর 2.2: 11, S1K-39, 263, 264, 265",
+      "হিটার (HTR)-2: 14, S1K-40, 267, 268, 269",
+      "নোট: এখানে উল্লিখিত কিছু জিনিস (যেমন K-11, K-14, K-15, K-16, K-17, K-23, ফিউজ S1F73/S1F74/S1F75) পুরোনো SBC-তে (RCF EDTS073 Rev-D) আছে; RDSO/PE/SPEC/AC/0184-2015 (Rev.1) SBC-তে ম্যানুয়াল এগুলোকে 'Deleted' দেখিয়েছে। কোচে কোন SBC লাগানো আছে দেখে নিন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "1. S1F35 ON করার পর CPU-তে '400V OK' (11) AC ON ইন্ডিকেশন জ্বলা উচিত। প্যানেলে 415V AC ঠিক থাকলেও না জ্বললে রিলে S1K23 দেখুন – বদলান বা কন্টাক্ট 33-34 বাইপাস করুন; বাইপাসের আগে ফিউজ S1F73 দেখুন, খারাপ হলে বদলান।",
+      "2. CPU-তে 'Controller OK' না জ্বললে রিলে S1K27 দেখুন – বদলান বা কন্টাক্ট বাইপাস করুন।",
+      "3A. হিটার চলছে না: হিটার MCB ও হিটার কন্টাক্টর K-35 ও K-40 ON আছে নিশ্চিত করুন; তাপমাত্রা রোটারি সর্বোচ্চে রাখুন।",
+      "3B. হিটার কন্টাক্টর ON থাকলে: LED 5 ও 15 (heater temperature OK) জ্বলা উচিত; না জ্বললে হিটার OHP-তে ট্রিপ করেছে – ব্লোয়ার মোটর ঠিক দিকে ঘুরছে ও চলছে নিশ্চিত করুন; ফ্রেশ এয়ার ও রিটার্ন এয়ার ফিল্টার পরিষ্কার করুন।",
+      "3C. ডাক্ট এয়ার সেন্সরের লুজ কানেকশন: কন্ট্রোল প্যানেলের বাঁ দিকের টার্মিনাল ব্লকে টার্মিনাল 136 ও 137 (Unit-1) এবং 138 ও 139 (Unit-2) টাইট করুন।",
+      "3D. হিটার কন্টাক্টর ON কিন্তু কোচ গরম হচ্ছে না: হিটার কন্টাক্টরে কারেন্ট দেখুন; কারেন্ট না থাকলে হিটার EHTI-তে ট্রিপ করেছে – MCB OFF করুন; গ্লাস কার্ট্রিজ কেটে গেছে, বদলাতে হবে।",
+      "3E. দুটো হিটার ইউনিটই EHTI-তে ট্রিপ করলে হিটিং চালানো যাবে না – দুটো MCB OFF করুন।",
+      "4. ভেন্টিলেশন ফ্যান, কন্ডেন্সার মোটর বা কম্প্রেসর TOP-এ ট্রিপ করলে মোটর ও MCB-র মধ্যের সার্কিটে সিঙ্গল ফেজিং দেখুন।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 §16.2.2 (PDF pages 258-259)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-AC-05",
+    "sheet": "",
+    "group": "GR61",
+    "supply": "110V DC",
+    "fault": "AC control MCB F-35 S1F-35 trips earth fault positive wire negative wire 610101.08 terminal 125 610101.82 610101.12 terminal 162 610102.07 terminal 127 610102.18 K-32 610102.19 terminal 179 610102.26 terminal 190 bypass CPU এসি কন্ট্রোল MCB ট্রিপ আর্থ ফল্ট খোঁজা",
+    "system": "AC কন্ট্রোল MCB (S1F-35) ট্রিপ করছে – আর্থ ফল্ট খোঁজা",
+    "details": [
+      "1. কোন তার আর্থ হয়েছে খুঁজুন: (i) S1F-35 থেকে NEGATIVE তার খুলে ON করুন – MCB ট্রিপ করলে +ve আর্থ ফল্ট; (ii) POSITIVE তার খুলে ON করুন – MCB ট্রিপ করলে -ve আর্থ ফল্ট।",
+      "2. পজিটিভ তারে আর্থ ফল্ট: -ve তার খোলা অবস্থায় MCB ট্রিপ করলে টার্মিনাল 125 থেকে কেবল 610101.08 খুলে ON করুন। তবুও না ধরলে মাইক্রোপ্রসেসরে এবং AC কন্টাক্টরের কয়েল ও ডায়োডে শর্ট সার্কিট ও আর্থ ফল্ট দেখুন।",
+      "টার্মিনাল 125 থেকে কেবল 610101.82 খুলে ON করুন। ধরলে আবার লাগিয়ে টার্মিনাল 162 থেকে কেবল 610101.12 খুলুন; MCB ধরলে CPU বাইপাস করে সব মোটর ও কম্প্রেসর বাইপাসে চালান।",
+      "নোট: বাইপাস অবস্থায় হিটার চালানো উচিত নয়। জরুরি অবস্থায় চালালে কোচ নিয়মিত নজরে রাখুন।",
+      "3. নেগেটিভ তারে আর্থ ফল্ট: +ve তার খোলা অবস্থায় MCB ট্রিপ করলে টার্মিনাল 127 থেকে কেবল 610102.07 খুলে ON করুন। না ধরলে মাইক্রোপ্রসেসর ও কন্টাক্টর কয়েল/ডায়োডে শর্ট সার্কিট ও আর্থ ফল্ট দেখুন।",
+      "610102.07 খোলার পর MCB ধরলে আবার লাগান এবং CD 1.2-এর কন্টাক্টর (K-32)-এর কয়েল (A-2) থেকে কেবল 610102.18 খুলুন। তবুও MCB ট্রিপ করলে K-31, K-29, K-28, K-27, K-26-এর কয়েল ও ডায়োড দেখে খারাপটি বদলান।",
+      "610102.18 খোলার পর MCB ধরলে আবার লাগান এবং টার্মিনাল 179 থেকে 610102.19 খুলুন; MCB ধরলে Unit-1 OFF করুন।",
+      "610102.19 খোলার পরও MCB ট্রিপ করলে আবার লাগান এবং টার্মিনাল 190 থেকে 610102.26 খুলুন; MCB ধরলে Unit-2 OFF করুন।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F35 – AC কমপ্যাক্ট কন্ট্রোলারের MCB 6A (ডাবল পোল), 110V DC"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 §16.2.1.2.3 (PDF page 256)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-AC-06",
+    "sheet": "",
+    "group": "GR33/61",
+    "supply": "415V AC 3ph / 110V AC / 110V DC",
+    "fault": "AC unit-1 unit-2 protection MPCB S1F01 S1F02 S1F03 S1F05 S1F06 S1F07 S1F08 S1F09 S1F11 S1F12 S1F13 S1F14 power factor correction S1F120 S1F129 S1F131 S1F144 crankcase heater S1F04 S1F10 contactor S1K26 S1K28 S1K31 S1K40 RMPU power terminal 231 281 এসি ইউনিট MCB MPCB কন্টাক্টর টার্মিনাল তালিকা",
+    "system": "AC Unit-1 / Unit-2 – সুরক্ষা যন্ত্র, কন্টাক্টর ও RMPU পাওয়ার টার্মিনাল",
+    "details": [
+      "কন্টাক্টর (110V DC কয়েল, 415V AC): S1K26 ভেন্ট ফ্যান ইউনিট-1; S1K28 ভেন্ট ফ্যান ইউনিট-2; S1K27 RMPU কন্ট্রোলার OK; S1K29 এক্সহস্ট ফ্যান মোটর; S1K31/S1K32 কন্ডেন্সার ফ্যান 1.1/1.2; S1K33/S1K34 কম্প্রেসর 1.1/1.2; S1K35 হিটার ইউনিট-1; S1K36/S1K37 কন্ডেন্সার ফ্যান 2.1/2.2; S1K38/S1K39 কম্প্রেসর 2.1/2.2; S1K40 হিটার ইউনিট-2।",
+      "RMPU 3-ফেজ পাওয়ার টার্মিনাল: 231-233 ভেন্টিলেশন-1 (234 আর্থ); 235-237 ভেন্টিলেশন-2 (238 আর্থ); 239-241 কম্প্রেসর 1.1 (242 আর্থ); 243-245 কম্প্রেসর 1.2 (246 আর্থ); 247-249 হিটার-1; 250-252 ক্র্যাঙ্ক হিটার-1; 253-255 CD ফ্যান 1.1; 256-258 CD ফ্যান 1.2; 259-261 কম্প্রেসর 2.1 (262 আর্থ); 263-265 কম্প্রেসর 2.2 (266 আর্থ); 267-269 হিটার-2; 270-272 ক্র্যাঙ্ক হিটার-2; 273-275 CD ফ্যান 2.1; 276-278 CD ফ্যান 2.2; 279-281 এক্সহস্ট ফ্যান।",
+      "পুরোনো SBC-তে (EDTS073 Rev-D) 3-পোল MCB ছিল: ভেন্ট ফ্যান ও কন্ডেন্সার ফ্যানে 10A, কম্প্রেসরে 20A, হিটার-1-এ 6A।"
+    ],
+    "path": [],
+    "protection": [
+      "Unit-1: S1F01 MPCB 2A ভেন্টিলেশন ফ্যান (ব্লোয়ার-1); S1F03 MPCB 16A কম্প্রেসর 1.1; S1F05 MPCB 16A কম্প্রেসর 1.2; S1F06 MPCB 4A কন্ডেন্সার ফ্যান 1.1; S1F07 MPCB 4A কন্ডেন্সার ফ্যান 1.2; S1F08 MCB 16A (3-পোল) হিটার-1 (NPPS)",
+      "Unit-2: S1F02 MPCB 2A ভেন্টিলেশন ফ্যান (ব্লোয়ার-2); S1F09 MPCB 16A কম্প্রেসর 2.1; S1F11 MPCB 16A কম্প্রেসর 2.2; S1F12 MPCB 4A কন্ডেন্সার ফ্যান 2.1; S1F13 MPCB 4A কন্ডেন্সার ফ্যান 2.2; S1F14 MCB 16A হিটার-2 (PPS)",
+      "S1F04 / S1F10 – MCB 10A (2-পোল) ক্র্যাঙ্ককেস হিটার CP-1.1 ও 1.2 / CP-2.1 ও 2.2, 220V AC",
+      "পাওয়ার ফ্যাক্টর কারেকশন (3-পোল MCB): S1F120 3A ভেন্ট ফ্যান-1; S1F122/S1F123 3A কন্ডেন্সার ফ্যান 1.1/1.2; S1F124/S1F125 6A কম্প্রেসর 1.1/1.2; S1F121 3A ভেন্ট ফ্যান-2; S1F126/S1F127 3A কন্ডেন্সার ফ্যান 2.1/2.2; S1F128/S1F129 6A কম্প্রেসর 2.1/2.2",
+      "110V AC কন্ট্রোল (1-পোল 3A): S1F131 ভেন্ট ফ্যান-1; S1F132 AC কমপ্যাক্ট কন্ট্রোল ইউনিট; S1F133 ভেন্ট ফ্যান-2; S1F134 স্পেয়ার; S1F135/S1F136 কন্ডেন্সার ফ্যান 1.1/1.2; S1F137/S1F138 কম্প্রেসর 1.1/1.2; S1F139 হিটার-1; S1F140/S1F141 কন্ডেন্সার ফ্যান 2.1/2.2; S1F142/S1F143 কম্প্রেসর 2.1/2.2; S1F144 হিটার-2",
+      "S1F35 – AC কমপ্যাক্ট কন্ট্রোলারের MCB 6A, 110V DC"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.5.2.2, §11.8.5.2-3, §11.8.6.4, §11.8.7.2 (PDF pages 35-36, 50-52, 59, 61-62)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-AC-07",
+    "sheet": "",
+    "group": "GR61",
+    "supply": "415V AC / 110V DC",
+    "fault": "RMPU maintenance OHP setting 65 degree ESTI cartridge filter cleaning refrigerant leak insulation resistance motor 2 M ohm 1000V megger overhauling blower condenser motor POH HV test pre-cooling test air delivery এসি RMPU রক্ষণাবেক্ষণ প্রি-কুলিং টেস্ট মোটর ওভারহলিং",
+    "system": "RMPU রক্ষণাবেক্ষণ – মূল পরীক্ষা ও সীমা",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "D1: লগ শিট দেখে এসকর্ট স্টাফের লেখা ত্রুটি ঠিক করুন; বাইপাস করা যন্ত্রাংশ বদলান/লাগান; মাইক্রোপ্রসেসর শক্তভাবে লাগানো; প্রেশার গেজ; রোটারি সুইচ (তাপমাত্রা, AC ON) সামনে-পিছনে; LCD তাপমাত্রা ডিসপ্লে; 30 মিনিট চালিয়ে ক্ল্যাম্প মিটারে কারেন্ট দেখুন; রিটার্ন এয়ার ফিল্টার পরিষ্কার/বদলান।",
+      "D1 / D3+: ঠান্ডা কম হলে সাবান জল বা লিক ডিটেক্টর দিয়ে রেফ্রিজারেন্ট লিক দেখুন; RDSO SMI ELPS/AC/SMI/14 অনুযায়ী গ্যাস ভরুন।",
+      "D2+: ভ্যাকুয়াম/কম্প্রেসড এয়ারে SBC পরিষ্কার করে টার্মিনাল টাইট করুন; কন্ডেন্সার ফ্যানের ব্লেড/হাবে ফাটল দেখুন; ক্যাপিলারি টিউব ঝুলছে না এবং HP/LP ক্যাপিলারি ক্ল্যাম্প করা; ইভাপোরেটর কভার টাইট; ফ্রেশ এয়ার ফিল্টার পরিষ্কার; ক্ষতিগ্রস্ত কেবল/কন্ডুইট দেখুন।",
+      "D3+: OHP ট্রিপিং টেস্ট – OHP সেটিং 65°C (ব্লোয়ার বন্ধ করে OHP সেন্সরের কাছে প্রোব রেখে পরীক্ষা); ESTI কার্ট্রিজ বাল্ব লাগানো ও স্ক্রু করা আছে দেখুন (বছরে দুবার ও শীতের আগে); ব্লোয়ার, কম্প্রেসর, মোটরের মাউন্টিং; আর্থিং শান্ট; ক্যানভাস ডাক্ট; সার্ভো ড্রাইভ; অ্যান্টি-ভাইব্রেশন মাউন্ট; মাইক্রোপ্রসেসরের I/O কানেকশন।",
+      "IOH/POH: ক্যালিব্রেটেড 1000V মেগারে সব মোটর ও কম্প্রেসরের IR – IR < 2 MΩ হলে মোটর ঠিক করুন (এই পরীক্ষার সময় মাইক্রোপ্রসেসর কন্ট্রোলার খুলে রাখুন); ক্যাপিলারি টাইপ HP/LP কাট-আউট বদলে ক্যাপিলারি-ছাড়া টাইপ লাগান; Harting কানেক্টর বদলান; কন্ট্রোলার থেকে ডেটা ডাউনলোড।",
+      "POH-এ ব্লোয়ার/কন্ডেন্সার মোটর ওভারহলিং: স্টেটর IR ≥ 10 MΩ (1000V মেগার) আগে ও পরে; ওয়াইন্ডিং রেজিস্ট্যান্স RY/YB/BR OEM মানের ±10%-এর মধ্যে (ঠান্ডা অবস্থায়); HV টেস্ট 1.5 kV AC 1 মিনিট, লিকেজ ≤ 1.0 mA; 15 মিনিট নো-লোড রান – বেয়ারিংয়ের শব্দ স্বাভাবিক, বেয়ারিং তাপমাত্রা বাইরের থেকে ≤ 10°C বেশি, SPM ≤ 20 dB; স্টার্টিং কারেন্ট ≤ 10 x রানিং কারেন্ট; রানিং কারেন্ট ≤ 1.4A; জল স্প্রে টেস্ট – IR কমবে না; TOP কন্টিনিউটি নিশ্চিত; অ্যান্টি-ট্র্যাকিং বার্নিশ।",
+      "SS-1: প্রি-কুলিং টেস্ট (কোচ 45°C পর্যন্ত গরম, ফ্রেশ এয়ার বন্ধ, লাইট ON) ও এয়ার ডেলিভারি টেস্ট (মাথাপিছু ন্যূনতম ফ্রেশ এয়ার 0.35 m³/min; এক্সহস্ট এয়ার ফ্রেশ এয়ারের সমান বা 10% পর্যন্ত কম, কখনো বেশি নয়)।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 15 §15.2.2-15.2.15 and §15.6 (PDF pages 201-210, 214-215)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-DC-01",
+    "sheet": "",
+    "group": "GR32",
+    "supply": "110V DC / 24V DC",
+    "fault": "110V DC protection S1F42 S1F43 S1F160 S1F29 S1F30 S1F33 S1F37 S1F38 S1F162 S1F63 S1F65 anti skid DC-DC converter sanitary loud speaker AEL emergency light S1K05 DC সাপ্লাই MCB তালিকা",
+    "system": "110V DC / 24V DC সাপ্লাই – সুরক্ষা যন্ত্র",
+    "details": [
+      "REBC 415V AC-কে 110V DC-তে বদলায় DC লোডের জন্য এবং VRLA ব্যাটারি চার্জের জন্য।",
+      "DC/DC কনভার্টার (110V → 24V) স্যানিটারি কন্ট্রোল, PA সিস্টেম, পাম্প কন্ট্রোল ও রিটার্ন এয়ার ফ্ল্যাপ সার্ভো মোটরে সাপ্লাই দেয়।",
+      "S1K05 – অ্যান্টি-স্কিড ডিভাইসের টাইমার (110V DC)। S1K18 – বাইরের ল্যাম্প জ্বলা-নেভার জন্য এক্সটার্নাল পাওয়ার সাপ্লাই / LMS-এর টাইমার।"
+    ],
+    "path": [],
+    "protection": [
+      "S1F42 / S1F43 – HRC ফিউজ 25A, প্যানেলে 110V +VE / -VE DC সাপ্লাই",
+      "S1F160 – ব্যাটারি চার্জারের MCB 25A (3-পোল), 415V AC",
+      "S1F29 – MCB 6A, DC-DC কনভার্টার (110V DC)",
+      "S1F30 – MCB 6A, মিনিমাল ভোল্টেজ রিলে (স্পেয়ার)",
+      "S1F33 – MCB 10A, পাওয়ার সাপ্লাই (110V DC)",
+      "S1F37 – MCB 10A, স্যানিটারি কন্ট্রোল (24V DC)",
+      "S1F38 – MCB 10A, লাউড স্পিকার সিস্টেম (24V DC)",
+      "S1F162 – AEL (অ্যাক্সিডেন্ট ইমার্জেন্সি লাইট)-এর MCB (2-পোল)",
+      "S1F63 / S1F65 – অ্যান্টি-স্কিড ডিভাইসের +VE / -VE 110V DC-তে MCB 6A",
+      "S1F32 – MCB 6A, ডায়াগনসিস (ইন্ডিকেশন ও ACP লাইট)",
+      "S1F31 – MCB 6A, টেলিফোন (শুধু ফার্স্ট ক্লাস) – স্পেয়ার"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.8.6, §11.8.6.1, §11.8.6.3 (PDF pages 55-58)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-LT-01",
+    "sheet": "",
+    "group": "GR52",
+    "supply": "110V AC / 110V DC",
+    "fault": "lights not getting ON lighting transformer S1F74 S1F75 S1F39 S1F40 S1F30 lighting contactor K-11 K-14 S1K17 S1K49 night light reading light emergency light লাইট জ্বলছে না কোচ লাইট",
+    "system": "ট্রেন লাইটিং – লাইট জ্বলছে না",
+    "details": [
+      "কন্টাক্টর (পুরোনো SBC): নাইট লাইট S1K13; রিডিং লাইট S1K12; ইমার্জেন্সি লাইট S1K15 ও S1K16; AC (মেইন) লাইট S1K11 ও S1K14।",
+      "RDSO 0184 Rev.1 SBC-তে এই কন্টাক্টরগুলো বাদ; কোচ লাইট কন্ট্রোল হয় কন্টাক্টর S1K49 (110V DC) দিয়ে, MCB S1F163 16A।",
+      "লাইটিং MCB (RDSO 0184 Rev.1): S1F24 2A লাইট কন্ট্রোল; S1F25 6A প্রবেশপথ ও স্যানিটেশন এলাকার মেইন লাইট (ইমার্জেন্সি লাইট); S1F26 6A স্পেয়ার; S1F27 / S1F28 6A 50% রিডিং লাইট; S1F34 6A নাইট লাইট; S1F39 / S1F40 10A 50% কোচ লাইট (110V AC); S1F164 CCTV; S1F165 / S1F166 10A অটোমেটিক স্লাইডিং দরজা-1/-2; S1F167 10A ইনফোটেইনমেন্ট; S1F168 SBC-র LED লাইট; S1F169 6A স্পেয়ার।",
+      "S1F74 / S1F75 (10A, 1 kVA লাইটিং ট্রান্সফর্মারের ইনপুট ফেজ / নিউট্রাল) RDSO 0184 Rev.1-এ বাদ হিসেবে তালিকাভুক্ত।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "1. লাইটিং ট্রান্সফর্মারের ইনপুট ও আউটপুট সাপ্লাই নিশ্চিত করুন।",
+      "2. লাইটিং ট্রান্সফর্মারের ইনপুট সাপ্লাই না থাকলে ফিউজ S1F74 ও S1F75 দেখুন; খারাপ হলে বদলান।",
+      "3. MCB S1F39 ও S1F40-এর আউটপুটে 110V AC দেখুন।",
+      "4. লাইটিং কন্ট্রোলের MCB S1F30 দেখুন; খারাপ হলে বদলান (MVR)।",
+      "5. লাইটিং কন্টাক্টর K-11 ও K-14 ON না হলে পাওয়ার ON/OFF রোটারি সুইচ এবং লাইটিংয়ের পুশ ON ও পুশ OFF সুইচ ঠিকমতো কাজ করছে নিশ্চিত করুন।",
+      "6. লাইট না জ্বললে S1K17-এর কন্টাক্ট 15 ও 18 বাইপাস করুন। তবুও না জ্বললে লাইটিং কন্টাক্টর S1K11 ও S1K14 বাইপাস করুন।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 §16.2.3 (PDF pages 259-260); Chapter 11 §11.8.6.2 and §11.8.7 (PDF pages 57-58, 67-68, 77-80)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-LT-02",
+    "sheet": "",
+    "group": "GR52",
+    "supply": "110V AC/DC",
+    "fault": "LED luminaire type E F1 F2 F3 F4 G H1 I K L M N O P Q1 Q2 watt light fitting night light berth reading corridor লাইট ফিটিং LED টাইপ",
+    "system": "লাইট ফিটিং – LED লুমিনেয়ারের ধরন (110V AC/DC)",
+    "details": [
+      "Type E – 1W – নাইট লাইট কাম বার্থ ইন্ডিকেশন",
+      "Type F1 – 2W – বার্থ রিডিং লাইট (লম্বালম্বি)",
+      "Type F2 – 2W – বার্থ রিডিং লাইট (আপার বার্থ)",
+      "Type F3 – 2W – বার্থ রিডিং লাইট (আড়াআড়ি লোয়ার বার্থ) ডান দিক",
+      "Type F4 – 2W – বার্থ রিডিং লাইট (আড়াআড়ি লোয়ার বার্থ) বাঁ দিক",
+      "Type G – 1W – ইমার্জেন্সি এক্সিট ইন্ডিকেশন",
+      "Type H1 – 1W – টয়লেট ইন্ডিকেশন (LHB AC)",
+      "Type I – 3W – প্যাসেঞ্জার অ্যালার্ম চেন ইন্ডিকেশন",
+      "Type K – 9W – প্রবেশ দরজা",
+      "Type L – 18W – যাত্রী এলাকা (কেবিন), LHB AC",
+      "Type M – 9W + 1W – নাইট লাইটসহ করিডর লাইট",
+      "Type N – 9W – দরজা / গ্যাংওয়ে এলাকা",
+      "Type O – 18W – যাত্রী এলাকা",
+      "Type P – ডামি ফিটিং",
+      "Type Q1 / Q2 – 2W – AC চেয়ার কার 2-সিটার / 3-সিটারের রিডিং লাইট"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "D1: চোখে দেখে ক্ষতি; লাইট ও ইমার্জেন্সি লাইট সিস্টেম চলছে কিনা, খারাপ লাইট বদলান",
+      "D2: ল্যাম্প শেড/কভার পরিষ্কার",
+      "D3+: ভাঙা ডিফিউজার/রিফ্লেক্টর, খারাপ ইনভার্টার ও হোল্ডার বদলান; ঘাটতি পূরণ করুন"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.6 (PDF pages 43-44); Chapter 15 §15.1.1 (PDF page 195)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-WP-01",
+    "sheet": "",
+    "group": "GR33",
+    "supply": "415V AC + 24V DC control",
+    "fault": "no water in coach water pump contactor S1K-24 S1K-25 MPCB S1F-21 S1F-22 pump controller 24V terminal 1 2 F-20 air lock rotation bypass 32050504 3308254 3308253 কোচে জল নেই পাম্প চলছে না",
+    "system": "জল সরবরাহ – কোচে জল নেই",
+    "details": [
+      "মনো-ব্লক পাম্প আন্ডারস্লাং ট্যাঙ্ক থেকে টয়লেটের উপরের অক্সিলিয়ারি ট্যাঙ্কে জল তোলে; বাড়তি জল রিসাইকেল পাইপ দিয়ে মেইন ট্যাঙ্কে ফেরে।",
+      "সুরক্ষা (RDSO 0184 Rev.1): S1F21 / S1F22 MPCB 1-1.6A ওয়াটার পাম্প-1 / -2; S1F36 MCB 6A মাইক্রো পাম্প কন্ট্রোলার (24V/110V DC)। কন্টাক্টর S1K24 / S1K25 ওয়াটার পাম্প 1 / 2।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "1. জলের ট্যাঙ্ক খালি কিনা দেখুন।",
+      "2. ওয়াটার পাম্প কন্টাক্টর S1K-24 ও S1K-25 দেখুন – একটি কন্টাক্টর ON থাকা উচিত।",
+      "3. পাম্প MPCB S1F-21 ও S1F-22 ট্রিপ করেছে কিনা দেখুন; স্বাভাবিক অবস্থায় কালো পুশ চাপা থাকবে।",
+      "4. দুটো পাম্প কন্টাক্টরই OFF হলে পাম্প কন্ট্রোলারের টার্মিনাল 1 ও 2 দেখুন – এদের মধ্যে 24V DC নিশ্চিত করুন। 24V DC না এলে পাম্প কন্ট্রোল MCB F-20 ON আছে কিনা দেখুন।",
+      "5. পাম্প কন্ট্রোলারে 24V DC আছে কিন্তু কন্ট্রোলার কাজ করছে না: কন্ট্রোলার বাইপাস করুন – টার্মিনাল 1 থেকে কেবল 32050504 খুলে টার্মিনাল 2-এর কেবল 3308254 (পাম্প-1) বা টার্মিনাল 3-এর কেবল 3308253 (পাম্প-2)-এর সাথে লাগান।",
+      "6. পাম্প চলছে কিন্তু জল আসছে না: এয়ার লক সরান বা পাম্প ঠিক দিকে ঘুরছে কিনা দেখুন।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 16 §16.2.4 (PDF page 260); Chapter 11 §11.7, §11.8.5.5 (PDF pages 45, 53)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-415-01",
+    "sheet": "",
+    "group": "GR33",
+    "supply": "415V / 220V / 110V AC",
+    "fault": "exhaust fan S1F15 S1F85 S1F86 S1F87 pantry S1F16 S1F17 S1F18 S1F19 S1F20 S1F150 S1F161 socket S1F41 insulation control relay S1F58 S1F62 laptop mobile charging S1F100 S1F101 S1F102 5 kVA transformer S1F106 S1F107 এক্সহস্ট ফ্যান প্যান্ট্রি সকেট MCB",
+    "system": "415V AC লোড – এক্সহস্ট ফ্যান, প্যান্ট্রি, সকেট, ইনসুলেশন রিলে – সুরক্ষা যন্ত্র",
+    "details": [
+      "কন্টাক্টর S1K29 – এক্সহস্ট ফ্যান মোটর (110V DC কয়েল, 415V AC)।",
+      "মিনি-প্যান্ট্রির লোড 415V সাপ্লাইয়ের একটি ফেজ ও নিউট্রাল থেকে নেওয়া 240V সিঙ্গল ফেজে চলে।"
+    ],
+    "path": [],
+    "protection": [
+      "এক্সহস্ট ফ্যান: S1F15 MCB 16A (3-পোল); S1F85 / S1F86 / S1F87 MPCB 0.4-0.63A এক্সহস্ট ফ্যান-1 / -2 / -3",
+      "প্যান্ট্রি (220V AC, 2-পোল MCB): S1F16 16A ওয়াটার বয়লার; S1F17 6A স্যুপ বয়লার; S1F18 10A হট কেস; S1F19 6A বোতল কুলার; S1F20 6A রেফ্রিজারেটর (ডিপ ফ্রিজার); S1F150 16A কফি মেকার; S1F161 মিনি প্রিন্টার",
+      "S1F41 – MCB 6A ইলেকট্রিক সকেট (110V AC)",
+      "ইনসুলেশন কন্ট্রোল রিলে A-6 (AC 110V) ও A-7 (AC 240/415V): S1F58, S1F59 2A; S1F60, S1F61 4A; S1F62 2A",
+      "ল্যাপটপ/মোবাইল চার্জিং সকেট: R / Y / B ফেজে S1F100 / S1F101 / S1F102 MCB 16A",
+      "5 kVA ট্রান্সফর্মার: S1F106 MCB 16A (3-পোল) প্রাইমারি (আগে F92); S1F107 MCB 25A (4-পোল) সেকেন্ডারি (আগে F97)"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 11 §11.8.5.1, §11.8.5.4, §11.8.5.6 (PDF pages 49-50, 53-55)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-UF-01",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "under frame feeder cable feeder junction box UIC coupler ZS coupler IV coupler earthing insulation monitoring disconnecting earthing switch MMR calibration RC filter 200VA transformer isolating contactor maintenance আন্ডার ফ্রেম কাপলার আর্থিং রক্ষণাবেক্ষণ",
+    "system": "আন্ডার ফ্রেম, কাপলার, আর্থিং ও ছোট ট্রান্সফর্মার – রক্ষণাবেক্ষণ পরীক্ষা",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "আন্ডার ফ্রেম (D1+): আন্ডারস্লাং বৈদ্যুতিক যন্ত্র, কেবল ও কানেকশনে ক্ষতি দেখুন; ফিডার জাংশন বক্স জল-নিরোধক সিল করা।",
+      "ফিডার কেবল (IOH/POH): অবস্থা ও IR (Table 15.1); ক্ল্যাম্পিং ও রাবার হোস কানেক্টর পাইপ; টার্মিনাল অতিরিক্ত গরম কিনা।",
+      "আর্থিং: সাপ্লাই লাইনে একক আর্থ ফল্ট তৈরি করে ইনসুলেশন মনিটরিং ডিভাইস পরীক্ষা (D3+); disconnecting & earthing সুইচের অবস্থা; আর্থিং কানেকশনের টাইটনেস; DC +ve/-ve ইনসুলেশন ফেলিওর (IOH/POH); টেস্ট বেঞ্চে MMR ক্যালিব্রেশন (POH)।",
+      "ZS কাপলার (লোকোর দিকে): HT জাম্পার কেবলের ক্ষতি/অতিরিক্ত গরম ও লকিং (D1+); থার্মো-ভিশন ডিভাইস দিয়ে IV কাপলারের মিলন, পিন, ঢিলে ক্রিম্প করা পিন (D3+); লাইভ টার্মিনালের IR (IOH/POH)।",
+      "UIC কাপলার: শারীরিক ক্ষতি (D1+); মাল্টিমিটারে জাম্পার কন্টিনিউটি ও সিলিং গ্যাসকেট (D3+)।",
+      "আইসোলেটিং কন্টাক্টর: ব্লোয়ার দিয়ে পরিষ্কার ও লুজ কানেকশন দেখা (D2+); কন্টাক্ট (D3+); IR (IOH/POH); কন্টাক্ট এরিয়া / mV ড্রপ, অবস্থা অনুযায়ী বদলান (IOH/POH)।",
+      "স্টেপ ডাউন ট্রান্সফর্মার 200VA 750/415V: পরিষ্কার, লুজ কানেকশন, মাউন্টিং, 2A ইনপুট/আউটপুট ফিউজ – খারাপ/বাইপাস হলে বদলান (D1+); প্রাইমারি ও সেকেন্ডারি ওয়াইন্ডিং রেজিস্ট্যান্স (D3+)।",
+      "RC ফিল্টার: পরিষ্কার, লুজ কানেকশন (D1+); LCR মিটারে ক্যাপাসিটরের মান, কম হলে বদলান (D3+)।",
+      "লাইটিং ট্রান্সফর্মার 5/2/1 kVA: লুজ কানেকশন/অতিরিক্ত গরম ও IR (IOH/POH)।",
+      "মেইন ফিউজ: কাটা/নেই হলে বদলান (D1+); সঠিক রেটিং (D2+); আন্ডার ফ্রেমের পুরোনো +ve/-ve ফিউজ বক্স বদলান (POH)।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Chapter 15 §15.1.4-15.1.11 (PDF pages 197-200)। আসল কোচের SBC মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-01",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V AC 3ph 50Hz (DA set) / 24V DC control",
+    "fault": "power car generator car EOG DA set DG set diesel alternator overview 750V 500 kVA engine Cummins Greaves Kirloskar BHEL পাওয়ার কার জেনারেটর কার ডিজি সেট ইঞ্জিন অল্টারনেটর পরিচিতি",
+    "system": "LHB পাওয়ার কার (EOG) – পরিচিতি, DA সেট ও প্রধান যন্ত্রপাতি",
+    "details": [
+      "প্রতিটি পাওয়ার কারে 2টি DA (ডিজেল-অল্টারনেটর) সেট ZS কাপলারের মাধ্যমে রেকের দুটি ফিডারে সাপ্লাই দেয়; কাপলারে আর্থ ও 2টি কন্ট্রোল তারও থাকে।",
+      "পাওয়ার কারের অন্যান্য যন্ত্র: RMPU 1 x 7 টন, 3 x 60 kVA Y-Y ট্রান্সফর্মার, পাম্প সেট ও কন্ট্রোলার, 685 L জলের ট্যাঙ্ক, অ্যান্টি-স্কিড, REBC, পাওয়ার প্যানেলের DC কন্ট্রোলের জন্য 70 Ah ব্যাটারি, disconnecting & earthing ডিভাইস, ইনসুলেশন মনিটরিং, সেলফ-ডায়াগনস্টিক সিস্টেম, ফ্ল্যাপ মোটর, NTC সেন্সর, প্যানেলে কম্প্রেসরের সাকশন/ডিসচার্জ প্রেশার।",
+      "ইঞ্জিন: 60°C-এ 490 BHP, 1500 rpm, টার্বোচার্জড, জল-ঠান্ডা, CPCB অনুমোদিত (Cummins KTA19G5I)।",
+      "DA সেটের মেক: BHEL-EML (আগে KEL) – Cummins KTA19G5I + BHEL ARES 3560 L7 SP; Kirloskar (KEC) – Cummins KTA19G5I + KEC 4AB355/7; Crompton Greaves – Greaves Cotton TBD41V12P + CG 355 MA; Deev Gensets-ও তালিকায় আছে।",
+      "আউটপুট: NTP-তে 500 kVA, 750V 3-ফেজ, 50 Hz ±3%, pf 0.8 (RCF স্পেসিফিকেশন EDTS 350 rev.0-2011)।",
+      "অল্টারনেটর: ব্রাশলেস, সেলফ-ভেন্টিলেটেড; দ্বৈত (ইলেকট্রিক + ইলেকট্রনিক) রেগুলেশন প্রায় 2.5%; AVR খারাপ হলে স্ট্যান্ডবাই মোড রেগুলেশন 5%-এর মধ্যে রাখে; 2টি LED সহ OVR/UVR; স্টেটর/রোটর H ক্লাস, এক্সাইটার F ক্লাস; 30% আনব্যালান্স সামলায়; THD < 5%; নিউট্রাল রিঅ্যাক্টর 125V 50A 150Hz।",
+      "রেডিয়েটর ফ্যান: 40 HP 415V মোটর, 60 mm WG-তে প্রায় 18 m³/s।",
+      "ইঞ্জিন রুম ভেন্টিলেশন: প্রতি DG সেটে 2টি সেন্ট্রিফিউগাল ব্লোয়ার, 30 mm WG-তে 25000 CMH, 5 kW 415V মোটর; 20 মাইক্রন পর্যন্ত ফিল্টার, প্রতি মডিউলে 9টি প্যানেল।",
+      "জ্বালানি: 1540 L-এর 2টি আন্ডারস্লাং ট্যাঙ্ক, ইকুয়ালাইজিং পাইপ ও কাট-অফ ভালভসহ। লেআউট ড্রয়িং LP90100।",
+      "স্টার্টিং ব্যাটারি: 290 Ah 24V লেড-অ্যাসিড, দুটি DG সেটের মধ্যে চেঞ্জওভার সুইচসহ।",
+      "আপরেটেড বনাম সাধারণ পাওয়ার কার: KTA19-G5I 490 BHP বনাম KTA-1150 450 BHP; রেডিয়েটর মোটর 40 HP বনাম 20 HP।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.13 LHB Power Car, Introduction & §13.11 (PDF pages 120-122, 132-133)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-02",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control / 750V AC",
+    "fault": "power car protection engine alternator feeder HWT high water temperature overspeed OSR LLOP lube oil pressure LWL low water level UVR ELR earth leakage ACB overload relay setting পাওয়ার কার সুরক্ষা রিলে সেটিং ইঞ্জিন অল্টারনেটর ফিডার",
+    "system": "পাওয়ার কার – ইঞ্জিন, অল্টারনেটর ও ফিডারের সুরক্ষা এবং রিলে সেটিং",
+    "details": [
+      "ইঞ্জিন সুরক্ষা: হাই ওয়াটার টেম্পারেচার সুইচ (ICHT, Cummins-এ 97°C সেট) → CFR; ওভারস্পিড ICOS → OSR, 1800 rpm ±4.5% সেট; লুব অয়েল প্রেশার ICLOP → LOP রিলে (Cummins রেঞ্জ 3.16-6.33 kg/cm²; স্টার্ট পুশ বাটনে NC ইন্টারলক; FSRD বিলম্ব); রেডিয়েটরে লো ওয়াটার লেভেল সুইচ।",
+      "অল্টারনেটর সুরক্ষা: ACB সলিড-স্টেট ওভারলোড রিলিজ শর্ট সার্কিট, IDMT ওভারলোড ও আর্থ ফল্ট সামলায় (ACB L&T CNCS800 বা GE S800, RMS-9D); আন্ডার-ভোল্টেজ রিলে 687V-এ সেট (415V দিকে 380V) → টাইমার → AFR → ACB-র 24V DC অক্স রিলে ACB ট্রিপ করায় (Novago UVR, অক্স 440V AC, কন্টাক্ট 24V DC-তে 2A, 2NO+2NC); কোর ব্যালান্স ট্রান্সফর্মার দিয়ে আর্থ লিকেজ → ELR।",
+      "ফিডার সুরক্ষা: Bender রেসিডুয়াল-কারেন্ট আর্থ-লিকেজ রিলে; MICOM প্রোগ্রামেবল রিলে দিয়ে ওভারলোড (আগে ZAHRA)।",
+      "সেফটি সিস্টেম (§13.17.12): AEL, FEL, FOL, OVR, UVR, HWT, LLOP, OSR, LWL – সার্কিট চেক D1/D2/D3/SS1-এ, ক্যালিব্রেশন বা বদল SS2-তে।"
+    ],
+    "path": [],
+    "protection": [
+      "অল্টারনেটর ELR: সেটিং 2.5A, রেঞ্জ 1-4A, সময় 0.5 s",
+      "ফিডার ELR: সেটিং 3A, রেঞ্জ 2-8A, সময় 0.5 s",
+      "UVR: সেটিং 375V, রেঞ্জ 375-415V, সময় 8 s",
+      "ফিডার ওভারলোড: সেটিং 300A, রেঞ্জ 80-300A, সময় 30 s",
+      "ACB: সেটিং 360A, রেটিং 800A, সময় 0.5 s",
+      "ওভারস্পিড: 1800 rpm, রেঞ্জ 0-2500, সময় < 1 s",
+      "HWT: INTAC 107°C; Cummins 97°C (রেঞ্জ 40-105°C)",
+      "LLOP: 1.8 kg/cm² (Greaves; অন্যগুলো OEM অনুযায়ী)",
+      "পাওয়ার কারের AC প্ল্যান্ট: কম্প্রেসর OL 10A (8.9-13.5A, 40 s); কন্ডেন্সার OL 2.4A (2.4-3.8A, 34 s); ব্লোয়ার OL 1.5A (1.58-2.5A, 24 s); LP কাট-আউট 10 PSI (7-85); HP কাট-আউট 225 PSI (85-425)"
+    ],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.2 Protections (PDF 123-125) and §13.10 Relay settings (PDF 131-132)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-03",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control / 750V AC",
+    "fault": "power car operation plant selector switch engine start procedure feeder ON bus coupler safety loop dummy receptacle push buttons পাওয়ার কার চালানো প্ল্যান্ট সিলেক্টর ইঞ্জিন স্টার্ট ফিডার অন",
+    "system": "পাওয়ার কার – প্ল্যান্ট সিলেক্টর, পুশ বাটন, স্টার্ট ও ফিডার চালানো",
+    "details": [
+      "প্ল্যান্ট সিলেক্টর সুইচ: অবস্থান I (12টার দিক) OFF; II (3টার দিক) শুধু Plant A; III (6টার দিক) Plant A ও B; IV (9টার দিক) শুধু Plant B। অল্টারনেটর কখনো প্যারালেল করা যায় না; বাস কাপলার K2 ACB-র NC কন্টাক্ট দিয়ে ইন্টারলক করা।",
+      "প্যানেলের পুশ বাটন: Engine ON, Rise, Lower, TS-1 (ইঞ্জিন ফল্ট ইন্ডিকেশন টেস্ট), TS-2 (অল্টারনেটর ফল্ট টেস্ট), টেস্ট ল্যাম্প (ফিডার), অ্যালার্ম আইসোলেশন, Feeder ON/OFF, Engine STOP/RESET, Reset A/B, Bus coupler ON। একটি DC কন্ট্রোল আইসোলেশন সুইচ আছে।",
+      "সেফটি লুপ: প্রতিটি রিসেপ্ট্যাকলে লিমিট সুইচ; শেষ কোচে ডামি রিসেপ্ট্যাকল লুপ বন্ধ করে।",
+      "Rear-1 / Rear-2 ইন্টারলক কনফিগারেশন a, b, c §13.6-এ দেওয়া আছে।"
+    ],
+    "path": [
+      "Cummins স্টার্ট: DC কন্ট্রোল সুইচ ON → স্টার্টার আইসোলেশন সুইচ → টেস্ট বাটন 1-3 → Start (LOP বাইপাস, অন্য ইঞ্জিনের ইন্টারলক, BIC কাট) → FSRD / FSS / SC → Rise / Lower (থ্রটল মোটর) দিয়ে 50 Hz সেট করুন।",
+      "Greaves স্টার্ট: DC ON → EMS-এ 'ready' আসা পর্যন্ত অপেক্ষা → ফুয়েল ট্রান্সফার পাম্প → Start → ফ্রিকোয়েন্সি ও ভোল্টেজ দেখুন → ACB ON-এর পর রেডিয়েটর মোটর।",
+      "ফিডার নির্বাচন: S2K9 / S2K11 → ACB ON → সেফটি লুপ → Feeder B ON (S2K13, S2K3) → বাস কাপলার (S2K11, S2K2)।"
+    ],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.3-13.6 Operation (PDF 125-129)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-04",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V / 415V AC (IT net) / 110V DC",
+    "fault": "power car 60 kVA transformer radiator motor star delta MPCB earthing TN IT net neutral reactor PEN smoke detector fire alarm পাওয়ার কার ট্রান্সফর্মার রেডিয়েটর মোটর আর্থিং স্মোক ডিটেক্টর",
+    "system": "পাওয়ার কার – 60 kVA ট্রান্সফর্মার, রেডিয়েটর মোটর, আর্থিং ও ধোঁয়া শনাক্তকরণ",
+    "details": [
+      "2 x 60 kVA ট্রান্সফর্মার রেডিয়েটর ও ভেন্টিলেটর মোটরে সাপ্লাই দেয়; ইনপুটে HRC ফিউজ 63A 1000V, আউটপুটে 100A 660V; রেডিয়েটর মোটর 40 HP, স্টার-ডেল্টা স্টার্টার ও MPCB 63A 660V দিয়ে।",
+      "আর্থিং: জেনারেটর দিক TN নেট, নিউট্রাল রিঅ্যাক্টর ও S2 প্যানেলের PEN বার দিয়ে; 60 kVA ট্রান্সফর্মারের সেকেন্ডারি আন-আর্থড (IT নেট) – কন্টাক্ট ভোল্টেজ 50V-এ পৌঁছানোর আগেই দ্বিতীয় ফল্ট কেটে দেয়; 110V DC আন-আর্থড ডাবল-পোল।",
+      "আর্থিং পয়েন্ট: ব্যাটারি বক্স, ব্যাটারি ফিউজ বক্স, ট্রান্সফর্মার কন্টেনার, পরিষ্কার জলের ট্যাঙ্ক, ব্রেক PCB, ডিজেল ট্যাঙ্ক।",
+      "স্মোক ডিটেক্টর: 2-চ্যানেল ইউনিট, 2টি ডিটেক্টর (প্যানেল এলাকা ও ইঞ্জিন রুম), 2টি হুটার, 110V DC।",
+      "3rd হারমোনিকের জন্য নিউট্রাল রিঅ্যাক্টর দেওয়া (BHEL/KEL ও Kirloskar)। ইনসুলেশন মনিটরিং ডিভাইস লাগানো।",
+      "বাইরের লোকাল সাপ্লাই 415V, পাইলট কন্টাক্টসহ 5-পোল 125A প্লাগ দিয়ে।",
+      "নোট: Ch.11-এ S1F79-S1F84 80A (রেডিয়েটর / রুফ এক্সট্র্যাক্টর, পাওয়ার কার) লেখা, কিন্তু §13.15-এর SBC তালিকায় ট্রান্সফর্মার সেকেন্ডারি LV ফিউজ 500V/100A – লাগানো রেটিং দেখে নিন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.7-13.9, §13.12 (PDF 130-134); Ch.11 fuse list। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-05",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V AC / 440V AC control / 24V DC",
+    "fault": "power car switch board cabinet S2 panel ACB CNCS800 feeder contactor LC1-F630 bus coupler RCM470LY over current relay HOG interlocking panel UIC coupler control transformer পাওয়ার কার S2 প্যানেল ACB ফিডার কন্টাক্টর HOG ইন্টারলকিং",
+    "system": "পাওয়ার কার – S2 সুইচ বোর্ড ক্যাবিনেট ও HOG মডিফিকেশনের যন্ত্রাংশ",
+    "details": [
+      "মেইন প্যানেল: ACB, OC রিলে, ELR, ভ্যাকুয়াম কন্টাক্টর, মিটার, সুইচ। Panel-I: CBT, UVR, VT, 750/24V 200VA ট্রান্সফর্মার, ফিউজ F1-F4, F18-F20। Panel-II: FSRD, LOP, CFR, AFR, OSR, ELR, AR, DCIS, ইন্ডিকেশন ল্যাম্প, ফিউজ F8-F13।",
+      "S2A3 / S2A6: ACB CNCS800C, 3 x 750V, 800A।",
+      "S2A4 / S2A9: ফিডারের ওভার-কারেন্ট রিলে (RITX STR 515)। S2A5 / S2A10: আর্থ লিকেজ রিলে RCM470LY।",
+      "S2K01 / S2K03: ফিডার কন্টাক্টর; S2K02: বাস কাপলার – LC1-F630, 1 kV, 630A, কন্ট্রোল 440V AC। S2K04-S2K07: সাপ্লাই কন্টাক্টর EK110।",
+      "CT 400/5A। ট্রান্সফর্মার প্রাইমারি HV ফিউজ 1000V/80A gB; সেকেন্ডারি LV ফিউজ 500V/100A। নিউট্রাল কন্টাক্টর FNCA / BCNA / BCNB / FNB 40A, 440V কয়েল। ফিউজ S2F08-S2F22 (T6.3A / T2A, 440V)। ইন্ডিকেশন ল্যাম্প S2H10-S2H18।",
+      "HOG মডিফিকেশন: নন-ভেস্টিবিউল প্রান্তে IV কাপলার, 2টি UIC কাপলার, HOG ইন্টারলকিং প্যানেল; আটটি 100VA 750/415V কন্ট্রোল ট্রান্সফর্মার (প্রাইমারিতে 1A 1.2 kV, সেকেন্ডারিতে 1A 500V ফিউজ); RC ফিল্টার; 24-কোর 1.5 mm² UIC কেবল (13টি কোর ব্যবহৃত); CT রোটারি সুইচ; ACB-র সাথে ইন্টারলক করা HOG-A / HOG-B 750V কন্টাক্টর।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.15 SBC and §13.16 HOG modification (PDF 137-151); Annexure HOG power car SBC schematic RDSO SKETCH LHRM-7-0-010 (PDF 172)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-06",
+    "sheet": "",
+    "group": "-",
+    "supply": "750V AC (HOG from loco)",
+    "fault": "HOG supply not available 750V converter tripping H7 H1 H2 H3 H4 H5 H6 waiting for command UIC coupler SW1 SW2 selector HOG trouble power car HOG সাপ্লাই নেই কনভার্টার ট্রিপ পাওয়ার কার",
+    "system": "পাওয়ার কার – HOG সাপ্লাই নেই / কনভার্টার ট্রিপ",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "750V সাপ্লাই নেই, HOG প্যানেলে H7 ল্যাম্প জ্বলছে না: লোকোতে কনভার্টারের ইনপুট সাপ্লাই নেই, বা UIC কাপলার ঠিকমতো লাগানো নেই।",
+      "H1/H2 'converter A/B ON command' এবং H5/H6 'output available' ল্যাম্প জ্বলছে না: HOG কন্ট্রোল প্যানেলের SW1 ও SW2 সিলেক্টর সুইচ HOG-এর জন্য সিলেক্ট করা নেই; ACB রিলিজ করা হয়নি।",
+      "কনভার্টার আউটপুট ট্রিপ, 'faulty converter' LED H3/H4 জ্বলছে: কনভার্টারে ফল্ট।",
+      "লোকো পাইলট জানাচ্ছেন কনভার্টারে 'Waiting for command' দেখাচ্ছে: UIC কাপলার ঠিকমতো লাগানো নেই।"
+    ],
+    "checks": [
+      "UIC কাপলারের কন্টাক্ট ঠিকমতো লাগানো নিশ্চিত করুন।",
+      "SW1 ও SW2 সিলেক্টর সুইচে HOG সাপ্লাই সিলেক্ট করুন; ACB রিলিজ করা নিশ্চিত করুন।",
+      "কনভার্টার 25 সেকেন্ডের মধ্যে নিজে থেকে আবার চালু হয় (পরপর 3 বার ট্রিপ করলে লক হয়)। রিসেটের পরও চালু না হলে রিসেট সুইচ অনেকক্ষণ চেপে রাখুন এবং 'output available' ল্যাম্পের জন্য তিন মিনিট অপেক্ষা করুন।",
+      "'Waiting for command'-এর ক্ষেত্রে: পরের স্টপে প্যান্টোগ্রাফ নামানোর পর UIC কাপলার দেখুন।"
+    ],
+    "remedy": "তবুও কনভার্টার চালু না হলে EOG DA সেট চালান (কনভার্টার ফেলিওর)।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 – HOG troubleshooting in power car, S.N. 1-2 (PDF 242)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-07",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control",
+    "fault": "power car engine not starting DG set not cranking self starter magnetic switch solenoid FSS shut down valve emergency stop F9 F11 alternator leakage relay পাওয়ার কার ইঞ্জিন স্টার্ট হচ্ছে না ডিজি সেট চালু হচ্ছে না সেলফ স্টার্টার",
+    "system": "পাওয়ার কার – ইঞ্জিন (DG সেট) স্টার্ট হচ্ছে না",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "DC কন্ট্রোল সাপ্লাই নেই (মেইন প্যানেলের ইলেকট্রিক্যাল সাপ্লাই সুইচ OFF)।",
+      "HOG কন্ট্রোল প্যানেলের SW1 ও SW2 সিলেক্টর DG সেট চালানোর জন্য সিলেক্ট করা নেই।",
+      "DC কন্ট্রোল সাপ্লাই ফিউজ F9 / F11 কাটা।",
+      "অল্টারনেটর লিকেজ রিলে ট্রিপ করেছে।",
+      "ইমার্জেন্সি স্টপ সুইচ (ইঞ্জিন প্যানেলে বা ইঞ্জিন রুমের দরজার কাছে) চাপা অবস্থায় আটকে আছে।",
+      "ম্যাগনেটিক সুইচ কাজ করছে না / সেলফ স্টার্টার চলছে না (সোলেনয়েড কয়েল) / FSS বা শাট-ডাউন ভালভে সাপ্লাই নেই।"
+    ],
+    "checks": [
+      "24V DC সাপ্লাই নিশ্চিত করুন; মেইন প্যানেলের ইলেকট্রিক্যাল সাপ্লাই সুইচ ON করুন।",
+      "SW1 ও SW2-এ DG সেট চালানো সিলেক্ট করুন।",
+      "ফিউজ F9 / F11 দেখে বদলান।",
+      "অল্টারনেটর লিকেজ রিলে রিসেট করুন; খারাপ হলে বদলান।",
+      "ম্যাগনেটিক সুইচ, সেলফ স্টার্টারের সোলেনয়েড কয়েল, FSS / শাট-ডাউন ভালভে সাপ্লাই দেখুন।",
+      "দুটো ইমার্জেন্সি OFF সুইচই ছাড়ুন / রিসেট করুন।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 S.N. 4 and 'Troubleshooting of LHB EOG/HOG power car – Engine not starting' (PDF 243-244)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন। এখানে ফিউজ / রিলে নম্বর ম্যানুয়ালের ট্রাবলশুটিং তালিকা অনুযায়ী; পাওয়ার কার SBC-র মেক অনুযায়ী (EOG / HOG, LHB-ডিজাইন ও RCF-তৈরি) নম্বর আলাদা হয়। প্যানেলের নিজস্ব ড্রয়িংয়ে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-08",
+    "sheet": "",
+    "group": "-",
+    "supply": "415V AC (VT) / 24V DC",
+    "fault": "power car ACB not getting ON ACB not closing UVR indication K-20 relay fuse 18 19 20 S2K8 S2K9 21K5 21K6 plant selector পাওয়ার কার ACB লাগছে না ACB ON হচ্ছে না",
+    "system": "পাওয়ার কার – ACB ON হচ্ছে না",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "প্ল্যান্ট সিলেক্টর সুইচ / HOG প্যানেল সিলেক্টর ঠিক অবস্থানে নেই।",
+      "মেইন (S2) প্যানেলের পাওয়ার সাপ্লাই সুইচ OFF।",
+      "UVR-এর ইনস্ট্রুমেন্ট ট্রান্সফর্মারের প্রাইমারি ফিউজ 18, 19, 20 বা সেকেন্ডারি ফিউজ 1, 2, 3 কাটা।",
+      "কন্ট্রোল রিলে S2K8-21K5 (A সেট) / S2K9-21K6 (B সেট) খারাপ।",
+      "ACB-র আর্থ-লিকেজ বা আন্ডার-ভোল্টেজ রিলে ট্রিপ করেছে।",
+      "K-20 রিলে ON নয়।"
+    ],
+    "checks": [
+      "প্ল্যান্ট সিলেক্টর সুইচ ঠিক করুন; S2 প্যানেল ON করুন।",
+      "K-20 রিলে ON আছে দেখুন।",
+      "UVR-এ ইন্ডিকেশন দেখুন। 6A ফিউজ 1, 2, 3 (Set-A) ও 12, 13, 14 (Set-B) দেখুন; এই ফিউজগুলোতে 415V AC নিশ্চিত করুন।",
+      "রিলে রিসেট করুন; খারাপ কন্ট্রোল রিলে দেখে বদলান।"
+    ],
+    "remedy": "ফিউজ ঠিক, 415V আছে, তবুও UVR ইন্ডিকেশন এলে ম্যানুয়াল বলছে UVR-এর NC পয়েন্ট থেকে কেবল নং 1 AFR খুলে দিন (অস্থায়ী ব্যবস্থা – লিখে রাখুন এবং মেরামতের পর আগের মতো করুন)।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 S.N. 5 and 'ACB not getting ON' (PDF 243-245)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন। এখানে ফিউজ / রিলে নম্বর ম্যানুয়ালের ট্রাবলশুটিং তালিকা অনুযায়ী; পাওয়ার কার SBC-র মেক অনুযায়ী (EOG / HOG, LHB-ডিজাইন ও RCF-তৈরি) নম্বর আলাদা হয়। প্যানেলের নিজস্ব ড্রয়িংয়ে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-09",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC / 440V AC control",
+    "fault": "power car feeder not starting feeder contactor not getting ON bus coupler not getting ON K-12 K-13 K-10 K-11 fuse 8 9 17 18 K2-A K2-B S2K10 S2K11 পাওয়ার কার ফিডার চালু হচ্ছে না ফিডার কন্টাক্টর বাস কাপলার লাগছে না",
+    "system": "পাওয়ার কার – ফিডার কন্টাক্টর / বাস কাপলার ON হচ্ছে না",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "ফিডার: সেফটি লুপ খোলা; ফিডার কন্টাক্টরের 100/200VA ট্রান্সফর্মারের ফিউজ (K1/K2) কাটা; ফিডার আর্থ-লিকেজ / ওভারলোড রিলে ট্রিপ; ফিউজ 9 (Set-A) / 18 (Set-B) কাটা; রিলে K-12 (Set-A) / K-13 (Set-B) ON নয়; ফিডার কন্টাক্টরের কয়েল খারাপ।",
+      "বাস কাপলার: মেইন পাওয়ার প্যানেল বা HOG কন্ট্রোল প্যানেলের সিলেক্টর A→B / B→A-তে নেই; বাস কাপলার ট্রান্সফর্মারের ফিউজ K2-B (A→B) / K2-A (B→A) কাটা; ট্রিপিং কন্ট্রোল রিলে S2K11-21K8 (A→B) / S2K10-21K7 (B→A); ফিউজ 8 (Set-A) / 17 (Set-B) কাটা; রিলে K-11 (Set-A) / K-10 (Set-B) ON নয়; বাস কাপলার কন্টাক্টরের কয়েল খারাপ।"
+    ],
+    "checks": [
+      "সেফটি লুপের কন্টিনিউটি দেখুন।",
+      "কন্টাক্টর ট্রান্সফর্মারের প্রাইমারি ও সেকেন্ডারি ফিউজ দেখুন; বাস কাপলারের ফিউজ বদলানোর আগে আর্থ ফল্ট ও শর্ট সার্কিট দেখুন।",
+      "ফিডার আর্থ-লিকেজ / ওভারলোড রিলে রিসেট করুন।",
+      "রিলে K-10/K-11/K-12/K-13 ON আছে দেখুন এবং রিলের কন্টাক্ট দেখুন।",
+      "কন্টাক্টরের কয়েল দেখুন।"
+    ],
+    "remedy": "কনভার্টার ফেলিওরের কারণে HOG-এ ফিডার চালু না হলে EOG DG সেট চালান।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 Table 1 S.N. 3 & 6, 'Feeder contactor not getting ON', 'Bus coupler not getting ON' (PDF 243-245)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন। এখানে ফিউজ / রিলে নম্বর ম্যানুয়ালের ট্রাবলশুটিং তালিকা অনুযায়ী; পাওয়ার কার SBC-র মেক অনুযায়ী (EOG / HOG, LHB-ডিজাইন ও RCF-তৈরি) নম্বর আলাদা হয়। প্যানেলের নিজস্ব ড্রয়িংয়ে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-10",
+    "sheet": "",
+    "group": "-",
+    "supply": "24V DC control",
+    "fault": "power car safety loop not getting ON fuse 19 20 K-15 K-18 IV coupler safety switch FEL FOL1 earth leakage rake পাওয়ার কার সেফটি লুপ লাগছে না",
+    "system": "পাওয়ার কার – সেফটি লুপ ON হচ্ছে না",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "ফিউজ 19 (Set-A) / 20 (Set-B) কাটা।",
+      "রিলে K-15 / K-18 ON নয়।",
+      "IV কাপলারের সেফটি (লিমিট) সুইচ কাজ করছে না, বা শেষ কোচে ডামি রিসেপ্ট্যাকল নেই।",
+      "FEL / FOL1 ট্রিপ (ফিডার আর্থ লিকেজ / ফিডার ওভারলোড)।"
+    ],
+    "checks": [
+      "ফিউজ 19 / 20 দেখে বদলান।",
+      "রিলে K-15 ও K-18 ON আছে দেখুন।",
+      "IV কাপলারের সেফটি সুইচ দেখুন; ঠিকমতো কাজ করছে নিশ্চিত করুন।",
+      "ইন্ডিকেশন এলে FEL ও FOL1 রিসেট করুন। FEL বারবার এলে রেকে আর্থ লিকেজ দেখুন।"
+    ],
+    "remedy": "ম্যানুয়াল খারাপ IV-কাপলার সেফটি সুইচ বাইপাস করার অনুমতি দেয়; শুধু স্থানীয় নির্দেশ অনুযায়ী করুন এবং লিখে রাখুন।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 'Safety loop not getting ON' (PDF 245)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন। এখানে ফিউজ / রিলে নম্বর ম্যানুয়ালের ট্রাবলশুটিং তালিকা অনুযায়ী; পাওয়ার কার SBC-র মেক অনুযায়ী (EOG / HOG, LHB-ডিজাইন ও RCF-তৈরি) নম্বর আলাদা হয়। প্যানেলের নিজস্ব ড্রয়িংয়ে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-11",
+    "sheet": "",
+    "group": "-",
+    "supply": "415V AC / 110V DC / 24V DC",
+    "fault": "power car battery charger not ON battery not charging emergency battery charger F-44 F-45 F-46 100A fuse 63A fuse cell coupling পাওয়ার কার ব্যাটারি চার্জার চালু হচ্ছে না ব্যাটারি চার্জ হচ্ছে না",
+    "system": "পাওয়ার কার – মেইন / ইমার্জেন্সি ব্যাটারি চার্জারের সমস্যা",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "মেইন চার্জার ON হচ্ছে না: 100A ফিউজ F-44, F-45, F-46 কাটা / সাপ্লাই নেই; চার্জারের মেল সকেট ঢিলে; চার্জারের ইনকামিং ফিউজ কাটা।",
+      "চার্জার ON কিন্তু ব্যাটারি চার্জ হচ্ছে না: আন্ডারফ্রেমের +ve / -ve বক্সে ফিউজ নং 1 (63A); সেল কাপলিং ঢিলে; খারাপ সেল।",
+      "মেইন চার্জার খারাপ হলে ইমার্জেন্সি চার্জার ON হচ্ছে না: চার্জারের ভেতরের 24V DC রিলে ON নয়।"
+    ],
+    "checks": [
+      "100A ফিউজ F-44/45/46 ও তাতে সাপ্লাই দেখুন; চার্জারের সকেট টাইট করুন; চার্জারের ইনকামিং ফিউজ দেখুন।",
+      "আন্ডারফ্রেমের +ve/-ve বক্সে 63A ফিউজ নং 1 দেখুন; সেল কাপলিং টাইট করুন; সব সেল দেখুন।",
+      "ইমার্জেন্সি চার্জারের ভেতরের 24V DC রিলে দেখুন।"
+    ],
+    "remedy": "খারাপ ব্যাটারি সেট বদলান। স্টার্টিং-ব্যাটারি সার্কিট: 2 x 24V 290 Ah ব্যাটারি, প্রতিটির নিজস্ব 24V চার্জার (S1F10 / S1F10a 230V AC থেকে, 100A ফিউজ S40F3 / S40F4)।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 'Main battery charger…' (PDF 245); Annexure 24V battery charger circuit (PDF 175)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন। এখানে ফিউজ / রিলে নম্বর ম্যানুয়ালের ট্রাবলশুটিং তালিকা অনুযায়ী; পাওয়ার কার SBC-র মেক অনুযায়ী (EOG / HOG, LHB-ডিজাইন ও RCF-তৈরি) নম্বর আলাদা হয়। প্যানেলের নিজস্ব ড্রয়িংয়ে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-12",
+    "sheet": "",
+    "group": "-",
+    "supply": "230/110V AC lighting transformer / 110V DC",
+    "fault": "power car 110V AC lights not ON emergency light not ON fuse 74 75 K-48 K-11 K-14 K-08 MVR K-16 transformer contactor not ON S1K-44 PMR fuse 90 91 92 94 95 96 পাওয়ার কার লাইট জ্বলছে না ইমার্জেন্সি লাইট ট্রান্সফর্মার কন্টাক্টর লাগছে না",
+    "system": "পাওয়ার কার – লাইট, ইমার্জেন্সি লাইট, ট্রান্সফর্মার কন্টাক্টর ও S1K-44 ON হচ্ছে না",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "110V AC লাইট: 16A ফিউজ 74 ও 75 (230/110V লাইটিং ট্রান্সফর্মারের ইনকামিং); K-48 ইন্টারলক রিলে, K-11 ও K-14 রিলে ON নয়।",
+      "ইমার্জেন্সি লাইট: 110V DC নেই; K-08 (MVR নিয়ন্ত্রিত) বা K-16 (ইমার্জেন্সি লাইট) রিলে ON নয়।",
+      "ট্রান্সফর্মার কন্টাক্টর (LHB জেনারেটর কার): S1 ভোল্টমিটারে 110V DC নেই; পাওয়ার সাপ্লাই MCB OFF; কন্টাক্টরে লাগানো DC/DC কনভার্টার খারাপ; 1A PMR ফিউজ 90/91/92 (Set-A) বা 94/95/96 (Set-B); আইসোলেটর আর্থিং ডিভাইস OFF; PA সিস্টেম MCB OFF।",
+      "ট্রান্সফর্মার কন্টাক্টর (RCF-তৈরি জেনারেটর কার): কন্টাক্টরের DC/DC কনভার্টার; পুশ বাটন খারাপ; 110V DC নেই; পাওয়ার সাপ্লাই MCB OFF।",
+      "415V মেইন কন্টাক্টর S1K-44: 2A ফিউজ নং 72; AC/DC কনভার্টার; AC/DC কনভার্টারে নিউট্রাল নেই।"
+    ],
+    "checks": [
+      "লাইটিং ট্রান্সফর্মারের (230/110V) ইনপুট ও আউটপুট মাপুন।",
+      "উল্লিখিত রিলেগুলো ON আছে দেখুন।",
+      "কন্টাক্টরের DC/DC কনভার্টার দেখে খারাপ হলে বদলান; PMR ফিউজ দেখুন; আইসোলেটর আর্থিং ডিভাইস ও PA MCB ON করুন।",
+      "S1K-44-এর জন্য: ফিউজ 72, AC/DC কনভার্টার ও তার নিউট্রাল দেখুন।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.16.1 (PDF 245-246)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন। এখানে ফিউজ / রিলে নম্বর ম্যানুয়ালের ট্রাবলশুটিং তালিকা অনুযায়ী; পাওয়ার কার SBC-র মেক অনুযায়ী (EOG / HOG, LHB-ডিজাইন ও RCF-তৈরি) নম্বর আলাদা হয়। প্যানেলের নিজস্ব ড্রয়িংয়ে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-13",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car maintenance schedule D1 D2 D3 IOH POH alternator radiator battery charger power panel fuel tank side body filter self starter thermal imaging POH work পাওয়ার কার রক্ষণাবেক্ষণ সময়সূচি POH কাজ",
+    "system": "পাওয়ার কার – বৈদ্যুতিক রক্ষণাবেক্ষণ সময়সূচি (D1 / D2 / D3 / IOH / POH)",
+    "details": [
+      "সময়কাল: D1 প্রতি ট্রিপ, D2 3 মাস, D3 6 মাস।",
+      "অল্টারনেটর: মাউন্টিং বোল্ট, কাপলিং, অস্বাভাবিক শব্দ, 750V 50Hz – সব শিডিউলে; কানেকশন ও আর্থিং – D2 থেকে; থার্মাল ইমেজার দিয়ে এক্সাইটেশন পরিষ্কার – D2, IOH, POH। POH: OEM অনুযায়ী বেয়ারিংয়ে গ্রিজ, অ্যান্টি-ট্র্যাক বার্নিশসহ পূর্ণ ওভারহল, কাপলিং রাবার বুশ বদল, ডায়াল গেজ দিয়ে অ্যালাইনমেন্ট।",
+      "সাইড বডি ফিল্টার: মাউন্টিং – সব শিডিউলে; 1.75 kg/cm² (25 psi) শুকনো বাতাসে পরিষ্কার – D2/D3; ইঞ্জিন রুমের দেয়াল – D2 থেকে POH; ফিল্টার বদল – IOH/POH।",
+      "স্টার্টিং ব্যাটারি: D1-IOH মাউন্টিং, কেবল (পেট্রোলিয়াম জেলি), ভেন্ট, SPG ও ইলেকট্রোলাইট লেভেল, ভোল্টেজ; POH-এ বদল।",
+      "ব্যাটারি চার্জার: প্রতি শিডিউলে সব পরীক্ষা; POH-এ ওভারহল, ভোল্টমিটার/অ্যামিটার ক্যালিব্রেটেড দিয়ে বদল।",
+      "সেলফ স্টার্টার: D3 থেকে পরিষ্কার ও কার্বন ব্রাশ দেখা; POH-এ ওভারহল ও কার্বন ব্রাশ বদল।",
+      "পাওয়ার প্যানেল: ACB ক্লোজিং চেক D3+; ইনস্ট্রুমেন্ট D1 ও POH; DC কন্ট্রোল D2 ও POH; মিটার, কন্টাক্টর C1-C4, ফিডার ও বাস কাপলার কন্টাক্টর প্রতি শিডিউলে; থার্মাল ইমেজিং ও বাস বার D2+। POH: কন্টাক্টর, বাস বার, MCB, ACB, রোটারি সুইচ খুলে কাজ; ওভারহলের পর থার্মাল ইমেজিং।",
+      "রেডিয়েটর: OGR / ID-27 দিয়ে 4.9-5.6 kg/cm² (70-80 psi) জল জেট (D2-IOH); জলের লেভেল D1-IOH। POH: খুলে পরিষ্কার, ডিস্কেল, O-রিং বদল, ডিস্টিল্ড জল, কুল্যান্ট ও ডিস্কেলার ভরা।",
+      "রেডিয়েটর মোটর ও স্টার্টার: থার্মাল ইমেজিং ও IR D2+; POH-এ মোটর ও স্টার্টারের গ্রিজিং এবং খুলে ওভারহল।",
+      "রুফ এক্সহস্ট: POH – ভেন্ট মোটরের IR, ওভারহল, বেয়ারিং।",
+      "ফুয়েল ট্যাঙ্ক: POH – খালি করে পরিষ্কার, হুইল ভালভ বদল, গেজ সার্ভিস; একান্তর POH-এ গেজ বদল।",
+      "সেফটি সিস্টেম (AEL, FEL, FOL, OVR, UVR, HWT, LLOP, OSR, LWL): সার্কিট চেক D1/D2/D3/SS1; ক্যালিব্রেশন বা বদল SS2-তে।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "IR (Table 15.1, RDSO/PE/O/0008-2005 Rev.0): 750V সার্কিট – 1000V মেগার, ন্যূনতম 5 MΩ; 415V – 1000V, 3 MΩ; 230V/190V/110V – 500V, 2 MΩ; 24V – 100V, 1 MΩ।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.17 Maintenance of power car (PDF 151-158); Table 15.1 (PDF 214)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-14",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car diesel engine schedule A check B check C check D check E check Cummins Greaves KOEL M1 M2 M3 M4 M5 HOG hours running hours পাওয়ার কার ডিজেল ইঞ্জিন চেক সময়সূচি রানিং আওয়ার",
+    "system": "পাওয়ার কার – ডিজেল ইঞ্জিন চেকের সময়কাল (Cummins / Greaves / KOEL, EOG ও HOG)",
+    "details": [
+      "Cummins (রেলওয়ে বোর্ড চিঠি 97/Elect(G)/114/1 Pt. তারিখ 14.01.2021): A চেক – EOG প্রতি ট্রিপ (D1), HOG সাপ্তাহিক / 12 ঘণ্টা; B চেক – 3 মাস / 300 ঘণ্টা (D2), HOG 12 মাস ও 500 ঘণ্টা; C চেক – বার্ষিক / 1500 ঘণ্টা (একান্তর D3), HOG 36 মাস ও 1500 ঘণ্টা; D চেক – POH / 36 মাস (OEM 6000 ঘণ্টা / 2 বছর), SS-2, HOG 72 মাস ও 6000 ঘণ্টা; E চেক – অবস্থা অনুযায়ী। রানিং আওয়ার / মাস / সপ্তাহ, যেটা আগে হয়।",
+      "Greaves TBD41V12: A দৈনিক (HOG সাপ্তাহিক / 12 ঘণ্টা); M1 500 ঘণ্টা / 6 মাস (HOG 12 মাস ও 500 ঘণ্টা); M2 1500 ঘণ্টা / 1 বছর; M3 4500 ঘণ্টা / 18 মাস (M2/M3-এর জন্য HOG 36 মাস ও 1500 ঘণ্টা); M4 6000 ঘণ্টা / 2 বছর (HOG 72 মাস ও 6000 ঘণ্টা); M5 12000 ঘণ্টা (অবস্থা অনুযায়ী)।",
+      "Greaves বৈদ্যুতিক কাজ: ব্যাটারির অবস্থা (A); SPG ও ব্যাটারি কেবল লিড (M1); প্যানেল ওয়্যারিং ও EPS / অ্যালার্ম (M2); ম্যাগনেটিক পিক-আপ (M3); সেন্সর ও সেফটি সুইচ (M4); সেলফ স্টার্টার ওভারহল (M5)।",
+      "KOEL (HOG): A সাপ্তাহিক / 12 ঘণ্টা; B 12 মাস / 600 ঘণ্টা; C 24 মাস / 1200 ঘণ্টা; D 72 মাস / 3600 ঘণ্টা; E অবস্থা অনুযায়ী।",
+      "Cummins A চেক: সেফটি, কাপলিং বোল্ট, ভ্যাকুয়াম ইন্ডিকেটর ও এয়ার ক্লিনার (4.22 kg/cm² / 60 psi-তে পরিষ্কার; রেস্ট্রিকশন ≤ 635 mm (25\") জল), লুব অয়েল, গভর্নর অয়েল, লিক, ফুয়েল ট্যাঙ্কের সেফটি বোল্ট, ওয়াটার সেপারেটর ড্রেন, AVM, ইঞ্জিন রুম পরিষ্কার।",
+      "Cummins B চেক: এয়ার সিস্টেম, ফুয়েল ফিল্টার, লুব অয়েল ও ফিল্টার ও বাইপাস ফিল্টার, LOP/LOT গেজ, গভর্নর অয়েল, কুল্যান্টের pH ও ঘনত্ব, রেডিয়েটর ইনলেট/আউটলেট ΔT (কম হলে OGR ও ID-27 দিয়ে পরিষ্কার)।",
+      "Cummins C চেক: এয়ার ফিল্টার, ট্যাপেট গ্যাসকেট ও সেটিং, অল্টারনেটর টার্মিনাল, ট্রেঞ্চ, টার্বো ও ক্র্যাঙ্ক এন্ড প্লে, অল্টারনেটর গ্রিজিং, ব্লো-বাই, ইনজেক্টর সেটিং, টার্বো হুইল পরিষ্কার, বোরস্কোপ।",
+      "Cummins D চেক: ফুয়েল পাম্প, টার্বো, ইনজেক্টর, ওয়াটার পাম্প সার্ভিস; ভ্যাকুয়াম ইন্ডিকেটর; সব ফিল্টার ও হোস; HWT, LLOP, LWL সুইচ বদল; এক্সহস্ট ইনসুলেশন; টর্ক।",
+      "Cummins E চেক: সিলিন্ডার হেড, গভর্নর, কন-রড, সাইলেন্সার, এক্সহস্ট ফ্লেক্স পাইপ, DG AVM প্যাড।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.18-13.20 Diesel engine schedules (PDF 158-170)। ইঞ্জিনের OEM ম্যানুয়াল ও সর্বশেষ রেলওয়ে বোর্ড / RDSO নির্দেশের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-15",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car HOG engine check sheet replace air cleaner element fuel filter FM 100 lube oil filter V-belt coolant change hoses turbocharger ECD card governor remote monitoring D check replacement পাওয়ার কার HOG ইঞ্জিন চেক শিট বদলানোর জিনিস ফিল্টার লুব অয়েল কুল্যান্ট",
+    "system": "পাওয়ার কার – HOG ইঞ্জিন A/B/C/D চেক শিট: যা বদলাতে হবে (R)",
+    "details": [
+      "এয়ার ক্লিনার আউটার এলিমেন্ট (প্রাইমারি): B, C, D-তে R। এয়ার ক্লিনার ইনার এলিমেন্ট (সেফটি): C, D-তে R। প্রতি চেকে ভ্যাকুয়াম ইন্ডিকেটর দেখুন – লাল হলে আউটার এলিমেন্ট বদলান।",
+      "ফুয়েল প্রি-ফিল্টার কার্ট্রিজ (ওয়াটার সেপারেটর): B, C, D-তে R। ফিড পাম্পের FM 100 ফিল্টার কার্ট্রিজ: B, C, D-তে R। সেন্ট্রিফিউগাল ফিল্টার সার্ভিস: B, C, D।",
+      "D চেকে সার্ভিস ও ক্যালিব্রেশন: ফুয়েল পাম্প, ইনজেক্টর অ্যাসেম্বলি, ফিড পাম্প, টার্বোচার্জার, ECD কার্ড ও গভর্নর পরিদর্শন, রিমোট মনিটরিং ইউনিট।",
+      "লুব অয়েল: B, C, D-তে R। লুব অয়েল ফিল্টার কার্ট্রিজ (উপর ও নিচ): B, C, D-তে R। A-তে লুব অয়েল লেভেল দেখুন (লো মার্কে টপ আপ)।",
+      "কুলিং: V-বেল্ট C, D-তে R; D-তে কুল্যান্ট বদল ও জায়গায় রেডিয়েটর পরিষ্কার; কুল্যান্ট লেভেল/ঘনত্ব A-C, pH B-C; রেডিয়েটর কোর আর্থিং, কুল্যান্টের রেসিডুয়াল ভোল্টেজ, ওয়াটার পাম্প উইপ হোল, রেডিয়েটর প্রেশার ক্যাপ: B, C, D।",
+      "বৈদ্যুতিক (B, C, D): ব্যাটারির SPG ও ইলেকট্রোলাইট লেভেল, টার্মিনাল ও ভেন্ট প্লাগ, আর্থিং ও নেগেটিভ আইসোলেশন, আর্থিং কানেকশন, সব বৈদ্যুতিক কানেকশন টাইট। D-তে স্টার্টার সার্ভিস ও মেরামত।",
+      "ভালভ ক্লিয়ারেন্স: B (প্রথম 600 ঘণ্টায় প্রাথমিক চেক), C, D। D-তে ইনজেক্টর চেক। জেনসেট সেফটি সিস্টেম: B, C, D।",
+      "সব হোস ও তাদের ক্ল্যাম্প / ক্লিপ: D-তে R।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.20 HOG engine check sheet (PDF 167-170)। ইঞ্জিনের OEM ম্যানুয়ালের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PC-16",
+    "sheet": "",
+    "group": "-",
+    "supply": "",
+    "fault": "power car POH must change items list first POH second POH filters hoses gaskets AVM pads alternator bearings RE radiator motor bearings terminal plates fuel wheel valves gauges পাওয়ার কার POH অবশ্যই বদলানোর তালিকা",
+    "system": "পাওয়ার কার – POH-এ অবশ্যই বদলানোর জিনিসের তালিকা",
+    "details": [
+      "ডিজেল ইঞ্জিন (১ম ও ২য় POH): সব ধরনের ফিল্টার; সব হোস (অয়েল, প্রেশার, জল); করোশন ইনহিবিটর; সব রাবারের জিনিস; সব গেজ; সব গ্যাসকেট; সব কানেক্টর; সব ক্ল্যাম্প; সব সাইড বডি ফিল্টার। AVM প্যাড – শুধু ২য় POH-এ।",
+      "অল্টারনেটর (১ম ও ২য় POH): সব বল বেয়ারিং; সব রাবারের জিনিস (ক্যাপসুল)।",
+      "RE (রুফ এক্সট্র্যাক্টর) ও রেডিয়েটর মোটর (১ম ও ২য় POH): সব বল বেয়ারিং; সব টার্মিনাল প্লেট।",
+      "ফুয়েল পাইপ লাইন (১ম ও ২য় POH): সব হুইল ভালভ; গ্যাসকেট; ফুয়েল গেজ।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §13.21 List of must change items for power cars (PDF 171)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PNT-01",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC ±10%, 50 Hz ±3%",
+    "fault": "pantry car mini pantry hot buffet equipment list specification EDTS-118 EDTS-130 EDTS-139 hot case refrigerating unit water boiler soup warmer hot plate chimney প্যান্ট্রি কার মিনি প্যান্ট্রি যন্ত্রপাতি হট কেস ওয়াটার বয়লার ডিপ ফ্রিজার হট প্লেট",
+    "system": "প্যান্ট্রি কার ও মিনি প্যান্ট্রি – যন্ত্রপাতির তালিকা ও স্পেসিফিকেশন",
+    "details": [
+      "EOG কোচ RDSO ELPS/Spec/EOG/01 (মার্চ 1994) ও ELPS/Spec/EOG/02 (নভেম্বর 1994) অনুযায়ী; প্যান্ট্রি কারের যন্ত্রপাতি RCF স্পেসিফিকেশন EDTS-118E বা সর্বশেষ সংস্করণ অনুযায়ী।",
+      "চেয়ার কার মিনি প্যান্ট্রি (RCF EDTS-130 Rev-b Corr-6): হট কেস, রেফ্রিজারেটিং ইউনিট, ওয়াটার বয়লার ইউনিট, স্যুপ ওয়ার্মার, সিঙ্কসহ স্টোরেজ কম্পার্টমেন্ট, আলমারি, আনুষঙ্গিক।",
+      "কম্পোজিট প্যান্ট্রি, LHB ও গরিব রথ EOG (RCF EDTS-139 Rev-E Corr-5): বোতল কুলার কাম ডিপ ফ্রিজার, হট কেস।",
+      "LHB হট বুফে EOG-এর মডুলার ইন্টিগ্রেটেড প্যান্ট্রি (RCF EDTS-118 Rev-e AM-2 Corr-3): হট কেস, বোতল কুলার, ডিপ ফ্রিজার, 300 L ফ্রিজ, 3টি অনুভূমিক ওয়াটার বয়লার, ওয়াটার পিউরিফায়ার, হট প্লেট 4 x 2000W ও 1 x 5300W, ইলেকট্রিক চিমনি, ওভেন টোস্টার গ্রিলার, পোকা মারার যন্ত্র।",
+      "হট কেস (মিনি প্যান্ট্রি): 910x1092x640 mm, 230V, হিটিং 3 x 500W, হট-এয়ার ব্লোয়ার 240V, কাজের তাপমাত্রা 110°C, থার্মোস্ট্যাট 30-110°C, 21টি ট্রে। কম্পোজিট প্যান্ট্রির হট কেস: 2 x 500W, 18টি ট্রে। বুফে হট কেস: 3 x 500W, 21টি ট্রে (280x495)।",
+      "রেফ্রিজারেটিং ইউনিট (মিনি/কম্পোজিট): সর্বোচ্চ 800W (2 x 400W), 230V; থার্মোস্ট্যাট ডিপ ফ্রিজার -18 থেকে -25°C, বোতল কুলার 0 থেকে +10°C, কুলিং কম্পার্টমেন্ট 0 থেকে +10°C (কার্টন/বোতল 3-5°C-এ রাখা হয়)।",
+      "বুফে: ডিপ ফ্রিজার সর্বোচ্চ 500W (910x600x1725 mm); বোতল কুলার 90 L, সর্বোচ্চ 400W, 3-5°C।",
+      "ওয়াটার বয়লার: 15 L ক্ষমতা, 230V, 2 x 1500W টিউব টাইপ ইমারশন হিটার, থার্মোস্ট্যাট 40-110°C (লেখায় IS:3412 অনুযায়ী 30 L-ও বলা আছে; পাশের দেয়ালে 3টি বয়লার – একটি চা/কফির জন্য ওয়াটার ফিল্টারসহ, দুটি ওভারহেড ট্যাঙ্ক থেকে পরিষ্কারের কাজে)।",
+      "স্যুপ ওয়ার্মার: ফুড ইনসার্ট 10-11 L, সর্বোচ্চ 500W, থার্মোস্ট্যাট 60-90°C; জল দিয়ে গরম হয় – কেটলি কখনো শুকনো চালাবেন না, ব্যবহার না হলে OFF করুন।",
+      "বুফে কুকিং টেবিল: হট প্লেট 2.0 kW (4টি) ও 5 kW (1টি); প্রতি টেবিলে কন্ট্রোল বক্স – রোটারি সুইচ (Siemens/Salzer), সবুজ ইন্ডিকেটর, ELCB (Siemens/MDS/L&T); রিসার্কুলেশন মোডে অ্যাক্টিভ কার্বন ফিল্টারসহ চিমনি; 2টি ইন্ডাস্ট্রিয়াল পোকা মারার যন্ত্র।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Ch.14 Pantry car and mini pantry equipment (PDF 180-188)। আসল কোচের RCF স্পেসিফিকেশন ও প্যান্ট্রি লেআউটের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PNT-02",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry car JPO joint procedure order electrical staff responsibility pantry staff hot plate lock MCB chimney filter fire safety pantry প্যান্ট্রি কার JPO দায়িত্ব ইলেকট্রিক্যাল স্টাফ প্যান্ট্রি স্টাফ",
+    "system": "প্যান্ট্রি কার – জয়েন্ট প্রসিডিওর অর্ডার (JPO): বৈদ্যুতিক ও প্যান্ট্রি স্টাফের দায়িত্ব",
+    "details": [
+      "বৈদ্যুতিক স্টাফ: প্যান্ট্রি সার্ভিসের পর প্যানেল তালা দিন; MCB, ওভারলোড রিলে ও কন্টাক্টরের সঠিক রেটিং নিশ্চিত করুন এবং এগুলো আইসোলেট করতে দেবেন না; প্রতি ট্রিপের পর চিমনির ফিল্টার পরিষ্কার; ওয়্যারিং, ফিটিং, ফিউজ/MCB নিয়মিত দেখুন; নির্ধারিত রাত/সকালের সময়ে হট-প্লেট সুইচ ও MCB তালা দিন এবং রেজিস্টারে লিখে খুলুন, যাতে বৈদ্যুতিক স্টাফ ও প্যান্ট্রি ম্যানেজার সই করবেন।",
+      "প্যান্ট্রি স্টাফ: যন্ত্রপাতি পরিষ্কার রাখুন; প্যানেল এলাকা পরিষ্কার ও যন্ত্রের চারপাশ ফাঁকা রাখুন; ফ্রিজ/ডিপ ফ্রিজার/বোতল কুলার/হট কেসে অতিরিক্ত বোঝাই নয়; হট কেসে কাগজের ট্রে বা পলিথিন নয় (আগুন); সেফটি ডিভাইস (থার্মোস্ট্যাট, প্রেশার সুইচ, ফিউজ, MCB) নাড়াচাড়া নয়; প্লাগ ছাড়া যন্ত্র নয়; কাজের পর OFF করুন; পোকা ধরার ট্রে পরিষ্কার; জল থাকলে তবেই ওয়াটার বয়লার চালান; হট প্লেটের চেয়ে বড় চ্যাপ্টা তলার বাসন ব্যবহার করুন; তেল হট প্লেটের কাছে বা মেঝেতে রাখবেন না।",
+      "সবার দায়িত্ব: ধূমপান নিষেধ, দাহ্য জিনিস নিষেধ, প্যানেলের দরজা ঠিকমতো বন্ধ, অতিরিক্ত যন্ত্র বা অস্থায়ী ওয়্যারিং নিষেধ; প্যান্ট্রি ম্যানেজার ও বৈদ্যুতিক সুপারভাইজার যৌথ হ্যান্ডিং/টেকিং ওভার শিট তৈরি করবেন।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §14.4 Joint Procedure Order for upkeep of pantry cars and mini pantries (PDF 189-190)। আপনার জোনাল রেলের স্থানীয় JPO-র সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PNT-03",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry maintenance schedule D1 D2 D3 IOH POH main pantry mini pantry boiler descaling chimney filter compressor current starting capacitor LCR thermostat earthing IR প্যান্ট্রি রক্ষণাবেক্ষণ সময়সূচি বয়লার ডিস্কেলিং চিমনি ফিল্টার কম্প্রেসর কারেন্ট",
+    "system": "প্যান্ট্রি কার ও মিনি প্যান্ট্রি – রক্ষণাবেক্ষণ সময়সূচি (TI / M / HY / IOH / POH)",
+    "details": [
+      "মেইন প্যান্ট্রি – প্রতি শিডিউলে (D1 থেকে POH): ক্ষতি ও ঘাটতি; গিজার, স্যুপ বয়লার, হট কেস ও ফ্রিজার; জল সরবরাহ; সব যন্ত্র চলছে কিনা; ইলেকট্রিক চিমনি; বয়লার; ডিপ ফ্রিজার, বোতল কুলার, হট কেস; রেফ্রিজারেটরের ঠান্ডা ও কম্প্রেসর কারেন্ট।",
+      "মেইন প্যান্ট্রি – তালা ও কভার: D2 থেকে। বয়লার ডিস্কেলিং: D2, IOH, POH। চিমনি ফিল্টার বদল: D3, IOH, POH।",
+      "মেইন প্যান্ট্রি – শুধু IOH ও POH: ভালোভাবে পরিষ্কার; প্রতিটি যন্ত্রের আর্থিং; থার্মোস্ট্যাট (খারাপ হলে বদল); বয়লারের হিটিং এলিমেন্ট; ইন্ডিকেশন ল্যাম্প; লিক; LCR মিটারে স্টার্টিং ক্যাপাসিটর (কম হলে বদল); কম্প্রেসরের স্টার্টিং রিলে; রেফ্রিজারেটর ও ডিপ ফ্রিজারের কন্ডেন্সার পরিষ্কার; লাইভ টার্মিনাল থেকে বডির IR (Table 15.1); এক্সহস্ট ফ্যান।",
+      "মেইন প্যান্ট্রি – শুধু POH: 3-পিন সকেট বদলে সঠিক রেটিংয়ের 2-পোল MCB; ডিপ ফ্রিজার ও হট কেসের টোল খাওয়া/গর্ত হওয়া দরজা বদল; পুরোনো হট ওয়াটার বয়লার/গিজার বদল (কোডাল লাইফ / অবস্থা অনুযায়ী); সম্পূর্ণ হিটার অ্যাসেম্বলি বদল।",
+      "মিনি প্যান্ট্রি – প্রতি শিডিউলে: সব মিনি প্যান্ট্রি যন্ত্র, বয়লার, হট কেস ও তার থার্মোস্ট্যাট। D2 থেকে: বয়লারের থার্মোস্ট্যাট ও হিটিং এলিমেন্ট। IOH ও POH: ভালোভাবে পরিষ্কার; বোতল কুলার ও ডিপ ফ্রিজারের কম্প্রেসর কারেন্ট লিখে রাখা।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [
+      "230V সার্কিটের IR: 500V মেগার, ন্যূনতম 2 MΩ (Table 15.1, RDSO/PE/O/0008-2005 Rev.0)।"
+    ],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §15.4 Main pantry items and §15.5 Mini pantry items (PDF 212-213); Table 15.1 (PDF 214)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PNT-04",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry must change items POH 3 pin socket MCB hot water boiler geyser heating element blower hot case chimney filter pantry exhaust fan MCB F-16 F-18 F-19 F-20 প্যান্ট্রি POH অবশ্যই বদলানোর তালিকা",
+    "system": "প্যান্ট্রি – POH-এ অবশ্যই বদলানোর জিনিস (Annexure 15.6)",
+    "details": [
+      "১ম POH: যন্ত্র চালানোর 3-পিন সকেট / MCB; হট ওয়াটার বয়লার / গিজার; হট কেসের হিটিং এলিমেন্ট অ্যাসেম্বলি সম্পূর্ণ – ব্লোয়ার ইউনিট, রোটারি সুইচ, থার্মোস্ট্যাট ও ইন্ডিকেটরসহ; ইলেকট্রিক চিমনির ফিল্টার।",
+      "২য় POH: প্যান্ট্রি এক্সহস্ট ফ্যান।",
+      "SBC (১ম POH): প্যান্ট্রি যন্ত্রের MCB F-16, F-18, F-19, F-20।"
+    ],
+    "path": [],
+    "protection": [],
+    "possible_causes": [],
+    "checks": [],
+    "remedy": "",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), Annexure 15.6 List of must change items for LHB AC coaches (PDF 232)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন।"
+  },
+  {
+    "id": "MAN-PNT-05",
+    "sheet": "",
+    "group": "-",
+    "supply": "230V AC",
+    "fault": "pantry hot case not heating water boiler not heating deep freezer not cooling bottle cooler not cooling refrigerator compressor not starting soup warmer pantry equipment not working MCB trip প্যান্ট্রি হট কেস গরম হচ্ছে না বয়লার গরম হচ্ছে না ডিপ ফ্রিজার ঠান্ডা হচ্ছে না ফ্রিজ কম্প্রেসর চলছে না",
+    "system": "প্যান্ট্রি – যন্ত্র গরম / ঠান্ডা হচ্ছে না: ম্যানুয়াল থেকে পরীক্ষার পয়েন্ট",
+    "details": [],
+    "path": [],
+    "protection": [],
+    "possible_causes": [
+      "MCB / ELCB ট্রিপ বা আইসোলেট করা (ম্যানুয়াল অনুযায়ী এগুলো আইসোলেট করা নিষেধ)।",
+      "থার্মোস্ট্যাট খারাপ (হট কেস 30-110°C, বয়লার 40-110°C, স্যুপ ওয়ার্মার 60-90°C, ডিপ ফ্রিজার -18 থেকে -25°C, কুলার 0 থেকে +10°C)।",
+      "হিটিং এলিমেন্ট / হিটার অ্যাসেম্বলি খারাপ (বয়লার 2 x 1500W, হট কেস 3 x 500W বা 2 x 500W)।",
+      "কম্প্রেসর: স্টার্টিং ক্যাপাসিটর দুর্বল বা স্টার্টিং রিলে খারাপ; কন্ডেন্সার ময়লা; ক্যাবিনেটে অতিরিক্ত বোঝাই।",
+      "জল ছাড়া ওয়াটার বয়লার চালানো; স্যুপ ওয়ার্মারের কেটলি শুকনো চালানো।",
+      "হট কেসের ব্লোয়ার (240V) চলছে না।",
+      "আর্থ ফল্ট / লাইভ টার্মিনাল থেকে বডির IR কম।"
+    ],
+    "checks": [
+      "যন্ত্রে 230V ±10% সাপ্লাই এবং MCB / ELCB-র অবস্থা দেখুন।",
+      "থার্মোস্ট্যাট কাজ করছে কিনা দেখুন; খারাপ হলে বদলান।",
+      "হিটিং এলিমেন্ট দেখুন; দরকার হলে বদলান।",
+      "কম্প্রেসর কারেন্ট মাপুন; LCR মিটারে স্টার্টিং ক্যাপাসিটর ও স্টার্টিং রিলে দেখুন; কন্ডেন্সার পরিষ্কার করুন।",
+      "প্রতিটি যন্ত্রের আর্থিং ও IR দেখুন (230V সার্কিট: 500V মেগার, ন্যূনতম 2 MΩ)।",
+      "ইন্ডিকেশন ল্যাম্প ও লিক দেখুন।"
+    ],
+    "remedy": "শুধু বৈদ্যুতিক স্টাফ করবেন; প্যান্ট্রি স্টাফ থার্মোস্ট্যাট, প্রেশার সুইচ, ফিউজ বা MCB নাড়াচাড়া করবেন না (JPO)।",
+    "verify": "সূত্র: IRCAMTECH LHB Maintenance Manual (Electrical), Revised 2022, Ver. 1.1 (IRCAMTECH/GWL/ELECT./2022-23/LHB Manual/1.1), §14.1-14.4 and §15.4-15.5 (PDF 181-190, 212-214)। আসল পাওয়ার কার / প্যান্ট্রি কারের মেক/স্পেসিফিকেশন ও ড্রয়িংয়ের সাথে মিলিয়ে নিন। ম্যানুয়ালে প্যান্ট্রির আলাদা ট্রাবলশুটিং টেবিল নেই; এই পরীক্ষার পয়েন্টগুলো তার রক্ষণাবেক্ষণ সময়সূচি ও যন্ত্রের তথ্য থেকে নেওয়া।"
   }
 ]
