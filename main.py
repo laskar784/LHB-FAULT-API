@@ -61,57 +61,160 @@ def list_all(lang: str = "bn"):
 
 # ---------- ব্রাউজারে খোঁজার পাতা (ভাষা বেছে নেওয়ার ড্রপডাউন সহ) ----------
 PAGE = """<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LHB SBC S1 Fault Finder</title>
 <style>
- body{font-family:system-ui,sans-serif;max-width:900px;margin:20px auto;padding:0 12px;background:#f5f7fa;color:#222}
- h1{font-size:22px}
+ :root{--blue:#1565c0;--blue2:#0d47a1;--bg:#f3f6fb;--card:#fff;--ink:#1d2430;--mute:#6b7585;--line:#e3e8f0;--warn:#fff4e5;--warnb:#ef6c00}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+ header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:22px 16px 56px}
+ .wrap{max-width:920px;margin:0 auto;padding:0 14px}
+ header h1{margin:0;font-size:22px;font-weight:700}
+ header p{margin:6px 0 0;opacity:.85;font-size:14px}
+ .search{margin-top:-38px;background:var(--card);border-radius:14px;padding:14px;box-shadow:0 6px 20px rgba(13,71,161,.15)}
  .bar{display:flex;gap:8px;flex-wrap:wrap}
- input{flex:1;min-width:200px;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:8px}
- select,button{padding:10px;font-size:16px;border-radius:8px;border:1px solid #bbb}
- button{background:#1565c0;color:#fff;border:none;cursor:pointer}
- .card{background:#fff;border-radius:10px;padding:14px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.12)}
- .card h2{font-size:18px;margin:0 0 4px;color:#1565c0}
- .meta{font-size:13px;color:#666;margin-bottom:8px}
- h3{font-size:15px;margin:10px 0 4px}
- li{margin:3px 0}
- .warn{background:#fff3e0;border-left:4px solid #ef6c00;padding:8px;border-radius:6px;font-size:14px}
- .verify{font-size:12px;color:#888}
+ .bar input{flex:1;min-width:180px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;outline:none}
+ .bar input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,101,192,.15)}
+ select,.btn{padding:12px 14px;font-size:15px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+ .btn-primary{background:var(--blue);color:#fff;border:none;cursor:pointer;font-weight:600}
+ .btn-primary:hover{background:var(--blue2)}
+ .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+ .chip{font-size:13px;padding:6px 10px;border-radius:999px;background:#e8f0fe;color:var(--blue);border:none;cursor:pointer}
+ .tabs{display:flex;gap:6px;margin:16px 0 4px}
+ .tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px}
+ .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+ .count{font-size:13px;color:var(--mute);margin:12px 2px 0}
+ .card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border-left:5px solid var(--blue)}
+ .card h2{font-size:17px;margin:0 0 6px;line-height:1.35}
+ .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+ .badge{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef2f7;color:#37435a}
+ .badge.id{background:#e8f0fe;color:var(--blue);font-weight:600}
+ details{border-top:1px solid var(--line);padding:10px 0}
+ summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+ summary::-webkit-details-marker{display:none}
+ summary:before{content:"▸ ";color:var(--blue)}
+ details[open] summary:before{content:"▾ "}
+ details ul{margin:8px 0 0;padding-left:20px}
+ li{margin:5px 0;line-height:1.5;font-size:15px}
+ .remedy{background:#e8f5e9;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
+ .verify{font-size:12px;color:var(--mute);margin-top:10px}
+ .warn{background:var(--warn);border-left:4px solid var(--warnb);padding:10px 12px;border-radius:10px;font-size:14px;margin-top:14px}
+ .empty{text-align:center;color:var(--mute);padding:40px 10px}
+ .sys{background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;border:1px solid var(--line)}
+ .sys:hover{border-color:var(--blue)}
+ .sys b{font-size:14px;color:var(--blue);white-space:nowrap}
+ .sys span{font-size:15px}
+ footer{text-align:center;font-size:12px;color:var(--mute);padding:24px 0}
+ @media (max-width:520px){header h1{font-size:19px}.bar input{flex:1 1 100%}.bar select{flex:1 1 55%}.bar .btn-primary{flex:1 1 35%}}
 </style></head><body>
-<h1>⚡ LHB SBC S1 Fault Finder</h1>
-<div class="bar">
- <input id="q" placeholder="MCB / wire no. / fault (e.g. S1F160, 330417, battery)">
- <select id="lang">
-  <option value="bn">বাংলা</option>
-  <option value="en">English</option>
-  <option value="hi">हिंदी</option>
- </select>
- <button onclick="go()">🔍</button>
-</div>
-<div id="out"></div>
+<header><div class="wrap"><h1>⚡ LHB SBC S1 Fault Finder</h1>
+<p id="sub">MCB, তারের নম্বর বা ফল্ট লিখে খুঁজুন</p></div></header>
+<main class="wrap">
+ <div class="search">
+  <div class="bar">
+   <input id="q" type="search" autocomplete="off" placeholder="যেমন: S1F160, 330417, ব্যাটারি চার্জ">
+   <select id="lang" aria-label="ভাষা">
+    <option value="bn">বাংলা</option>
+    <option value="en">English</option>
+    <option value="hi">हिंदी</option>
+   </select>
+   <button class="btn-primary" onclick="go()">খুঁজুন</button>
+  </div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="tabs">
+  <button class="tab on" id="t-search" onclick="showTab('search')">খোঁজা</button>
+  <button class="tab" id="t-browse" onclick="showTab('browse')">সব বিষয়</button>
+ </div>
+ <div id="out"></div>
+ <div id="browse" hidden></div>
+ <footer id="foot"></footer>
+</main>
 <script>
-const L = {
- bn:{path:"তারের পথ",prot:"সুরক্ষা",causes:"সম্ভাব্য কারণ",checks:"কী চেক করবেন",remedy:"সমাধান",details:"বিস্তারিত",sheet:"শিট"},
- en:{path:"Wiring path",prot:"Protection",causes:"Possible causes",checks:"Checks",remedy:"Remedy",details:"Details",sheet:"Sheet"},
- hi:{path:"तार का रास्ता",prot:"सुरक्षा",causes:"संभावित कारण",checks:"क्या जांचें",remedy:"समाधान",details:"विवरण",sheet:"शीट"}
+const T = {
+ bn:{title:"খোঁজার ফল",none:"কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।",found:"টি ফল পাওয়া গেছে",shown:"প্রথম",
+  path:"তারের পথ",prot:"সুরক্ষা",causes:"সম্ভাব্য কারণ",checks:"কী চেক করবেন",remedy:"সমাধান",details:"বিস্তারিত",sheet:"শিট",
+  sub:"MCB, তারের নম্বর বা ফল্ট লিখে খুঁজুন",search:"খোঁজা",browse:"সব বিষয়",search_btn:"খুঁজুন",
+  chips:["S1F160","ব্যাটারি চার্জ হচ্ছে না","কোচ চালু হচ্ছে না","AC চলছে না","জল নেই","লাইট জ্বলছে না","পাওয়ার কার ইঞ্জিন স্টার্ট হচ্ছে না","হট কেস গরম হচ্ছে না"],
+  copy:"লিংক কপি করুন",copied:"কপি হয়েছে",foot:"ফল্ট খোঁজার তথ্য শুধু সাহায্যের জন্য। অফিসিয়াল ড্রয়িং ও ম্যানুয়াল মেনে চলুন।"},
+ en:{title:"Results",none:"Nothing found. Try other words.",found:"result(s) found",shown:"first",
+  path:"Wiring path",prot:"Protection",causes:"Possible causes",checks:"Checks",remedy:"Remedy",details:"Details",sheet:"Sheet",
+  sub:"Search by MCB, wire number or fault",search:"Search",browse:"All systems",search_btn:"Search",
+  chips:["S1F160","battery not charging","coach not ON","AC not working","no water","light not ON","power car engine not starting","hot case not heating"],
+  copy:"Copy link",copied:"Copied",foot:"For guidance only. Always follow the official drawing and manual."},
+ hi:{title:"खोज परिणाम",none:"कुछ नहीं मिला। दूसरे शब्दों से खोजें।",found:"परिणाम मिले",shown:"पहले",
+  path:"तार का रास्ता",prot:"सुरक्षा",causes:"संभावित कारण",checks:"क्या जांचें",remedy:"समाधान",details:"विवरण",sheet:"शीट",
+  sub:"MCB, तार नंबर या फॉल्ट से खोजें",search:"खोजें",browse:"सभी विषय",search_btn:"खोजें",
+  chips:["S1F160","बैटरी चार्ज नहीं हो रही","कोच चालू नहीं","AC नहीं चल रहा","पानी नहीं","लाइट नहीं जल रही","पावर कार इंजन स्टार्ट नहीं","हॉट केस गर्म नहीं"],
+  copy:"लिंक कॉपी करें",copied:"कॉपी हो गया",foot:"यह जानकारी केवल मार्गदर्शन के लिए है। आधिकारिक ड्रॉइंग और मैनुअल का पालन करें।"}
 };
-function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
-function list(t,a){return a&&a.length?"<h3>"+t+"</h3><ul>"+a.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":""}
-async function go(){
- const q=document.getElementById("q").value.trim(), lang=document.getElementById("lang").value, t=L[lang];
- if(!q) return;
- const r=await fetch("/ask?q="+encodeURIComponent(q)+"&lang="+lang), d=await r.json();
- let h="<p class='warn'>⚠️ "+esc(d.warning)+"</p>";
- if(!d.found){h+="<p>"+esc(d.message)+"</p>"}
- else for(const a of d.answers){
-  h+="<div class='card'><h2>"+esc(a.system)+"</h2><div class='meta'>"+(a.sheet?t.sheet+" "+esc(a.sheet)+" · ":"")+esc(a.id)+(a.supply?" · "+esc(a.supply):"")+"</div>"
-   +list(t.details,a.details)+list(t.path,a.path)+list(t.prot,a.protection)+list(t.causes,a.possible_causes)+list(t.checks,a.checks)
-   +(a.remedy?"<h3>"+t.remedy+"</h3><p>"+esc(a.remedy)+"</p>":"")+"<p class='verify'>"+esc(a.verify||"")+"</p></div>";
- }
- document.getElementById("out").innerHTML=h;
+let curTab="search";
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function lang(){return document.getElementById("lang").value}
+function section(title,arr){return arr&&arr.length?"<details open><summary>"+esc(title)+"</summary><ul>"+arr.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul></details>":""}
+function setLang(l){
+ document.documentElement.lang=l; const t=T[l];
+ document.getElementById("q").placeholder=t.chips[0]==="S1F160"?(l==="bn"?"যেমন: S1F160, 330417, ব্যাটারি চার্জ":l==="en"?"e.g. S1F160, 330417, battery":"उदा: S1F160, 330417, बैटरी"):"";
+ document.getElementById("sub").textContent=t.sub;
+ document.getElementById("t-search").textContent=t.search;
+ document.getElementById("t-browse").textContent=t.browse;
+ document.querySelector(".btn-primary").textContent=t.search_btn;
+ document.getElementById("foot").textContent=t.foot;
+ document.getElementById("chips").innerHTML=t.chips.map(c=>"<button class='chip' onclick='quick(this.textContent)'>"+esc(c)+"</button>").join("");
 }
+function quick(s){document.getElementById("q").value=s;showTab("search");go()}
+function showTab(tab){
+ curTab=tab;
+ document.getElementById("t-search").classList.toggle("on",tab==="search");
+ document.getElementById("t-browse").classList.toggle("on",tab==="browse");
+ document.getElementById("out").hidden=tab!=="search";
+ document.getElementById("chips").hidden=tab!=="search";
+ document.getElementById("browse").hidden=tab!=="browse";
+ if(tab==="browse") loadBrowse();
+}
+async function go(){
+ const q=document.getElementById("q").value.trim(), l=lang(), t=T[l];
+ const url=new URL(location.href); if(q){url.searchParams.set("q",q);url.searchParams.set("lang",l)} else {url.searchParams.delete("q")}
+ history.replaceState(null,"",url);
+ if(!q){document.getElementById("out").innerHTML="";return}
+ showTab("search");
+ const r=await fetch("/ask?q="+encodeURIComponent(q)+"&lang="+l), d=await r.json();
+ let h="";
+ if(!d.found){h="<div class='empty'>"+esc(d.message||t.none)+"</div>"}
+ else{
+  h+="<p class='count'>"+d.count+" "+t.found+" · "+t.shown+" "+d.answers.length+"</p>";
+  for(const a of d.answers){
+   h+="<div class='card'><h2>"+esc(a.system)+"</h2><div class='badges'><span class='badge id'>"+esc(a.id)+"</span>"
+    +(a.sheet?"<span class='badge'>"+t.sheet+" "+esc(a.sheet)+"</span>":"")+(a.supply?"<span class='badge'>"+esc(a.supply)+"</span>":"")+"</div>"
+    +section(t.details,a.details)+section(t.path,a.path)+section(t.prot,a.protection)+section(t.causes,a.possible_causes)+section(t.checks,a.checks)
+    +(a.remedy?"<div class='remedy'><b>"+t.remedy+":</b> "+esc(a.remedy)+"</div>":"")
+    +"<div class='verify'>"+esc(a.verify||"")+"</div></div>";
+  }
+ }
+ h+="<div class='warn'>⚠️ "+esc(d.warning)+"</div>";
+ h+="<p style='text-align:center'><button class='chip' onclick='copyLink()'>🔗 "+t.copy+"</button></p>";
+ document.getElementById("out").innerHTML=h;
+ window.scrollTo({top:document.querySelector(".tabs").offsetTop-8,behavior:"smooth"});
+}
+function copyLink(){
+ navigator.clipboard.writeText(location.href).then(()=>{const b=event.target;b.textContent="✓ "+T[lang()].copied;setTimeout(()=>{b.textContent="🔗 "+T[lang()].copy},1500)});
+}
+let browseLoaded=null;
+async function loadBrowse(){
+ const l=lang(); if(browseLoaded===l) return; browseLoaded=l;
+ const r=await fetch("/list?lang="+l), items=await r.json();
+ document.getElementById("browse").innerHTML=items.map(x=>"<div class='sys' onclick=\\"pick('"+esc(x.id)+"')\\"><span>"+esc(x.system)+"</span><b>"+esc(x.id)+"</b></div>").join("");
+}
+function pick(id){document.getElementById("q").value=id;showTab("search");go()}
 document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
-document.getElementById("lang").addEventListener("change",()=>{if(document.getElementById("q").value.trim())go()});
+document.getElementById("lang").addEventListener("change",()=>{setLang(lang());browseLoaded=null;if(document.getElementById("q").value.trim())go();else if(curTab==="browse")loadBrowse()});
+// শুরুতে: লিংকে q/lang থাকলে সেটাই খুঁজবে
+(function init(){
+ const p=new URLSearchParams(location.search), l=p.get("lang");
+ if(l&&T[l]) document.getElementById("lang").value=l;
+ setLang(lang());
+ if(p.get("q")){document.getElementById("q").value=p.get("q");go()}
+})();
 </script></body></html>"""
 
 
