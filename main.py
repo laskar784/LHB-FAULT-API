@@ -121,6 +121,8 @@ def home():
 
 
 # `python main.py` চালালে সার্ভার চালু হবে (http://127.0.0.1:8000)
+# Render-এর মতো হোস্টিং PORT environment variable দিয়ে পোর্ট ঠিক করে দেয়
 if __name__ == "__main__":
+    import os
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8000)))
