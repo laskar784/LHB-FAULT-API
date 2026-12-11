@@ -484,7 +484,10 @@ function box(cls,title,arr,words){return arr&&arr.length?"<div class='box "+cls+
 function more(title,arr,words,open){
  if(!arr||!arr.length) return "";
  const body=listHtml(arr,words);
- return "<details class='more'"+(open||body.includes("<mark>")?" open":"")+"><summary>"+title+"</summary>"+body+"</details>";
+ // খোঁজা MCB / তারের নম্বর (অঙ্ক আছে এমন শব্দ) এই অংশে থাকলে নিজে থেকেই খুলে যাবে
+ const codes=words.filter(w=>/[0-9]/.test(w)&&w.length>=2);
+ const hasCode=codes.length&&listHtml(arr,codes).includes("<mark>");
+ return "<details class='more'"+(open||hasCode?" open":"")+"><summary>"+title+"</summary>"+body+"</details>";
 }
 function card(a,t,words){
  const hasMain=(a.possible_causes&&a.possible_causes.length)||(a.checks&&a.checks.length);
