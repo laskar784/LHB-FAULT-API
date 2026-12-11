@@ -1,4 +1,6 @@
 import json
+import math
+import re
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
@@ -34,18 +36,88 @@ WARNING = {
 NOT_FOUND = {"bn": "উত্তর পাওয়া যায়নি", "en": "No answer found", "hi": "उत्तर नहीं मिला"}
 
 
+# খোঁজায় যে সাধারণ শব্দগুলো বাদ যাবে (এগুলো প্রায় সব এন্ট্রিতে থাকে, তাই ভুল ফল আনে)
+STOP_WORDS = {
+    # বাংলা
+    "না", "নেই", "নাই", "হচ্ছে", "হচ্ছেনা", "হয়", "হলে", "করছে", "কাজ", "কি", "কী", "কেন", "আর", "ও", "এর", "এ", "যে", "আছে",
+    # हिंदी
+    "नहीं", "नही", "ना", "रहा", "रही", "रहे", "है", "हो", "हैं", "क्या", "क्यों", "का", "की", "के", "में", "और", "से", "कर",
+    # English
+    "not", "no", "is", "are", "the", "a", "an", "of", "in", "on", "to", "and", "or", "why", "what", "working", "does", "do", "getting", "coming",
+    # "চলছে / चल" = working, এটাও প্রায় সব জায়গায় থাকে
+    "চলছে", "চলে", "चल", "चलता",
+}
+
+# একই জিনিসের তিন ভাষার নাম: যেকোনো একটা লিখলে বাকিগুলোও খুঁজবে
+SAME_WORDS = [
+    {"ac", "এসি", "एसी"},
+    {"light", "lights", "লাইট", "लाइट"},
+    {"water", "জল", "পানি", "पानी"},
+    {"battery", "ব্যাটারি", "बैटरी"},
+]
+
+
+def _variants(w):
+    for group in SAME_WORDS:
+        if w in group:
+            return group
+    return {w}
+
+
+N_ENTRIES = len(ids)
+
+
+def _matches(w, text):
+    # ইংরেজি/নম্বর (যেমন AC, S1F160, 330417): পুরো শব্দ মেলাতে হবে,
+    # নইলে "ac" খুঁজলে "contact", "acc" এসবেও মিলে যায়।
+    # বাংলা/হিন্দি শব্দ: শব্দের ভেতরে মিললেও চলবে (ব্যাটারি -> ব্যাটারির)।
+    if w.isascii():
+        return re.search(r"(?<![a-z0-9])" + re.escape(w) + r"(?![a-z0-9])", text) is not None
+    return w in text
+
+
+def _matches_any(w, text):
+    return any(_matches(v, text) for v in _variants(w))
+
+
+def _query_words(q):
+    return [w for w in re.split(r"[\s,;?!।]+", q.lower()) if w]
+
+
+def _phrase_in(a, b, text):
+    # দুটো শব্দ পাশাপাশি আছে কিনা (যেমন "এসি চলছে", "not working")
+    return any(f"{x} {y}" in text for x in _variants(a) for y in _variants(b))
+
+
 @app.get("/ask")
 def ask(q: str, lang: str = "bn"):
     if lang not in LANGS:
         lang = "bn"
-    words = [w for w in q.lower().split() if w]
+    words = _query_words(q)
+    useful = [w for w in words if w not in STOP_WORDS] or words
+    # কোন এন্ট্রিতে কোন শব্দ মেলে
+    hits = {w: {i for i in ids if _matches_any(w, search_text[i])} for w in useful}
+    # যে শব্দ কম এন্ট্রিতে থাকে, তার গুরুত্ব বেশি ("হট কেস" বেশি, "চলছে" কম)
+    weight = {w: math.log((N_ENTRIES + 1) / (len(hits[w]) + 1)) + 0.1 for w in useful}
+    pairs = list(zip(words, words[1:]))
     results = []
     for i in ids:
-        if not any(w in search_text[i] for w in words):
+        score = 0.0
+        for w in useful:
+            if i in hits[w]:
+                score += weight[w] * (3 if _matches_any(w, title_text[i]) else 1)
+        if score <= 0:
             continue
-        score = sum(3 if w in title_text[i] else 1 for w in words if w in search_text[i])
+        # প্রশ্নের শব্দগুলো শিরোনামে পাশাপাশি থাকলে বাড়তি নম্বর
+        for x, y in pairs:
+            if _phrase_in(x, y, title_text[i]):
+                score += 2 * (weight.get(x, 0) + weight.get(y, 0)) + 1
         results.append((score, i))
     results.sort(key=lambda r: r[0], reverse=True)
+    # সেরা ফলের তুলনায় অনেক কম মিল থাকলে বাদ (বাড়তি ভুল ফল কমাতে)
+    if results:
+        best = results[0][0]
+        results = [r for r in results if r[0] >= best * 0.3]
     top = [entry(lang, i) for _, i in results[:5]]
     if top:
         return {"found": True, "count": len(results), "answers": top, "warning": WARNING[lang]}
