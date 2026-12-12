@@ -1,0 +1,7 @@
+# make_assets.py বানায়, তাই রাখা হয় না
+app/src/main/assets/
+app/src/main/res/mipmap-xxxhdpi/
+.gradle/
+build/
+app/build/
+local.properties

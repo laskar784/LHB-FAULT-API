@@ -1,0 +1,94 @@
+# ফল্ট ফাইন্ডারের Android অ্যাপ (APK) বানানো।
+# main-এ অ্যাপের কোড বা তথ্য (faults_*.json, main.py) বদলালে নিজে থেকে চলে,
+# আর Releases-এ নতুন APK রেখে দেয়। Actions পাতা থেকে হাতেও চালানো যায়।
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "main.py"
+      - "faults_*.json"
+      - "icon-*.png"
+      - "requirements.txt"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Copy page and data into the app
+        run: |
+          pip install -r requirements.txt
+          python android/make_assets.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # একই চাবি বারবার কাজে লাগে, তাই নতুন APK পুরনোটার ওপর আপডেট হয়ে বসে
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: android-debug-keystore-v1
+
+      - name: Signing key from secret (if set)
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.p12"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          fi
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon --stacktrace -PversionCode=${{ github.run_number }} 2>&1 | tee build.log
+
+      - name: Show build error
+        if: failure()
+        run: |
+          f=android/build.log
+          [ -f "$f" ] || exit 0
+          msg=$(grep -n -A12 -E "FAILURE|What went wrong|error:" "$f" | head -60 | sed -e 's/%/%25/g' | sed -e ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=APK build failed::${msg}"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk LHB-Fault-Finder.apk
+          tag="app-v1.${{ github.run_number }}"
+          gh release create "$tag" LHB-Fault-Finder.apk \
+            --title "LHB Fault Finder অ্যাপ 1.${{ github.run_number }}" \
+            --notes "ফোনে নামিয়ে LHB-Fault-Finder.apk খুলে Install চাপুন। নেট ছাড়াই চলে। (commit ${GITHUB_SHA::7})" \
+            --latest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LHB-Fault-Finder-apk
+          path: LHB-Fault-Finder.apk

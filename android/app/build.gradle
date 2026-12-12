@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+// GitHub-এ প্রতিবার নতুন বিল্ডে নম্বর বাড়ে, তাই ফোনে পুরনোটার ওপর আপডেট বসে যায়
+def buildNo = (project.findProperty('versionCode') ?: '1').toString().toInteger()
+
+android {
+    namespace 'com.laskar784.lhbfault'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.laskar784.lhbfault'
+        minSdk 21
+        targetSdk 34
+        versionCode buildNo
+        versionName "1.${buildNo}"
+    }
+
+    // সই করার চাবি: GitHub-এর গোপন ঘরে (secret) KEYSTORE_B64 রাখা থাকলে সেটা দিয়ে,
+    // না থাকলে Android-এর সাধারণ (debug) চাবি দিয়ে। চাবি কখনো এই ফোল্ডারে রাখা হয় না।
+    def keyFile = System.getenv('KEYSTORE_FILE')
+    signingConfigs {
+        if (keyFile) {
+            release {
+                storeFile file(keyFile)
+                storeType 'pkcs12'
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS') ?: 'lhb'
+                keyPassword System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keyFile ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
